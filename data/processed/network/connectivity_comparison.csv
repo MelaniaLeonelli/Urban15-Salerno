@@ -1,0 +1,11 @@
+,Municipal network,Extended network
+Nodes,5555.0,6622.0
+Edges,15216.0,17894.0
+Weak components,29.0,41.0
+Strong components,29.0,41.0
+Largest weak component,5433.0,6456.0
+Largest strong component,5433.0,6456.0
+Largest weak component (%),97.80378037803781,97.49320446994865
+Nodes outside main component,122.0,166.0
+Isolated nodes,7.0,4.0
+Average degree,5.478307830783078,5.4044095439444275
