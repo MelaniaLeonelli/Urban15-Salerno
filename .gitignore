@@ -170,7 +170,14 @@ __marimo__/
 # ==========================================
 
 # Original geographic and demographic datasets
-/data/raw/
+/data/raw/*
+
+# Share acquired OpenStreetMap datasets
+!/data/raw/osm/
+!/data/raw/osm/*.parquet
+
+# Exclude OSMnx acquisition cache
+/data/raw/osm_cache/
 
 # QGIS backup files
 *.qgz~

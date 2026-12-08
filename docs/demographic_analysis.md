@@ -459,3 +459,123 @@ La conoscenza del significato degli attributi e delle modalità di produzione de
 - Metadati.
 - Accuratezza tematica.
 - Interpretazione critica dei dati territoriali.
+
+## 15. Realizzazione della carta tematica della densità abitativa
+
+**Data di completamento:** 08/12/2026.
+
+### 15.1 Obiettivo
+
+La carta tematica ha lo scopo di rappresentare la distribuzione spaziale della densità abitativa nel comune di Salerno, utilizzando le sezioni censuarie ISTAT 2021 come unità territoriali di riferimento.
+
+È stata realizzata una mappa coropletica mediante la simbologia graduata di QGIS.
+
+### 15.2 Selezione dei dati
+
+Per la classificazione è stata utilizzata la seguente espressione:
+
+```sql
+CASE
+    WHEN "COD_TIPO_S" <> 100 AND "POP21" > 0
+    THEN "pop_density"
+    ELSE NULL
+END
+```
+
+L'espressione permette di escludere dalla classificazione quantitativa le sezioni senza residenti e la sezione censuaria fittizia.
+
+Queste geometrie vengono comunque mantenute nel dataset e rappresentate mediante una simbologia separata.
+
+### 15.3 Metodo di classificazione
+
+È stato adottato il metodo dei quantili, suddividendo le sezioni abitate in cinque classi.
+
+Il metodo dei quantili permette di ottenere classi contenenti un numero approssimativamente uguale di osservazioni, risultando utile per rappresentare distribuzioni caratterizzate da elevata variabilità e asimmetria.
+
+| Classe | Intervallo (abitanti/km²) |
+|---|---|
+| Molto bassa | 2.88 – 3641.33 |
+| Bassa | 3641.33 – 14101.28 |
+| Media | 14101.28 – 24431.98 |
+| Alta | 24431.98 – 37263.26 |
+| Molto alta | 37263.26 – 139308.68 |
+
+Gli estremi riportati sono arrotondati secondo la precisione visualizzata in QGIS.
+
+### 15.4 Scelte cromatiche
+
+È stata utilizzata una scala cromatica sequenziale dal giallo al rosso (YlOrRd), associando colori progressivamente più intensi alle densità maggiori.
+
+Le sezioni senza residenti sono rappresentate in grigio, mentre la sezione censuaria fittizia è rappresentata in viola.
+
+Sono stati utilizzati layer duplicati con filtri attributivi, evitando la duplicazione fisica dei dataset.
+
+Filtro delle sezioni senza residenti:
+
+```sql
+"POP21" = 0 AND "COD_TIPO_S" <> 100
+```
+
+Filtro della sezione fittizia:
+
+```sql
+"COD_TIPO_S" = 100
+```
+
+Per migliorare la leggibilità delle sezioni urbane, lo spessore dei contorni del layer graduato è stato ridotto da 0.26 mm a 0.10 mm, utilizzando un colore grigio.
+
+### 15.5 Layout cartografico
+
+La carta tematica è stata organizzata mediante il Layout di stampa di QGIS.
+
+Caratteristiche:
+
+- Formato A4.
+- Orientamento orizzontale.
+- Scala cartografica 1:65000.
+- Sistema di riferimento EPSG:32633.
+- Titolo e sottotitolo.
+- Legenda con unità di misura.
+- Barra di scala da 0 a 2 km.
+- Freccia del nord.
+- Indicazione delle fonti.
+- Indicazione del metodo di classificazione.
+- Risoluzione di esportazione PNG: 300 dpi.
+
+Nome del layout: `Population Density - Salerno 2021`.
+
+### 15.6 Interpretazione dei risultati
+
+La rappresentazione cartografica evidenzia una distribuzione territoriale eterogenea della densità abitativa.
+
+Le concentrazioni demografiche più elevate si osservano prevalentemente lungo la fascia urbana costiera e nelle aree centrali, mentre le aree collinari e periferiche presentano generalmente densità inferiori.
+
+La mappa costituisce una base conoscitiva per le successive analisi di accessibilità urbana.
+
+La sola distribuzione della densità non permette tuttavia di individuare le aree sottoservite, per le quali sarà necessario integrare la localizzazione dei servizi e la rete pedonale.
+
+### 15.7 Limitazioni
+
+La classificazione per quantili produce intervalli di ampiezza differente e dipende dalla distribuzione dei dati analizzati.
+
+La densità rappresenta un valore medio per sezione censuaria e non descrive la localizzazione effettiva dei singoli residenti.
+
+La sezione fittizia è rappresentata separatamente per evitare interpretazioni fuorvianti.
+
+### 15.8 File di output
+
+- `outputs/maps/population_density.png`
+- `outputs/maps/population_density.pdf`
+- `qgis/urban15.qgz`
+
+### 15.9 Collegamenti con la teoria GIS
+
+- Cartografia tematica.
+- Mappe coropletiche.
+- Simbologia graduata.
+- Classificazione per quantili.
+- Visualizzazione dei dati geografici.
+- Interrogazioni attributive.
+- Scala cartografica.
+- Sistemi di riferimento.
+- Comunicazione dell'informazione geografica.

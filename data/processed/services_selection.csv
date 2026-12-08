@@ -1,0 +1,467 @@
+service_id,element,id,category,name,selection_status,selection_reason
+supermarkets_node_1387325968,node,1387325968,supermarkets,Alimentari Sapere,included,Provisionally included
+supermarkets_node_1395958471,node,1395958471,supermarkets,Eté,included,Provisionally included
+supermarkets_node_5589879622,node,5589879622,supermarkets,EuroSpin,included,Provisionally included
+supermarkets_node_6268491602,node,6268491602,supermarkets,Conad City,included,Provisionally included
+supermarkets_node_6317318365,node,6317318365,supermarkets,Pro7,included,Provisionally included
+supermarkets_node_9241446727,node,9241446727,supermarkets,Sole 365,included,Provisionally included
+supermarkets_node_9241513591,node,9241513591,supermarkets,MD,included,Provisionally included
+supermarkets_node_9914289445,node,9914289445,supermarkets,Dodecà,included,Provisionally included
+supermarkets_node_10267359823,node,10267359823,supermarkets,Etè,included,Provisionally included
+supermarkets_node_11233659091,node,11233659091,supermarkets,Biophilia Store,included,Provisionally included
+supermarkets_node_11469185306,node,11469185306,supermarkets,Conad,included,Provisionally included
+supermarkets_node_11649455332,node,11649455332,supermarkets,Spazzacrisi,included,Provisionally included
+supermarkets_node_11705006962,node,11705006962,supermarkets,Conad Superstore,included,Provisionally included
+supermarkets_node_11711088460,node,11711088460,supermarkets,Sole 365,included,Provisionally included
+supermarkets_node_11760612342,node,11760612342,supermarkets,Todis,included,Provisionally included
+supermarkets_node_12087868276,node,12087868276,supermarkets,Decò,included,Provisionally included
+supermarkets_node_13148831601,node,13148831601,supermarkets,Sole365,included,Provisionally included
+supermarkets_node_13350897878,node,13350897878,supermarkets,Etè,included,Provisionally included
+supermarkets_node_13691531702,node,13691531702,supermarkets,Eté supermercati,included,Provisionally included
+supermarkets_node_13694872501,node,13694872501,supermarkets,Conad,included,Provisionally included
+supermarkets_node_14020240201,node,14020240201,supermarkets,,included,Provisionally included
+supermarkets_node_14363750258,node,14363750258,supermarkets,Conad,included,Provisionally included
+supermarkets_way_237581413,way,237581413,supermarkets,Conviene XXL Salerno,included,Provisionally included
+supermarkets_way_240348923,way,240348923,supermarkets,Supermercato Dodecà,included,Provisionally included
+supermarkets_way_240353458,way,240353458,supermarkets,Sole365,included,Provisionally included
+supermarkets_way_240374728,way,240374728,supermarkets,Pick up,included,Provisionally included
+supermarkets_way_240375279,way,240375279,supermarkets,EuroSpin,included,Provisionally included
+supermarkets_way_240378229,way,240378229,supermarkets,Decò,included,Provisionally included
+supermarkets_way_242912784,way,242912784,supermarkets,Conad Superstore,included,Provisionally included
+supermarkets_way_242941022,way,242941022,supermarkets,MD,included,Provisionally included
+supermarkets_way_672359782,way,672359782,supermarkets,Todis,included,Provisionally included
+supermarkets_way_1149756553,way,1149756553,supermarkets,Lidl,included,Provisionally included
+supermarkets_way_1259370871,way,1259370871,supermarkets,Conad Superstore,included,Provisionally included
+supermarkets_way_1458497566,way,1458497566,supermarkets,EuroSpin,included,Provisionally included
+pharmacies_node_4265820606,node,4265820606,pharmacies,,included,Provisionally included
+pharmacies_node_4265862567,node,4265862567,pharmacies,,included,Provisionally included
+pharmacies_node_4269529407,node,4269529407,pharmacies,Dott. Trotta,included,Provisionally included
+pharmacies_node_5180416524,node,5180416524,pharmacies,Farmacia del leone,included,Provisionally included
+pharmacies_node_6425688791,node,6425688791,pharmacies,Ferrara,included,Provisionally included
+pharmacies_node_6425993732,node,6425993732,pharmacies,Verdi,included,Provisionally included
+pharmacies_node_6426251725,node,6426251725,pharmacies,Aiello,included,Provisionally included
+pharmacies_node_9241446742,node,9241446742,pharmacies,Farmacia Pifano,included,Provisionally included
+pharmacies_node_9582626374,node,9582626374,pharmacies,Parafarmacia Dott. M. Sonderegger,included,Provisionally included
+pharmacies_node_9931238320,node,9931238320,pharmacies,Farmacia,included,Provisionally included
+pharmacies_node_10695801254,node,10695801254,pharmacies,Farmacia Ippocratica,included,Provisionally included
+pharmacies_node_10901354896,node,10901354896,pharmacies,Farmacia Sait,included,Provisionally included
+pharmacies_node_11780256509,node,11780256509,pharmacies,Farmacia Ammirati Dott. Alberto Ammirati,included,Provisionally included
+pharmacies_node_11873758211,node,11873758211,pharmacies,Pavese,included,Provisionally included
+pharmacies_node_11875873090,node,11875873090,pharmacies,Rescigno,included,Provisionally included
+pharmacies_node_12087887307,node,12087887307,pharmacies,Farmacia D'Urso,included,Provisionally included
+pharmacies_node_12243589093,node,12243589093,pharmacies,Parafarmacia Galzerano,included,Provisionally included
+pharmacies_node_13350870770,node,13350870770,pharmacies,Farmacia Costabile S.A.S.,included,Provisionally included
+pharmacies_node_13698914001,node,13698914001,pharmacies,Farmacia Galeno,included,Provisionally included
+schools_way_93386677,way,93386677,schools,Scuola elementare Medaglie D'oro,included,Provisionally included
+schools_way_93566559,way,93566559,schools,Liceo Classico Torquato Tasso,included,Provisionally included
+schools_way_124077214,way,124077214,schools,Scuola media Torquato Tasso,included,Provisionally included
+schools_way_124107142,way,124107142,schools,,included,Provisionally included
+schools_way_221897692,way,221897692,schools,,included,Provisionally included
+schools_way_623370829,way,623370829,schools,"Scuola Media Statale ""Lanzalone Posidonia""",included,Provisionally included
+schools_way_633019805,way,633019805,schools,Liceo Classico F. De Sanctis,included,Provisionally included
+schools_way_675884207,way,675884207,schools,Istituto Professionale Francesco Trani,included,Provisionally included
+schools_way_801009961,way,801009961,schools,,included,Provisionally included
+schools_way_801009962,way,801009962,schools,,included,Provisionally included
+schools_way_801009974,way,801009974,schools,"IIS ""Basilio Focaccia"" edificio nuovo",included,Provisionally included
+schools_way_901923826,way,901923826,schools,"Scuola Secondaria di I grado ""Picentia""",included,Provisionally included
+schools_way_975678783,way,975678783,schools,,included,Provisionally included
+schools_way_1040832078,way,1040832078,schools,Liceo Scientifico Francesco Severi,included,Provisionally included
+schools_way_1083459673,way,1083459673,schools,Scuola Elementare,included,Provisionally included
+schools_way_1115681327,way,1115681327,schools,,included,Provisionally included
+schools_way_1245466067,way,1245466067,schools,Scuola Elementari - Plesso Matteo Luciani,included,Provisionally included
+schools_way_1248799813,way,1248799813,schools,Istituto Superiore Genovesi - Da Vinci,included,Provisionally included
+schools_way_1253313613,way,1253313613,schools,"Scuola Primaria ""Torrione Alto - C.A. Alemagna""",included,Provisionally included
+schools_way_1261814208,way,1261814208,schools,"IC ""S. Tommaso d'Aquino"" - Plesso Matierno",included,Provisionally included
+green_areas_relation_9531707,relation,9531707,green_areas,Villa Comunale,included,Provisionally included
+green_areas_relation_12251008,relation,12251008,green_areas,Giardini di Piazza Risorgimento,included,Provisionally included
+green_areas_relation_12267047,relation,12267047,green_areas,Giardini della Cittadinanza Umanitaria Europea,included,Provisionally included
+green_areas_relation_12931112,relation,12931112,green_areas,,included,Provisionally included
+green_areas_way_50897334,way,50897334,green_areas,Parco del Mercatello,included,Provisionally included
+green_areas_way_102456273,way,102456273,green_areas,Sito archeologico di Pontecagnano,excluded,Destination outside study area
+green_areas_way_124067475,way,124067475,green_areas,Parco del Seminario,included,Provisionally included
+green_areas_way_124069751,way,124069751,green_areas,,included,Provisionally included
+green_areas_way_124070272,way,124070272,green_areas,,included,Provisionally included
+green_areas_way_124107141,way,124107141,green_areas,,included,Provisionally included
+green_areas_way_145441073,way,145441073,green_areas,Giardini Pubblici Falcone e Borsellino,included,Provisionally included
+green_areas_way_147498308,way,147498308,green_areas,,included,Provisionally included
+green_areas_way_147498386,way,147498386,green_areas,,included,Provisionally included
+green_areas_way_147498392,way,147498392,green_areas,Piazza Caduti di Nassiriya,included,Provisionally included
+green_areas_way_163655149,way,163655149,green_areas,Giardino della Minerva,included,Provisionally included
+green_areas_way_195183651,way,195183651,green_areas,,included,Provisionally included
+green_areas_way_195183672,way,195183672,green_areas,,included,Provisionally included
+green_areas_way_217941616,way,217941616,green_areas,,included,Provisionally included
+green_areas_way_275021070,way,275021070,green_areas,Piazza San Francesco d'Assisi,included,Provisionally included
+green_areas_way_278896654,way,278896654,green_areas,Villa Carrara,included,Provisionally included
+green_areas_way_279575869,way,279575869,green_areas,Villa Comunale Ciro Bracciante,included,Provisionally included
+green_areas_way_279579571,way,279579571,green_areas,Giardini Mariele Ventre,included,Provisionally included
+green_areas_way_279580193,way,279580193,green_areas,Parco del Galiziano,included,Provisionally included
+green_areas_way_280666801,way,280666801,green_areas,Caravella,included,Provisionally included
+green_areas_way_342309824,way,342309824,green_areas,Piazza Francesco Alario,included,Provisionally included
+green_areas_way_384173659,way,384173659,green_areas,Piazza Francesco Cacciatore,included,Provisionally included
+green_areas_way_398059377,way,398059377,green_areas,Piazza Matteo Luciani,included,Provisionally included
+green_areas_way_469681109,way,469681109,green_areas,Piazza di Capezzano,included,Provisionally included
+green_areas_way_544195385,way,544195385,green_areas,,included,Provisionally included
+green_areas_way_544195387,way,544195387,green_areas,,included,Provisionally included
+green_areas_way_544195388,way,544195388,green_areas,,included,Provisionally included
+green_areas_way_544195822,way,544195822,green_areas,,included,Provisionally included
+green_areas_way_547948472,way,547948472,green_areas,,included,Provisionally included
+green_areas_way_547948474,way,547948474,green_areas,Villa Comunale,included,Provisionally included
+green_areas_way_549154463,way,549154463,green_areas,,included,Provisionally included
+green_areas_way_558892890,way,558892890,green_areas,Villa Comunale di Fratte,included,Provisionally included
+green_areas_way_564760857,way,564760857,green_areas,Arbostella,included,Provisionally included
+green_areas_way_565485288,way,565485288,green_areas,,included,Provisionally included
+green_areas_way_669403530,way,669403530,green_areas,Parco Buongiorno,included,Provisionally included
+green_areas_way_671087469,way,671087469,green_areas,Parco Pinocchio,included,Provisionally included
+green_areas_way_671087471,way,671087471,green_areas,Parco Urbano dell'Irno,included,Provisionally included
+green_areas_way_671757617,way,671757617,green_areas,Giardini dell'8 Marzo,included,Provisionally included
+green_areas_way_672085316,way,672085316,green_areas,Giardini La Carnale,included,Provisionally included
+green_areas_way_672126478,way,672126478,green_areas,,included,Provisionally included
+green_areas_way_672181136,way,672181136,green_areas,Lungomare di Salerno,included,Provisionally included
+green_areas_way_672718671,way,672718671,green_areas,,included,Provisionally included
+green_areas_way_695860451,way,695860451,green_areas,,included,Provisionally included
+green_areas_way_755174229,way,755174229,green_areas,,included,Provisionally included
+green_areas_way_786953287,way,786953287,green_areas,,included,Provisionally included
+green_areas_way_786953300,way,786953300,green_areas,,included,Provisionally included
+green_areas_way_786953301,way,786953301,green_areas,,included,Provisionally included
+green_areas_way_786953302,way,786953302,green_areas,,included,Provisionally included
+green_areas_way_786953303,way,786953303,green_areas,,included,Provisionally included
+green_areas_way_786953306,way,786953306,green_areas,,included,Provisionally included
+green_areas_way_810475279,way,810475279,green_areas,,included,Provisionally included
+green_areas_way_866237229,way,866237229,green_areas,Proprietà Cibelli,included,Provisionally included
+green_areas_way_903084912,way,903084912,green_areas,,included,Provisionally included
+green_areas_way_962612454,way,962612454,green_areas,,included,Provisionally included
+green_areas_way_967904851,way,967904851,green_areas,,included,Provisionally included
+green_areas_way_1017369071,way,1017369071,green_areas,Belvedere,included,Provisionally included
+green_areas_way_1040778239,way,1040778239,green_areas,Villa Santangelo,included,Provisionally included
+green_areas_way_1083539621,way,1083539621,green_areas,Parco di maio,included,Provisionally included
+green_areas_way_1135271169,way,1135271169,green_areas,,included,Provisionally included
+green_areas_way_1162455389,way,1162455389,green_areas,Piazza Vincenzo Solimene,included,Provisionally included
+green_areas_way_1259370914,way,1259370914,green_areas,,included,Provisionally included
+green_areas_way_1259370916,way,1259370916,green_areas,,included,Provisionally included
+green_areas_way_1261814207,way,1261814207,green_areas,,included,Provisionally included
+green_areas_way_1278224380,way,1278224380,green_areas,area giochi Porta del Mare,included,Provisionally included
+green_areas_way_1358973726,way,1358973726,green_areas,,included,Provisionally included
+green_areas_way_1358973727,way,1358973727,green_areas,,included,Provisionally included
+green_areas_way_1358974243,way,1358974243,green_areas,,included,Provisionally included
+green_areas_way_1358974244,way,1358974244,green_areas,,included,Provisionally included
+green_areas_way_1545342725,way,1545342725,green_areas,Parterre,included,Provisionally included
+green_areas_way_1545342733,way,1545342733,green_areas,,included,Provisionally included
+green_areas_way_1545342734,way,1545342734,green_areas,,included,Provisionally included
+green_areas_way_1545342735,way,1545342735,green_areas,,included,Provisionally included
+green_areas_way_1545342738,way,1545342738,green_areas,,included,Provisionally included
+green_areas_way_1545342739,way,1545342739,green_areas,,included,Provisionally included
+green_areas_way_1545342741,way,1545342741,green_areas,,included,Provisionally included
+green_areas_way_1545342770,way,1545342770,green_areas,,included,Provisionally included
+green_areas_way_1545342771,way,1545342771,green_areas,,included,Provisionally included
+green_areas_way_1545342772,way,1545342772,green_areas,,included,Provisionally included
+green_areas_way_1545342773,way,1545342773,green_areas,,included,Provisionally included
+green_areas_way_1545342774,way,1545342774,green_areas,,included,Provisionally included
+green_areas_way_1545342775,way,1545342775,green_areas,,included,Provisionally included
+green_areas_way_1545342776,way,1545342776,green_areas,,included,Provisionally included
+green_areas_way_1545342777,way,1545342777,green_areas,,included,Provisionally included
+green_areas_way_1545342778,way,1545342778,green_areas,,included,Provisionally included
+green_areas_way_1545342779,way,1545342779,green_areas,,included,Provisionally included
+green_areas_way_1545342780,way,1545342780,green_areas,,included,Provisionally included
+green_areas_way_1545342781,way,1545342781,green_areas,,included,Provisionally included
+public_transport_node_1172641753,node,1172641753,public_transport,Vietri sul Mare-Amalfi,included,Provisionally included
+public_transport_node_1575879327,node,1575879327,public_transport,Torrione,included,Provisionally included
+public_transport_node_1575879328,node,1575879328,public_transport,Mercatello,included,Provisionally included
+public_transport_node_1575879330,node,1575879330,public_transport,Arbostella,included,Provisionally included
+public_transport_node_1575879331,node,1575879331,public_transport,Stadio Arechi - San Leonardo,included,Provisionally included
+public_transport_node_1575879334,node,1575879334,public_transport,Pastena,included,Provisionally included
+public_transport_node_1597686642,node,1597686642,public_transport,Fratte,included,Provisionally included
+public_transport_node_1665906458,node,1665906458,public_transport,,included,Provisionally included
+public_transport_node_1855663505,node,1855663505,public_transport,,included,Provisionally included
+public_transport_node_2038624387,node,2038624387,public_transport,Salerno Irno,included,Provisionally included
+public_transport_node_3226074874,node,3226074874,public_transport,Fratte-Villa Comunale,included,Provisionally included
+public_transport_node_4022158760,node,4022158760,public_transport,Stazione Centrale,included,Provisionally included
+public_transport_node_4190669370,node,4190669370,public_transport,Salerno,included,Provisionally included
+public_transport_node_4268738679,node,4268738679,public_transport,Vietri Centrale,included,Provisionally included
+public_transport_node_4278040738,node,4278040738,public_transport,,included,Provisionally included
+public_transport_node_4278040739,node,4278040739,public_transport,,included,Provisionally included
+public_transport_node_4278040740,node,4278040740,public_transport,,included,Provisionally included
+public_transport_node_4460493422,node,4460493422,public_transport,Pontecagnano,included,Provisionally included
+public_transport_node_5928173526,node,5928173526,public_transport,,included,Provisionally included
+public_transport_node_7050100503,node,7050100503,public_transport,Duomo-Via Vernieri,included,Provisionally included
+public_transport_node_7147439925,node,7147439925,public_transport,"Salerno, Piazza Montpellier",included,Provisionally included
+public_transport_node_7147439927,node,7147439927,public_transport,"Salerno, Piazza della Concordia",included,Provisionally included
+public_transport_node_8366995533,node,8366995533,public_transport,,included,Provisionally included
+public_transport_node_8366995534,node,8366995534,public_transport,,included,Provisionally included
+public_transport_node_8366996599,node,8366996599,public_transport,,included,Provisionally included
+public_transport_node_8366996600,node,8366996600,public_transport,,included,Provisionally included
+public_transport_node_8366996601,node,8366996601,public_transport,,included,Provisionally included
+public_transport_node_8367040305,node,8367040305,public_transport,S.Leonardo 200,included,Provisionally included
+public_transport_node_8367040309,node,8367040309,public_transport,S. Leonardo 206,included,Provisionally included
+public_transport_node_9751886318,node,9751886318,public_transport,,included,Provisionally included
+public_transport_node_9751888417,node,9751888417,public_transport,,included,Provisionally included
+public_transport_node_9753718118,node,9753718118,public_transport,,included,Provisionally included
+public_transport_node_9753751417,node,9753751417,public_transport,,included,Provisionally included
+public_transport_node_9753751517,node,9753751517,public_transport,,included,Provisionally included
+public_transport_node_9753751518,node,9753751518,public_transport,Vietri Centrale,included,Provisionally included
+public_transport_node_10053671017,node,10053671017,public_transport,Lungomare Trieste Municipio,included,Provisionally included
+public_transport_node_10055618017,node,10055618017,public_transport,Salerno Piazza delle Concordia (FlixBus),included,Provisionally included
+public_transport_node_10142932648,node,10142932648,public_transport,Piazza M. Luciani,included,Provisionally included
+public_transport_node_11469395584,node,11469395584,public_transport,Porta del Mare,included,Provisionally included
+public_transport_node_11708348369,node,11708348369,public_transport,Vinciprova Tribunale,included,Provisionally included
+public_transport_node_11708348383,node,11708348383,public_transport,Vinciprova c/o Terminal Bus SITA,included,Provisionally included
+public_transport_node_11711050210,node,11711050210,public_transport,BusItalia Ginestre 30,included,Provisionally included
+public_transport_node_11711050211,node,11711050211,public_transport,BusItalia Ginestre 62,included,Provisionally included
+public_transport_node_11711050212,node,11711050212,public_transport,BusItalia Belvedere,included,Provisionally included
+public_transport_node_11711050213,node,11711050213,public_transport,Ginestre,included,Provisionally included
+public_transport_node_11711050214,node,11711050214,public_transport,Bivio Sala Abbagnano,included,Provisionally included
+public_transport_node_11711050215,node,11711050215,public_transport,Bottiglieri-df Villa Rita,included,Provisionally included
+public_transport_node_11711050216,node,11711050216,public_transport,Eucalipti DF Civ. 34,included,Provisionally included
+public_transport_node_11711050217,node,11711050217,public_transport,Eucalipti BV Acacie,included,Provisionally included
+public_transport_node_11711050218,node,11711050218,public_transport,Eucalipti BV Tigli,included,Provisionally included
+public_transport_node_11711050219,node,11711050219,public_transport,Eucalipti-incr.parco Querce,included,Provisionally included
+public_transport_node_11711050220,node,11711050220,public_transport,Busitalia Eucalipti,included,Provisionally included
+public_transport_node_11711050221,node,11711050221,public_transport,Viale Pioppi,included,Provisionally included
+public_transport_node_11711050222,node,11711050222,public_transport,Casa Manzo-Parco Bellevue,included,Provisionally included
+public_transport_node_11711050223,node,11711050223,public_transport,Casa Manzo Superiore - Ex Capolinea,included,Provisionally included
+public_transport_node_11711050224,node,11711050224,public_transport,Casa Manzo Infer.-lotto A34,included,Provisionally included
+public_transport_node_11711050225,node,11711050225,public_transport,Casa Manzo Infer.- DF Civ. 29,included,Provisionally included
+public_transport_node_11711088456,node,11711088456,public_transport,Ex Capolinea SITA,included,Provisionally included
+public_transport_node_11711088459,node,11711088459,public_transport,Vinciprova c/o Terminal Busitalia,included,Provisionally included
+public_transport_node_11805619823,node,11805619823,public_transport,,included,Provisionally included
+public_transport_node_11805625776,node,11805625776,public_transport,,included,Provisionally included
+public_transport_node_11812182655,node,11812182655,public_transport,Vietri sul Mare,included,Provisionally included
+public_transport_node_11812191587,node,11812191587,public_transport,Vietri sul Mare,included,Provisionally included
+public_transport_node_12021033139,node,12021033139,public_transport,,included,Provisionally included
+public_transport_node_12021035256,node,12021035256,public_transport,,included,Provisionally included
+public_transport_node_12578274783,node,12578274783,public_transport,Teatro Verdi,included,Provisionally included
+public_transport_node_12578274784,node,12578274784,public_transport,Pertini Scuola Barra,included,Provisionally included
+public_transport_node_12969470096,node,12969470096,public_transport,,included,Provisionally included
+public_transport_node_12971850315,node,12971850315,public_transport,,included,Provisionally included
+public_transport_node_12971850316,node,12971850316,public_transport,,included,Provisionally included
+public_transport_node_12971850317,node,12971850317,public_transport,,included,Provisionally included
+public_transport_node_13013342289,node,13013342289,public_transport,,included,Provisionally included
+public_transport_node_13351146078,node,13351146078,public_transport,Garibaldi Barrella (Stazione F.S.),included,Provisionally included
+public_transport_relation_17385062,relation,17385062,public_transport,Binario 6/7N/7S,included,Provisionally included
+public_transport_relation_17386950,relation,17386950,public_transport,Binario 4/5,included,Provisionally included
+public_transport_relation_17386990,relation,17386990,public_transport,Binario 2/3,included,Provisionally included
+public_transport_relation_17387113,relation,17387113,public_transport,Binario Tronco 1/2,included,Provisionally included
+public_transport_way_225206289,way,225206289,public_transport,,included,Provisionally included
+public_transport_way_225206291,way,225206291,public_transport,,included,Provisionally included
+public_transport_way_225206301,way,225206301,public_transport,,included,Provisionally included
+public_transport_way_382521623,way,382521623,public_transport,Binario 1,included,Provisionally included
+public_transport_way_382577435,way,382577435,public_transport,,included,Provisionally included
+public_transport_way_382577470,way,382577470,public_transport,,included,Provisionally included
+public_transport_way_382747671,way,382747671,public_transport,,included,Provisionally included
+public_transport_way_382747680,way,382747680,public_transport,,included,Provisionally included
+public_transport_way_398058583,way,398058583,public_transport,Terminal Bus Vinciprova,included,Provisionally included
+public_transport_way_442935856,way,442935856,public_transport,,included,Provisionally included
+public_transport_way_442935857,way,442935857,public_transport,,included,Provisionally included
+public_transport_way_675671362,way,675671362,public_transport,,included,Provisionally included
+public_transport_way_907402530,way,907402530,public_transport,Binario Tronco 3,included,Provisionally included
+public_transport_way_913555243,way,913555243,public_transport,,included,Provisionally included
+public_transport_way_946490532,way,946490532,public_transport,,included,Provisionally included
+public_transport_way_946490533,way,946490533,public_transport,,included,Provisionally included
+public_transport_way_1083721541,way,1083721541,public_transport,,included,Provisionally included
+sports_node_10118221818,node,10118221818,sports,,review,Swimming pool with uncertain public access
+sports_node_10118222117,node,10118222117,sports,,review,Swimming pool with uncertain public access
+sports_node_10118222217,node,10118222217,sports,,review,Swimming pool with uncertain public access
+sports_node_10267365182,node,10267365182,sports,Blu Park Salerno La Fabbrica,included,Provisionally included
+sports_node_12526812659,node,12526812659,sports,Virgin Active,included,Provisionally included
+sports_node_14177767820,node,14177767820,sports,FitActive,included,Provisionally included
+sports_relation_4627575,relation,4627575,sports,,included,Provisionally included
+sports_way_50795358,way,50795358,sports,,included,Provisionally included
+sports_way_51014451,way,51014451,sports,Stadio Arechi,included,Provisionally included
+sports_way_92964402,way,92964402,sports,,included,Provisionally included
+sports_way_92964404,way,92964404,sports,,included,Provisionally included
+sports_way_92964414,way,92964414,sports,,included,Provisionally included
+sports_way_92964417,way,92964417,sports,,included,Provisionally included
+sports_way_124718002,way,124718002,sports,,included,Provisionally included
+sports_way_132698518,way,132698518,sports,,included,Provisionally included
+sports_way_132732736,way,132732736,sports,,included,Provisionally included
+sports_way_145402839,way,145402839,sports,,included,Provisionally included
+sports_way_147457066,way,147457066,sports,,included,Provisionally included
+sports_way_147457069,way,147457069,sports,,included,Provisionally included
+sports_way_160821287,way,160821287,sports,,included,Provisionally included
+sports_way_182462880,way,182462880,sports,,included,Provisionally included
+sports_way_182462884,way,182462884,sports,"Stadio Andrea Bolognese ""Nikè""",included,Provisionally included
+sports_way_193042665,way,193042665,sports,,included,Provisionally included
+sports_way_193042678,way,193042678,sports,,included,Provisionally included
+sports_way_195154614,way,195154614,sports,Villaggio Sportivo Lungomare di Salerno,included,Provisionally included
+sports_way_195154616,way,195154616,sports,,included,Provisionally included
+sports_way_195154617,way,195154617,sports,Piscina Comunale Simone Vitale,included,Provisionally included
+sports_way_195958570,way,195958570,sports,,included,Provisionally included
+sports_way_219173556,way,219173556,sports,,included,Provisionally included
+sports_way_219173960,way,219173960,sports,,included,Provisionally included
+sports_way_221897705,way,221897705,sports,PalaTulimieri,included,Provisionally included
+sports_way_221897725,way,221897725,sports,,review,Swimming pool with uncertain public access
+sports_way_221897735,way,221897735,sports,,review,Swimming pool with uncertain public access
+sports_way_221897736,way,221897736,sports,,review,Swimming pool with uncertain public access
+sports_way_221897737,way,221897737,sports,,review,Swimming pool with uncertain public access
+sports_way_221897738,way,221897738,sports,,review,Swimming pool with uncertain public access
+sports_way_230085301,way,230085301,sports,,review,Swimming pool with uncertain public access
+sports_way_242018408,way,242018408,sports,,included,Provisionally included
+sports_way_242018409,way,242018409,sports,,included,Provisionally included
+sports_way_275021275,way,275021275,sports,,included,Provisionally included
+sports_way_279536593,way,279536593,sports,,included,Provisionally included
+sports_way_279536594,way,279536594,sports,,included,Provisionally included
+sports_way_279717489,way,279717489,sports,,included,Provisionally included
+sports_way_279949172,way,279949172,sports,,included,Provisionally included
+sports_way_313567559,way,313567559,sports,,included,Provisionally included
+sports_way_313568228,way,313568228,sports,,review,Swimming pool with uncertain public access
+sports_way_313568240,way,313568240,sports,,review,Swimming pool with uncertain public access
+sports_way_330196523,way,330196523,sports,,included,Provisionally included
+sports_way_382577433,way,382577433,sports,,included,Provisionally included
+sports_way_429374041,way,429374041,sports,,review,Swimming pool with uncertain public access
+sports_way_442128499,way,442128499,sports,,review,Sports facility inside school area
+sports_way_442168626,way,442168626,sports,,included,Provisionally included
+sports_way_442171320,way,442171320,sports,,excluded,Explicit access restriction
+sports_way_442935830,way,442935830,sports,,included,Provisionally included
+sports_way_455910151,way,455910151,sports,Terzo Tempo,included,Provisionally included
+sports_way_507788902,way,507788902,sports,,included,Provisionally included
+sports_way_565381605,way,565381605,sports,,included,Provisionally included
+sports_way_565381606,way,565381606,sports,,included,Provisionally included
+sports_way_565381607,way,565381607,sports,,included,Provisionally included
+sports_way_565381608,way,565381608,sports,,included,Provisionally included
+sports_way_565381609,way,565381609,sports,,included,Provisionally included
+sports_way_565485290,way,565485290,sports,,included,Provisionally included
+sports_way_565485291,way,565485291,sports,,included,Provisionally included
+sports_way_565485296,way,565485296,sports,,included,Provisionally included
+sports_way_565485297,way,565485297,sports,,included,Provisionally included
+sports_way_585610316,way,585610316,sports,Campo Vincenzo Volpe,included,Provisionally included
+sports_way_585610317,way,585610317,sports,Centro Sportivo Vincenzo Volpe,included,Provisionally included
+sports_way_663227116,way,663227116,sports,,review,Swimming pool with uncertain public access
+sports_way_671032590,way,671032590,sports,,included,Provisionally included
+sports_way_671087504,way,671087504,sports,,included,Provisionally included
+sports_way_671087507,way,671087507,sports,PalaSilvestri,included,Provisionally included
+sports_way_671103428,way,671103428,sports,,included,Provisionally included
+sports_way_671751814,way,671751814,sports,"Campo ""De Gasperi""",included,Provisionally included
+sports_way_671757621,way,671757621,sports,,included,Provisionally included
+sports_way_671757622,way,671757622,sports,,included,Provisionally included
+sports_way_671803126,way,671803126,sports,,included,Provisionally included
+sports_way_671803135,way,671803135,sports,,included,Provisionally included
+sports_way_671803137,way,671803137,sports,,included,Provisionally included
+sports_way_671803138,way,671803138,sports,,included,Provisionally included
+sports_way_671803139,way,671803139,sports,,included,Provisionally included
+sports_way_671803140,way,671803140,sports,,included,Provisionally included
+sports_way_671803141,way,671803141,sports,,included,Provisionally included
+sports_way_671998324,way,671998324,sports,,included,Provisionally included
+sports_way_671998325,way,671998325,sports,,included,Provisionally included
+sports_way_671998326,way,671998326,sports,,included,Provisionally included
+sports_way_671998327,way,671998327,sports,,included,Provisionally included
+sports_way_671998328,way,671998328,sports,,included,Provisionally included
+sports_way_672273419,way,672273419,sports,,review,Swimming pool with uncertain public access
+sports_way_672298462,way,672298462,sports,,included,Provisionally included
+sports_way_672381587,way,672381587,sports,,included,Provisionally included
+sports_way_673131567,way,673131567,sports,,included,Provisionally included
+sports_way_673131568,way,673131568,sports,,included,Provisionally included
+sports_way_674565980,way,674565980,sports,,included,Provisionally included
+sports_way_675334889,way,675334889,sports,,included,Provisionally included
+sports_way_675670538,way,675670538,sports,,included,Provisionally included
+sports_way_676335712,way,676335712,sports,,included,Provisionally included
+sports_way_676335713,way,676335713,sports,,included,Provisionally included
+sports_way_676335716,way,676335716,sports,,included,Provisionally included
+sports_way_692585261,way,692585261,sports,,included,Provisionally included
+sports_way_692585262,way,692585262,sports,,included,Provisionally included
+sports_way_693630440,way,693630440,sports,,included,Provisionally included
+sports_way_693630442,way,693630442,sports,,included,Provisionally included
+sports_way_702220607,way,702220607,sports,,included,Provisionally included
+sports_way_702220608,way,702220608,sports,,included,Provisionally included
+sports_way_702220609,way,702220609,sports,,included,Provisionally included
+sports_way_778724232,way,778724232,sports,Palestra scuola media Pellezzano,included,Provisionally included
+sports_way_786953295,way,786953295,sports,,included,Provisionally included
+sports_way_786953296,way,786953296,sports,,review,Swimming pool with uncertain public access
+sports_way_786953297,way,786953297,sports,,review,Swimming pool with uncertain public access
+sports_way_786953298,way,786953298,sports,,review,Swimming pool with uncertain public access
+sports_way_786953299,way,786953299,sports,,review,Swimming pool with uncertain public access
+sports_way_801009966,way,801009966,sports,,review,Sports facility inside school area
+sports_way_967824806,way,967824806,sports,,review,Swimming pool with uncertain public access
+sports_way_975678780,way,975678780,sports,,included,Provisionally included
+sports_way_1032991605,way,1032991605,sports,,included,Provisionally included
+sports_way_1032991606,way,1032991606,sports,,included,Provisionally included
+sports_way_1032991607,way,1032991607,sports,,included,Provisionally included
+sports_way_1032991608,way,1032991608,sports,,included,Provisionally included
+sports_way_1040832075,way,1040832075,sports,,review,Sports facility inside school area
+sports_way_1081940658,way,1081940658,sports,,included,Provisionally included
+sports_way_1081940659,way,1081940659,sports,,included,Provisionally included
+sports_way_1083459760,way,1083459760,sports,,excluded,Explicit access restriction
+sports_way_1083721587,way,1083721587,sports,,included,Provisionally included
+sports_way_1134825970,way,1134825970,sports,,review,Swimming pool with uncertain public access
+sports_way_1134825972,way,1134825972,sports,,review,Swimming pool with uncertain public access
+sports_way_1134825974,way,1134825974,sports,,review,Swimming pool with uncertain public access
+sports_way_1134828607,way,1134828607,sports,,review,Swimming pool with uncertain public access
+sports_way_1134828608,way,1134828608,sports,,review,Swimming pool with uncertain public access
+sports_way_1134828610,way,1134828610,sports,,review,Swimming pool with uncertain public access
+sports_way_1134828613,way,1134828613,sports,,review,Swimming pool with uncertain public access
+sports_way_1134832884,way,1134832884,sports,,review,Swimming pool with uncertain public access
+sports_way_1134832886,way,1134832886,sports,,review,Swimming pool with uncertain public access
+sports_way_1134832887,way,1134832887,sports,,review,Swimming pool with uncertain public access
+sports_way_1134832890,way,1134832890,sports,,review,Swimming pool with uncertain public access
+sports_way_1134832891,way,1134832891,sports,,review,Swimming pool with uncertain public access
+sports_way_1134832897,way,1134832897,sports,,review,Swimming pool with uncertain public access
+sports_way_1134832910,way,1134832910,sports,,review,Swimming pool with uncertain public access
+sports_way_1134931991,way,1134931991,sports,,review,Swimming pool with uncertain public access
+sports_way_1134931992,way,1134931992,sports,,review,Swimming pool with uncertain public access
+sports_way_1134931993,way,1134931993,sports,,review,Swimming pool with uncertain public access
+sports_way_1134931994,way,1134931994,sports,,review,Swimming pool with uncertain public access
+sports_way_1134931995,way,1134931995,sports,,review,Swimming pool with uncertain public access
+sports_way_1134931999,way,1134931999,sports,,review,Swimming pool with uncertain public access
+sports_way_1134932000,way,1134932000,sports,,review,Swimming pool with uncertain public access
+sports_way_1134932001,way,1134932001,sports,,review,Swimming pool with uncertain public access
+sports_way_1135083429,way,1135083429,sports,,review,Swimming pool with uncertain public access
+sports_way_1135087662,way,1135087662,sports,,review,Swimming pool with uncertain public access
+sports_way_1135087663,way,1135087663,sports,,review,Swimming pool with uncertain public access
+sports_way_1135158928,way,1135158928,sports,,review,Swimming pool with uncertain public access
+sports_way_1135158931,way,1135158931,sports,,review,Swimming pool with uncertain public access
+sports_way_1135161507,way,1135161507,sports,,review,Swimming pool with uncertain public access
+sports_way_1135161508,way,1135161508,sports,,review,Swimming pool with uncertain public access
+sports_way_1135161509,way,1135161509,sports,,review,Swimming pool with uncertain public access
+sports_way_1135161510,way,1135161510,sports,,review,Swimming pool with uncertain public access
+sports_way_1135161511,way,1135161511,sports,,review,Swimming pool with uncertain public access
+sports_way_1135161519,way,1135161519,sports,,review,Swimming pool with uncertain public access
+sports_way_1135165335,way,1135165335,sports,,review,Swimming pool with uncertain public access
+sports_way_1135166949,way,1135166949,sports,,review,Swimming pool with uncertain public access
+sports_way_1135169515,way,1135169515,sports,,review,Swimming pool with uncertain public access
+sports_way_1135177499,way,1135177499,sports,,review,Swimming pool with uncertain public access
+sports_way_1135177530,way,1135177530,sports,,review,Swimming pool with uncertain public access
+sports_way_1135177539,way,1135177539,sports,,review,Swimming pool with uncertain public access
+sports_way_1135177540,way,1135177540,sports,,review,Swimming pool with uncertain public access
+sports_way_1135382989,way,1135382989,sports,,review,Sports facility inside school area
+sports_way_1135389173,way,1135389173,sports,,review,Swimming pool with uncertain public access
+sports_way_1135389182,way,1135389182,sports,,review,Swimming pool with uncertain public access
+sports_way_1135392221,way,1135392221,sports,,review,Swimming pool with uncertain public access
+sports_way_1135392239,way,1135392239,sports,,review,Swimming pool with uncertain public access
+sports_way_1135434242,way,1135434242,sports,,review,Swimming pool with uncertain public access
+sports_way_1138455065,way,1138455065,sports,,review,Swimming pool with uncertain public access
+sports_way_1138665299,way,1138665299,sports,,review,Swimming pool with uncertain public access
+sports_way_1138669365,way,1138669365,sports,,review,Swimming pool with uncertain public access
+sports_way_1138669368,way,1138669368,sports,,review,Swimming pool with uncertain public access
+sports_way_1149756545,way,1149756545,sports,,review,Swimming pool with uncertain public access
+sports_way_1159884817,way,1159884817,sports,,included,Provisionally included
+sports_way_1196644765,way,1196644765,sports,,review,Swimming pool with uncertain public access
+sports_way_1196644779,way,1196644779,sports,,review,Swimming pool with uncertain public access
+sports_way_1196644842,way,1196644842,sports,,review,Swimming pool with uncertain public access
+sports_way_1196644851,way,1196644851,sports,,review,Swimming pool with uncertain public access
+sports_way_1202470316,way,1202470316,sports,,included,Provisionally included
+sports_way_1215334038,way,1215334038,sports,,review,Swimming pool with uncertain public access
+sports_way_1215334051,way,1215334051,sports,,review,Swimming pool with uncertain public access
+sports_way_1248799810,way,1248799810,sports,,review,Sports facility inside school area
+sports_way_1259670644,way,1259670644,sports,,review,Swimming pool with uncertain public access
+sports_way_1265818417,way,1265818417,sports,,included,Provisionally included
+sports_way_1265874848,way,1265874848,sports,,review,Swimming pool with uncertain public access
+sports_way_1266085704,way,1266085704,sports,,included,Provisionally included
+sports_way_1266206378,way,1266206378,sports,,review,Swimming pool with uncertain public access
+sports_way_1266206380,way,1266206380,sports,,review,Swimming pool with uncertain public access
+sports_way_1266206399,way,1266206399,sports,,review,Swimming pool with uncertain public access
+sports_way_1266206400,way,1266206400,sports,,included,Provisionally included
+sports_way_1266206407,way,1266206407,sports,,review,Swimming pool with uncertain public access
+sports_way_1266206409,way,1266206409,sports,,review,Swimming pool with uncertain public access
+sports_way_1266206414,way,1266206414,sports,,review,Swimming pool with uncertain public access
+sports_way_1266206415,way,1266206415,sports,,review,Swimming pool with uncertain public access
+sports_way_1266436795,way,1266436795,sports,,included,Provisionally included
+sports_way_1266436819,way,1266436819,sports,,included,Provisionally included
+sports_way_1266436822,way,1266436822,sports,,review,Swimming pool with uncertain public access
+sports_way_1266436823,way,1266436823,sports,,included,Provisionally included
+sports_way_1266473874,way,1266473874,sports,,review,Swimming pool with uncertain public access
+sports_way_1282020124,way,1282020124,sports,,included,Provisionally included
+sports_way_1282491098,way,1282491098,sports,,review,Swimming pool with uncertain public access
+sports_way_1423525048,way,1423525048,sports,,included,Provisionally included
+sports_way_1423525049,way,1423525049,sports,,included,Provisionally included
+sports_way_1491062776,way,1491062776,sports,,included,Provisionally included
+sports_way_1491062778,way,1491062778,sports,,included,Provisionally included
+sports_way_1537434408,way,1537434408,sports,,excluded,Explicit access restriction
+sports_way_1557921679,way,1557921679,sports,,included,Provisionally included
