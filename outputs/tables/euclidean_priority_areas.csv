@@ -1,0 +1,83 @@
+section_id,population,supermarkets,pharmacies,schools,green_areas,public_transport,sports,accessibility_score,accessibility_index,accessibility_pct,accessibility_class,missing_categories,missing_service_categories,x_utm,y_utm
+651160001134,411,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",483689.5500165258,4503300.916206602
+651160001024,270,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",485683.92737096874,4503014.258664454
+651160001121,257,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",485104.4725164927,4502889.180097757
+651160001089,211,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",484521.19298052916,4506110.078333013
+651160001183,207,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",483266.2114706244,4504432.060081895
+651160001088,187,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",484202.17073365254,4506169.2093008105
+651160001026,146,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",485891.1117342461,4503138.887198875
+651160001135,143,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",485353.3595046656,4502781.939360704
+651160001125,133,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",487319.05691989395,4503344.513614315
+651160001029,122,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",485874.31544702355,4503550.369175541
+651160001114,119,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",484890.6349591589,4502300.399051357
+651160001042,116,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",482932.4843145261,4504686.156082844
+651160001095,94,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",484783.3214978224,4506058.159796331
+651160001025,90,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",485609.16761063575,4503228.234064935
+651160001028,86,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",485861.704280684,4503456.219553663
+651160001112,69,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",484861.85009157535,4502983.928662287
+651160001110,64,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",484428.418200835,4502503.265238831
+651160001113,63,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",484533.9970538401,4502678.425943922
+651160001124,54,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",485583.82540693716,4502607.981828102
+651160001220,48,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",482655.9263710509,4504725.86551467
+651160001521,37,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",486517.99090821226,4503557.099521179
+651160001123,36,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",487588.184686227,4501403.785705419
+651160001222,36,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",485946.5410248294,4503438.552617023
+651160001242,34,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",485901.05481255206,4503803.668336778
+651160001475,33,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",485077.47735761316,4503097.83960709
+651160001476,32,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",486924.9682791312,4503498.433465701
+651160001120,30,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",485080.17533938657,4501881.788756978
+651160001474,27,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",485279.09634418366,4503253.531853017
+651160001187,23,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",486842.4739281606,4501812.514837374
+651160001139,19,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",486097.48604666267,4503354.536518069
+651160001201,18,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",488101.19421483093,4501107.841907999
+651160001027,12,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",485904.62494534627,4503388.0544662345
+651160001190,11,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",484380.0003729972,4507124.311175449
+651160001500,11,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",488355.12586552696,4500560.741265528
+651160001202,2,0,0,0,0,0,0,0,0.0,0.0,No accessibility,6,"supermarkets, pharmacies, schools, green_areas, public_transport, sports",488257.89293892717,4501368.277725687
+651160001086,605,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",484124.8614614586,4505909.348230189
+651160001083,428,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",483056.0734118682,4506243.218316283
+651160001192,425,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",479075.20121705893,4504519.943883601
+651160001084,301,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",483319.99767200457,4506027.556232392
+651160001090,219,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",484312.78757669387,4505532.077841667
+651160001030,189,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",485520.2369063201,4503689.775336902
+651160001033,168,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",485356.54316296405,4503729.575474203
+651160001037,164,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",484500.3729804545,4503481.633257531
+651160001085,150,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",483560.0288984467,4506173.904519942
+651160001040,141,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",484742.9299596348,4504319.850593003
+651160001039,134,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",484745.24669552635,4504249.596041581
+651160001034,107,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",485025.71438207163,4503960.866765169
+651160001035,107,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",484773.26929630386,4503935.456953904
+651160001185,101,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",485435.69544613,4504677.768732343
+651160001032,96,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",485655.8168079959,4503809.556298438
+651160001106,90,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",483487.61604332644,4506447.868525519
+651160001186,82,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",485237.09651291824,4501396.966380965
+651160001191,80,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",482759.15033419256,4506691.645293739
+651160001104,79,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",482522.8250672077,4504813.707312738
+651160001111,73,1,0,0,0,0,0,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"pharmacies, schools, green_areas, public_transport, sports",484505.39899023145,4502274.032130888
+651160001116,73,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",484777.88123070233,4505011.295969838
+651160001276,62,0,0,0,0,1,0,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, sports",482409.12786958815,4504083.751852967
+651160001036,49,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",484722.84724229504,4503715.48605687
+651160001118,49,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",484590.7483469909,4505830.311512478
+651160001181,43,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",488962.1840371365,4501172.956408788
+651160001221,41,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",482374.72883261985,4504622.798631748
+651160001136,38,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",483949.20846227184,4503917.541014435
+651160001244,34,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",484258.62810842344,4505926.301152516
+651160001117,33,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",484417.17369399045,4505212.374758303
+651160001240,32,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",484816.32894303714,4504030.916290376
+651160001200,25,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",488951.56887921714,4500656.498068483
+651160001143,21,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",485124.6410669964,4503569.744985177
+651160001127,16,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",486347.47034016985,4497565.187091788
+651160001499,13,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",488508.44781927153,4500572.978622512
+651160001141,12,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",484795.8166628912,4503676.932593558
+651160001144,12,0,0,0,0,0,1,1,0.16666666666666666,16.666666666666664,Very low accessibility,5,"supermarkets, pharmacies, schools, green_areas, public_transport",484734.2534782789,4503433.359294342
+651160001180,608,1,0,0,0,0,1,2,0.3333333333333333,33.33333333333333,Very low accessibility,4,"pharmacies, schools, green_areas, public_transport",487308.4455616983,4498785.036160324
+651160001105,262,0,0,0,0,1,1,2,0.3333333333333333,33.33333333333333,Very low accessibility,4,"supermarkets, pharmacies, schools, green_areas",482590.36149695935,4503859.882150538
+651160001019,199,1,0,0,0,0,1,2,0.3333333333333333,33.33333333333333,Very low accessibility,4,"pharmacies, schools, green_areas, public_transport",487944.6473972932,4500263.113893868
+651160001272,189,0,0,0,0,1,1,2,0.3333333333333333,33.33333333333333,Very low accessibility,4,"supermarkets, pharmacies, schools, green_areas",482121.31100842316,4504309.753272897
+651160001016,91,1,0,0,0,0,1,2,0.3333333333333333,33.33333333333333,Very low accessibility,4,"pharmacies, schools, green_areas, public_transport",488010.0005095856,4499895.0982300285
+651160001014,75,0,0,0,1,0,1,2,0.3333333333333333,33.33333333333333,Very low accessibility,4,"supermarkets, pharmacies, schools, public_transport",488904.02705982095,4499871.730269676
+651160001015,50,0,0,0,1,0,1,2,0.3333333333333333,33.33333333333333,Very low accessibility,4,"supermarkets, pharmacies, schools, public_transport",488730.871161027,4499731.254911128
+651160001481,12,0,0,0,1,0,1,2,0.3333333333333333,33.33333333333333,Very low accessibility,4,"supermarkets, pharmacies, schools, public_transport",488941.3833364062,4500345.825200373
+651160001169,11,0,0,0,0,1,1,2,0.3333333333333333,33.33333333333333,Very low accessibility,4,"supermarkets, pharmacies, schools, green_areas",482345.3603391843,4503793.936511
+651160001188,4,1,0,0,0,0,1,2,0.3333333333333333,33.33333333333333,Very low accessibility,4,"pharmacies, schools, green_areas, public_transport",486455.4225674667,4497698.208114247
+651160001225,3,1,0,0,0,0,1,2,0.3333333333333333,33.33333333333333,Very low accessibility,4,"pharmacies, schools, green_areas, public_transport",487803.8296050447,4499201.447373935
