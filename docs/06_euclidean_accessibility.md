@@ -1,404 +1,417 @@
-# Urban15-Salerno — Euclidean Accessibility Analysis
+# Urban15-Salerno — Analisi dell'accessibilità euclidea
 
-## 1. Overview
+## 1. Panoramica generale
 
-The Euclidean accessibility analysis evaluates the potential accessibility of essential urban services within the Municipality of Salerno according to the 15-minute city concept.
+L'analisi dell'accessibilità euclidea valuta la potenziale accessibilità ai servizi urbani essenziali all'interno del Comune di Salerno, secondo il concetto della città dei 15 minuti.
 
-The analysis integrates ISTAT 2021 demographic and territorial data with service destinations derived from OpenStreetMap.
+L'analisi integra i dati demografici e territoriali ISTAT 2021 con le destinazioni dei servizi ricavate da OpenStreetMap.
 
-It provides a baseline for comparison with network-based accessibility analysis and supports the identification of underserved areas and potential locations for future urban services.
+Essa fornisce una base di riferimento per il confronto con l'analisi dell'accessibilità sulla rete pedonale e supporta l'individuazione delle aree sottoservite e delle potenziali localizzazioni di nuovi servizi urbani.
 
-## 2. Objectives
+## 2. Obiettivi
 
-- Calculate theoretical territorial coverage for each service category.
-- Determine the nearest service destination for each population origin.
-- Estimate the population served within 15 minutes.
-- Analyze minimum distances and estimated walking times.
-- Calculate a composite accessibility index.
-- Identify underserved census sections.
-- Produce reusable spatial datasets, statistical tables and thematic maps.
-- Ensure comparability with network-based accessibility analysis.
+- Calcolare la copertura territoriale teorica per ciascuna categoria di servizi.
+- Individuare la destinazione più vicina per ciascuna origine della popolazione.
+- Stimare la popolazione servita entro 15 minuti.
+- Analizzare le distanze minime e i tempi di percorrenza pedonale stimati.
+- Calcolare un indice composito di accessibilità.
+- Individuare le sezioni censuarie sottoservite.
+- Produrre dataset spaziali riutilizzabili, tabelle statistiche e mappe tematiche.
+- Garantire la confrontabilità con l'analisi dell'accessibilità sulla rete pedonale.
 
-## 3. Input Datasets
+## 3. Dataset di input
 
-| Dataset | Description |
+| Dataset | Descrizione |
 |---|---|
-| origins.gpkg | 1,067 population origins |
-| destinations.gpkg | 397 destination points associated with 370 services |
-| salerno_boundary.gpkg | ISTAT municipal boundary |
-| study_area_buffer1000.gpkg | Extended study area |
-| census_areas.gpkg | 1,378 ISTAT census sections |
+| origins.gpkg | 1.067 origini della popolazione |
+| destinations.gpkg | 397 punti di destinazione associati a 370 servizi |
+| salerno_boundary.gpkg | Confine comunale ISTAT |
+| study_area_buffer1000.gpkg | Area di studio estesa |
+| census_areas.gpkg | 1.378 sezioni censuarie ISTAT |
 
-All spatial calculations are performed in EPSG:32633.
+Tutti i calcoli spaziali vengono effettuati nel sistema di riferimento EPSG:32633.
 
-The municipal area is approximately 59.763769 km², while the extended study area is approximately 106.928710 km².
+La superficie comunale è pari a circa 59,763769 km², mentre l'area di studio estesa ha una superficie pari a circa 106,928710 km².
 
-## 4. Demographic Reference
+## 4. Riferimento demografico
 
-The total municipal population recorded in the ISTAT 2021 census dataset is 128,136 residents.
+La popolazione comunale complessiva registrata nel dataset del censimento ISTAT 2021 è pari a 128.136 residenti.
 
-| Population category | Census sections | Residents |
+| Categoria della popolazione | Sezioni censuarie | Residenti |
 |---|---:|---:|
-| Evaluated | 1,067 | 128,107 |
-| Uninhabited | 310 | 0 |
-| Non-localizable fictitious section | 1 | 29 |
-| Total | 1,378 | 128,136 |
+| Valutabile | 1.067 | 128.107 |
+| Disabitata | 310 | 0 |
+| Sezione fittizia non localizzabile | 1 | 29 |
+| Totale | 1.378 | 128.136 |
 
-Each inhabited and localizable census section is represented by an internal representative point.
+Ogni sezione censuaria abitata e localizzabile è rappresentata da un punto rappresentativo interno alla relativa geometria.
 
-The population associated with each origin is used as a demographic weight.
+La popolazione associata a ciascuna origine viene utilizzata come peso demografico.
 
-The 29 non-localizable residents are excluded from spatial accessibility calculations but retained in the demographic reference totals.
+I 29 residenti non localizzabili vengono esclusi dai calcoli spaziali di accessibilità, ma vengono mantenuti nei totali demografici di riferimento.
 
-## 5. Accessibility Parameters
+## 5. Parametri di accessibilità
 
-The Euclidean and network-based analyses adopt shared methodological parameters.
+L'analisi euclidea e l'analisi sulla rete pedonale adottano parametri metodologici condivisi.
 
-| Parameter | Value |
+| Parametro | Valore |
 |---|---|
-| Walking speed | 4 km/h |
-| Walking speed in meters per second | 1.111111 m/s |
-| Maximum travel time | 15 minutes |
-| Time threshold | 900 seconds |
-| Euclidean distance threshold | 1,000 meters |
-| Threshold type | Inclusive |
-| Service categories | 6 |
-| Category weights | Equal |
-| Weight per category | 1/6 |
+| Velocità di cammino | 4 km/h |
+| Velocità di cammino in metri al secondo | 1,111111 m/s |
+| Tempo massimo di percorrenza | 15 minuti |
+| Soglia temporale | 900 secondi |
+| Soglia di distanza euclidea | 1.000 metri |
+| Tipo di soglia | Inclusiva |
+| Categorie di servizi | 6 |
+| Pesi delle categorie | Uguali |
+| Peso per categoria | 1/6 |
 
-A service destination is considered reachable when its estimated travel time is less than or equal to 900 seconds.
+Una destinazione viene considerata raggiungibile quando il tempo di percorrenza stimato è minore o uguale a 900 secondi.
 
-## 6. Service Categories
+## 6. Categorie di servizi
 
-| Category | Services | Destinations |
+| Categoria | Servizi | Destinazioni |
 |---|---:|---:|
-| supermarkets | 34 | 34 |
-| pharmacies | 19 | 19 |
-| schools | 20 | 22 |
-| green_areas | 90 | 115 |
-| public_transport | 94 | 94 |
-| sports | 113 | 113 |
-| Total | 370 | 397 |
+| Supermercati (supermarkets) | 34 | 34 |
+| Farmacie (pharmacies) | 19 | 19 |
+| Scuole (schools) | 20 | 22 |
+| Aree verdi (green_areas) | 90 | 115 |
+| Trasporto pubblico (public_transport) | 94 | 94 |
+| Strutture sportive (sports) | 113 | 113 |
+| Totale | 370 | 397 |
 
-Some services are associated with multiple destination points representing mapped entrances.
+Alcuni servizi sono associati a più punti di destinazione che rappresentano gli ingressi mappati.
 
-The same destination dataset is used in both accessibility models.
+Lo stesso dataset delle destinazioni viene utilizzato in entrambi i modelli di accessibilità.
 
-## 7. Territorial Accessibility Analysis
+## 7. Analisi dell'accessibilità territoriale
 
-### 7.1 Individual Destination Buffers
+### 7.1 Generazione dei buffer individuali delle destinazioni
 
-A buffer with a radius of 1,000 meters was generated around each of the 397 service destinations.
+È stato generato un buffer con un raggio di 1.000 metri attorno a ciascuna delle 397 destinazioni dei servizi.
 
-The buffer represents theoretical accessibility based on a constant walking speed and straight-line distance.
+Il buffer rappresenta l'accessibilità teorica, assumendo una velocità di cammino costante e una distanza misurata in linea retta.
 
-Circular geometries were approximated using 64 segments per quadrant.
+Le geometrie circolari sono state approssimate utilizzando 64 segmenti per quadrante.
 
-All 397 resulting geometries were valid and non-empty.
+Tutte le 397 geometrie risultanti sono valide e non vuote.
 
-The mean individual buffer area was approximately 3.141277 km².
+La superficie media di ciascun buffer individuale è pari a circa 3,141277 km².
 
-### 7.2 Dissolve by Category
+### 7.2 Aggregazione dei buffer per categoria mediante Dissolve
 
-Individual destination buffers were dissolved according to their service category.
+I buffer individuali delle destinazioni sono stati aggregati in base alla rispettiva categoria di servizio mediante l'operazione di Dissolve.
 
-This operation produced six MultiPolygon geometries and removed overlapping areas within each category.
+Questa operazione ha prodotto sei geometrie di tipo multipoligono (MultiPolygon), eliminando le sovrapposizioni interne a ciascuna categoria.
 
-The Dissolve operation prevents multiple counting of overlapping coverage surfaces.
+L'operazione di Dissolve impedisce il conteggio multiplo delle superfici di copertura sovrapposte.
 
-### 7.3 Intersection with the Municipal Boundary
+### 7.3 Intersezione con il confine comunale
 
-The dissolved buffers were intersected with the municipal boundary.
+I buffer aggregati sono stati intersecati con il confine comunale mediante l'operazione di Intersection.
 
-This operation restricts territorial coverage calculations to the Municipality of Salerno while preserving the contribution of services located outside the administrative boundary.
+Questa operazione limita il calcolo della copertura territoriale al Comune di Salerno, preservando il contributo dei servizi situati al di fuori del confine amministrativo.
 
-### 7.4 Territorial Coverage Results
+### 7.4 Risultati della copertura territoriale
 
-| Category | Covered area (km²) | Uncovered area (km²) | Coverage (%) |
+| Categoria | Superficie coperta (km²) | Superficie non coperta (km²) | Copertura (%) |
 |---|---:|---:|---:|
-| Sports | 39.9599 | 19.8039 | 66.8630 |
-| Supermarkets | 25.4798 | 34.2840 | 42.6341 |
-| Public transport | 24.4225 | 35.3413 | 40.8651 |
-| Green areas | 23.5828 | 36.1809 | 39.4601 |
-| Schools | 19.9750 | 39.7887 | 33.4233 |
-| Pharmacies | 15.6099 | 44.1538 | 26.1194 |
+| Strutture sportive | 39,9599 | 19,8039 | 66,8630 |
+| Supermercati | 25,4798 | 34,2840 | 42,6341 |
+| Trasporto pubblico | 24,4225 | 35,3413 | 40,8651 |
+| Aree verdi | 23,5828 | 36,1809 | 39,4601 |
+| Scuole | 19,9750 | 39,7887 | 33,4233 |
+| Farmacie | 15,6099 | 44,1538 | 26,1194 |
 
-Sports facilities provide the highest theoretical territorial coverage, while pharmacies provide the lowest.
+Le strutture sportive presentano la maggiore copertura territoriale teorica, mentre le farmacie presentano la copertura minore.
 
-Territorial coverage does not directly represent population coverage because residents are not uniformly distributed across the municipality.
+La copertura territoriale non rappresenta direttamente la copertura demografica, poiché i residenti non sono distribuiti uniformemente all'interno del territorio comunale.
 
-## 8. Euclidean Distance Analysis
+## 8. Analisi delle distanze euclidee
 
-### 8.1 Origin-Destination Distance Matrix
+### 8.1 Matrice delle distanze origine-destinazione
 
-The coordinates of population origins and service destinations were extracted from their projected point geometries.
+Le coordinate delle origini della popolazione e delle destinazioni dei servizi sono state estratte dalle rispettive geometrie puntuali nel sistema di riferimento proiettato.
 
-Pairwise Euclidean distances were calculated using the SciPy cdist function.
+Le distanze euclidee tra tutte le coppie origine-destinazione sono state calcolate utilizzando la funzione cdist della libreria SciPy.
 
-The Euclidean distance is defined as the square root of the sum of the squared differences between the X and Y coordinates of two points.
+La distanza euclidea è definita come la radice quadrata della somma dei quadrati delle differenze tra le coordinate X e Y di due punti.
 
-The resulting distance matrix contains:
+La matrice delle distanze risultante contiene:
 
-- 1,067 rows.
-- 397 columns.
-- 423,599 pairwise distances.
+- 1.067 righe.
+- 397 colonne.
+- 423.599 distanze tra coppie origine-destinazione.
 
-The calculated distances were finite and non-negative.
+Tutte le distanze calcolate sono finite e non negative.
 
-| Indicator | Value |
+| Indicatore | Valore |
 |---|---:|
-| Minimum pairwise distance | 3.29 m |
-| Maximum pairwise distance | 12,743.50 m |
-| Mean pairwise distance | 3,666.41 m |
+| Distanza minima tra coppie | 3,29 m |
+| Distanza massima tra coppie | 12.743,50 m |
+| Distanza media tra coppie | 3.666,41 m |
 
-The overall pairwise mean is a descriptive matrix statistic and should not be interpreted as the average distance residents must travel to their nearest service.
+La media complessiva delle distanze tra tutte le coppie costituisce una statistica descrittiva della matrice e non deve essere interpretata come la distanza media che i residenti devono percorrere per raggiungere il servizio più vicino.
 
-### 8.2 Nearest Destination Selection
+### 8.2 Selezione della destinazione più vicina
 
-For each population origin and service category, the destination with the minimum Euclidean distance was selected.
+Per ogni origine della popolazione e per ogni categoria di servizi è stata selezionata la destinazione caratterizzata dalla distanza euclidea minima.
 
-For services with multiple destination points, the closest destination contributes to the minimum-distance calculation.
+Nel caso di servizi associati a più punti di destinazione, il punto più vicino contribuisce alla determinazione della distanza minima.
 
-In the event of identical minimum distances, the first destination in dataset order is selected.
+In presenza di distanze minime identiche, viene selezionata la prima destinazione secondo l'ordine del dataset.
 
-Travel time is calculated by dividing distance in meters by walking speed in meters per second.
+Il tempo di percorrenza viene calcolato dividendo la distanza espressa in metri per la velocità di cammino espressa in metri al secondo.
 
-Numerical distances are used for accessibility classification to avoid inaccuracies introduced by polygonal buffer approximations.
+Per classificare l'accessibilità vengono utilizzate le distanze numeriche, evitando le eventuali imprecisioni introdotte dall'approssimazione poligonale dei buffer.
 
-### 8.3 Accessibility Classification
+### 8.3 Classificazione dell'accessibilità
 
-The shared accessibility evaluation statuses are:
+Gli stati condivisi per la valutazione dell'accessibilità sono:
 
-- reachable: minimum estimated travel time within 900 seconds.
-- beyond_threshold: minimum estimated travel time exceeding 900 seconds.
-- unreachable: no available route in the network model.
-- not_evaluable: missing or unreliable evaluation.
+- **reachable:** il tempo minimo di percorrenza stimato è minore o uguale a 900 secondi.
+- **beyond_threshold:** il tempo minimo di percorrenza stimato supera i 900 secondi.
+- **unreachable:** non esiste un percorso disponibile nel modello di rete.
+- **not_evaluable:** la valutazione è mancante oppure non affidabile.
 
-Only reachable and beyond_threshold occur in the validated Euclidean results.
+Nei risultati validati dell'analisi euclidea compaiono soltanto gli stati reachable e beyond_threshold.
 
-| Evaluation status | Records |
+| Stato della valutazione | Numero di record |
 |---|---:|
-| reachable | 5,660 |
+| reachable | 5.660 |
 | beyond_threshold | 742 |
 | unreachable | 0 |
 | not_evaluable | 0 |
-| Total | 6,402 |
+| Totale | 6.402 |
 
-These records represent origin-category combinations rather than individual residents.
+Questi record rappresentano combinazioni origine-categoria e non singoli residenti.
 
-## 9. Shared Accessibility Output Schema
+## 9. Schema condiviso dei risultati di accessibilità
 
-The main output is organized in long format, with six records for each population origin.
+Il risultato principale dell'analisi è organizzato in formato lungo, con sei record per ciascuna origine della popolazione.
 
-The shared output contains the following columns:
+Lo schema condiviso dei risultati contiene le seguenti colonne:
 
-| Attribute | Description |
+| Attributo | Descrizione |
 |---|---|
-| section_id | Unique census section identifier |
-| category | Service category |
-| population | Number of represented residents |
-| min_distance_m | Minimum Euclidean distance |
-| min_time_s | Minimum estimated travel time |
-| reachable_15min | Boolean accessibility indicator |
-| evaluation_status | Accessibility evaluation status |
-| service_id | Selected service identifier |
-| destination_id | Selected destination identifier |
+| section_id | Identificativo univoco della sezione censuaria |
+| category | Categoria del servizio |
+| population | Numero di residenti rappresentati |
+| min_distance_m | Distanza euclidea minima |
+| min_time_s | Tempo minimo di percorrenza stimato |
+| reachable_15min | Indicatore booleano di accessibilità entro 15 minuti |
+| evaluation_status | Stato della valutazione dell'accessibilità |
+| service_id | Identificativo del servizio selezionato |
+| destination_id | Identificativo della destinazione selezionata |
 
-The combination of section_id and category constitutes the unique comparison key.
+La combinazione degli attributi section_id e category costituisce la chiave univoca utilizzata per il confronto tra i modelli di accessibilità.
 
-The main output is saved as:
+Il risultato principale viene salvato nel file:
 
-outputs/tables/accessibility_euclidean.csv
+`outputs/tables/accessibility_euclidean.csv`
 
-## 10. Population Accessibility Analysis
+## 10. Analisi dell'accessibilità della popolazione
 
-Population coverage is calculated by summing the number of residents represented by origins within the accessibility threshold for each category.
+La copertura demografica viene calcolata sommando il numero di residenti rappresentati dalle origini che rientrano nella soglia di accessibilità per ciascuna categoria di servizi.
 
-Population percentages are primarily calculated using the 128,107 evaluable residents.
+Le percentuali demografiche vengono calcolate principalmente utilizzando i 128.107 residenti valutabili.
 
-Additional percentages relative to the total municipal population are preserved in the exported population summary.
+Nel riepilogo demografico esportato vengono inoltre conservate le percentuali calcolate rispetto alla popolazione comunale complessiva.
 
-### 10.1 Population Coverage Results
+### 10.1 Risultati della copertura demografica
 
-| Category | Served residents | Residents beyond threshold | Coverage (%) |
+| Categoria | Residenti serviti | Residenti oltre la soglia | Copertura (%) |
 |---|---:|---:|---:|
-| Sports | 124,721 | 3,386 | 97.3569 |
-| Green areas | 116,838 | 11,269 | 91.2034 |
-| Public transport | 115,358 | 12,749 | 90.0482 |
-| Supermarkets | 114,052 | 14,055 | 89.0287 |
-| Pharmacies | 108,376 | 19,731 | 84.5980 |
-| Schools | 98,107 | 30,000 | 76.5821 |
+| Strutture sportive | 124.721 | 3.386 | 97,3569 |
+| Aree verdi | 116.838 | 11.269 | 91,2034 |
+| Trasporto pubblico | 115.358 | 12.749 | 90,0482 |
+| Supermercati | 114.052 | 14.055 | 89,0287 |
+| Farmacie | 108.376 | 19.731 | 84,5980 |
+| Scuole | 98.107 | 30.000 | 76,5821 |
 
-Sports facilities provide the highest estimated population accessibility.
+Le strutture sportive presentano il livello più elevato di accessibilità demografica stimata.
 
-Schools provide the lowest estimated population accessibility, followed by pharmacies.
+Le scuole presentano il livello più basso di accessibilità demografica stimata, seguite dalle farmacie.
 
-School accessibility is evaluated for the entire represented population rather than specifically for school-age residents.
+L'accessibilità alle scuole viene valutata considerando l'intera popolazione rappresentata e non esclusivamente i residenti in età scolastica.
 
-## 11. Territorial and Population Coverage Comparison
+## 11. Confronto tra copertura territoriale e demografica
 
-Territorial and demographic indicators were integrated using an attribute join based on the category field.
+Gli indicatori territoriali e demografici sono stati integrati mediante un'operazione di unione attributiva (Join), utilizzando il campo category.
 
-| Category | Territorial coverage (%) | Population coverage (%) | Difference (percentage points) |
+| Categoria | Copertura territoriale (%) | Copertura demografica (%) | Differenza (punti percentuali) |
 |---|---:|---:|---:|
-| Sports | 66.8630 | 97.3569 | 30.4939 |
-| Green areas | 39.4601 | 91.2034 | 51.7434 |
-| Public transport | 40.8651 | 90.0482 | 49.1831 |
-| Supermarkets | 42.6341 | 89.0287 | 46.3946 |
-| Pharmacies | 26.1194 | 84.5980 | 58.4787 |
-| Schools | 33.4233 | 76.5821 | 43.1588 |
+| Strutture sportive | 66,8630 | 97,3569 | 30,4939 |
+| Aree verdi | 39,4601 | 91,2034 | 51,7434 |
+| Trasporto pubblico | 40,8651 | 90,0482 | 49,1831 |
+| Supermercati | 42,6341 | 89,0287 | 46,3946 |
+| Farmacie | 26,1194 | 84,5980 | 58,4787 |
+| Scuole | 33,4233 | 76,5821 | 43,1588 |
 
-Population coverage exceeds territorial coverage for all six categories.
+La copertura demografica risulta superiore alla copertura territoriale per tutte e sei le categorie.
 
-This indicates that covered areas contain a disproportionately large share of the represented population.
+Questo risultato indica che nelle aree coperte si concentra una quota di popolazione rappresentata proporzionalmente maggiore rispetto alla superficie territoriale interessata.
 
-The largest difference is observed for pharmacies, demonstrating the importance of integrating demographic information into spatial accessibility assessments.
+La differenza più elevata viene osservata per le farmacie, evidenziando l'importanza dell'integrazione delle informazioni demografiche nelle valutazioni spaziali dell'accessibilità.
 
-## 12. Distance and Travel Time Statistics
+## 12. Statistiche delle distanze e dei tempi di percorrenza
 
-Descriptive statistics were calculated for minimum origin-category distances, including minimum, maximum, mean, median, standard deviation and 90th percentile.
+Sono state calcolate statistiche descrittive relative alle distanze minime per ciascuna combinazione origine-categoria, comprendenti:
 
-Population-weighted mean distances and travel times were also calculated.
+- Valore minimo.
+- Valore massimo.
+- Media.
+- Mediana.
+- Deviazione standard.
+- Novantesimo percentile.
 
-| Category | Weighted mean distance (m) | Approximate weighted mean time (min) |
+Sono state inoltre calcolate le distanze medie e i tempi medi di percorrenza ponderati sulla popolazione.
+
+| Categoria | Distanza media ponderata (m) | Tempo medio ponderato approssimativo (min) |
 |---|---:|---:|
-| Sports | 334.44 | 5.02 |
-| Green areas | 393.18 | 5.90 |
-| Public transport | 472.97 | 7.09 |
-| Supermarkets | 500.61 | 7.51 |
-| Pharmacies | 598.82 | 8.98 |
-| Schools | 657.33 | 9.86 |
+| Strutture sportive | 334,44 | 5,02 |
+| Aree verdi | 393,18 | 5,90 |
+| Trasporto pubblico | 472,97 | 7,09 |
+| Supermercati | 500,61 | 7,51 |
+| Farmacie | 598,82 | 8,98 |
+| Scuole | 657,33 | 9,86 |
 
-Population weighting accounts for the different numbers of residents associated with census section representative points.
+La ponderazione sulla popolazione tiene conto del differente numero di residenti associato ai punti rappresentativi delle sezioni censuarie.
 
-The full descriptive statistics are preserved in euclidean_distance_statistics.csv.
+Le statistiche descrittive complete sono conservate nel file:
 
-## 13. Composite Accessibility Index
+`euclidean_distance_statistics.csv`
 
-Each population origin receives one point for every service category reachable within 15 minutes.
+## 13. Indice composito di accessibilità
 
-All six categories have equal importance.
+A ciascuna origine della popolazione viene assegnato un punto per ogni categoria di servizi raggiungibile entro 15 minuti.
 
-The accessibility score ranges from 0 to 6.
+Tutte e sei le categorie possiedono la stessa importanza.
 
-The normalized accessibility index is calculated by dividing the accessibility score by six.
+Il punteggio di accessibilità assume valori compresi tra 0 e 6.
 
-The long-format accessibility table was transformed into wide format using a Pivot operation.
+L'indice normalizzato di accessibilità viene calcolato dividendo il punteggio di accessibilità per sei.
 
-The resulting indicators were integrated with the population origins using an attribute join.
+La tabella di accessibilità in formato lungo è stata trasformata in formato largo mediante un'operazione di Pivot.
 
-### 13.1 Overall Accessibility Indicators
+Gli indicatori risultanti sono stati integrati con le origini della popolazione mediante un'operazione di unione attributiva.
 
-| Indicator | Result |
+### 13.1 Indicatori complessivi di accessibilità
+
+| Indicatore | Risultato |
 |---|---:|
-| Mean accessibility score | 5.3046 |
-| Population-weighted accessibility score | 5.2882 |
-| Mean accessibility index | 88.4099% |
-| Population-weighted accessibility index | 88.1362% |
+| Punteggio medio di accessibilità | 5,3046 |
+| Punteggio di accessibilità ponderato sulla popolazione | 5,2882 |
+| Indice medio di accessibilità | 88,4099% |
+| Indice di accessibilità ponderato sulla popolazione | 88,1362% |
 
-The population-weighted accessibility index represents the average proportion of reachable service categories across represented residents.
+L'indice di accessibilità ponderato sulla popolazione rappresenta la proporzione media delle categorie di servizi raggiungibili dai residenti rappresentati.
 
-It does not represent the percentage of residents with complete accessibility.
+Non rappresenta la percentuale di residenti che possiedono un'accessibilità completa a tutte e sei le categorie.
 
-### 13.2 Population Distribution by Accessibility Score
+### 13.2 Distribuzione della popolazione per punteggio di accessibilità
 
-| Score | Origins | Population | Population (%) |
+| Punteggio | Origini | Popolazione | Popolazione (%) |
 |---|---:|---:|---:|
-| 0 | 35 | 3,251 | 2.5377 |
-| 1 | 36 | 4,292 | 3.3503 |
-| 2 | 11 | 1,504 | 1.1740 |
-| 3 | 27 | 4,688 | 3.6594 |
-| 4 | 38 | 4,798 | 3.7453 |
-| 5 | 151 | 20,548 | 16.0397 |
-| 6 | 769 | 89,026 | 69.4935 |
-| Total | 1,067 | 128,107 | 100 |
+| 0 | 35 | 3.251 | 2,5377 |
+| 1 | 36 | 4.292 | 3,3503 |
+| 2 | 11 | 1.504 | 1,1740 |
+| 3 | 27 | 4.688 | 3,6594 |
+| 4 | 38 | 4.798 | 3,7453 |
+| 5 | 151 | 20.548 | 16,0397 |
+| 6 | 769 | 89.026 | 69,4935 |
+| Totale | 1.067 | 128.107 | 100 |
 
-According to the Euclidean model, 89,026 residents can potentially reach all six service categories within 15 minutes.
+Secondo il modello euclideo, 89.026 residenti possono potenzialmente raggiungere tutte e sei le categorie di servizi entro 15 minuti.
 
-A total of 39,081 residents lack access to at least one service category within the threshold.
+Complessivamente, 39.081 residenti non possono raggiungere almeno una categoria di servizi entro la soglia stabilita.
 
-## 14. Underserved and Priority Areas
+## 14. Aree sottoservite e aree prioritarie
 
-Five accessibility classes were defined for interpretation and decision-support purposes.
+Sono state definite cinque classi di accessibilità per facilitare l'interpretazione dei risultati e supportare le decisioni.
 
-| Accessibility class | Score | Origins | Residents |
+| Classe di accessibilità | Punteggio | Origini | Residenti |
 |---|---|---:|---:|
-| No accessibility | 0 | 35 | 3,251 |
-| Very low accessibility | 1–2 | 47 | 5,796 |
-| Partial accessibility | 3–4 | 65 | 9,486 |
-| High accessibility | 5 | 151 | 20,548 |
-| Full accessibility | 6 | 769 | 89,026 |
+| Accessibilità assente | 0 | 35 | 3.251 |
+| Accessibilità molto bassa | 1–2 | 47 | 5.796 |
+| Accessibilità parziale | 3–4 | 65 | 9.486 |
+| Accessibilità alta | 5 | 151 | 20.548 |
+| Accessibilità completa | 6 | 769 | 89.026 |
 
-Origins with an accessibility score between 0 and 2 were classified as priority areas for further investigation.
+Le origini caratterizzate da un punteggio di accessibilità compreso tra 0 e 2 sono state classificate come prioritarie per ulteriori approfondimenti.
 
-The priority criterion is a project-specific methodological choice rather than a universal accessibility standard.
+Il criterio di priorità rappresenta una scelta metodologica specifica del progetto e non uno standard universale di accessibilità.
 
-The analysis identified:
+L'analisi ha individuato:
 
-- 82 priority census sections.
-- 9,047 residents in priority sections.
-- 7.0621% of the evaluable population in priority sections.
+- 82 sezioni censuarie prioritarie.
+- 9.047 residenti nelle sezioni prioritarie.
+- Il 7,0621% della popolazione valutabile residente nelle sezioni prioritarie.
 
-Missing service categories were also recorded for each population origin to support subsequent location-allocation analysis.
+Per ciascuna origine della popolazione sono state inoltre registrate le categorie di servizi mancanti, allo scopo di supportare la successiva analisi di localizzazione e allocazione dei servizi.
 
-## 15. Spatial Integration with Census Sections
+## 15. Integrazione spaziale con le sezioni censuarie
 
-Accessibility indicators were transferred from population origins to the original ISTAT census polygons using a left attribute join.
+Gli indicatori di accessibilità sono stati trasferiti dalle origini della popolazione ai poligoni censuari originali ISTAT mediante un'operazione di unione attributiva sinistra (Left Join).
 
-The matching identifiers were SEZ21_ID and section_id.
+Gli identificativi utilizzati per l'associazione sono SEZ21_ID e section_id.
 
-All 1,378 census sections were preserved.
+Tutte le 1.378 sezioni censuarie sono state preservate.
 
-Three section evaluation statuses were maintained:
+Sono stati mantenuti tre differenti stati di valutazione delle sezioni:
 
-- evaluated
-- uninhabited
-- non_localizable
+- **evaluated:** sezione valutata.
+- **uninhabited:** sezione disabitata.
+- **non_localizable:** sezione non localizzabile.
 
-Accessibility scores remain missing for the 311 excluded sections.
+I punteggi di accessibilità rimangono mancanti per le 311 sezioni escluse dall'analisi.
 
-Missing scores are not equivalent to a score of zero.
+Un punteggio mancante non equivale a un punteggio pari a zero.
 
-The accessibility value assigned to each polygon represents the result obtained at its representative point rather than the accessibility of every individual household.
+Il valore di accessibilità assegnato a ciascun poligono rappresenta il risultato ottenuto in corrispondenza del relativo punto rappresentativo e non l'accessibilità effettiva di ogni singolo nucleo familiare.
 
-## 16. Cartographic Products
+## 16. Prodotti cartografici
 
-Three principal cartographic products were generated:
+Sono stati generati tre principali prodotti cartografici:
 
-1. Territorial accessibility coverage maps for all six service categories.
-2. Composite Euclidean accessibility score map.
-3. Priority underserved areas map.
+1. Mappe della copertura territoriale di accessibilità per tutte e sei le categorie di servizi.
+2. Mappa del punteggio composito di accessibilità euclidea.
+3. Mappa delle aree prioritarie sottoservite.
 
-The accessibility score map uses seven discrete color classes corresponding to scores from 0 to 6.
+La mappa del punteggio di accessibilità utilizza sette classi cromatiche discrete, corrispondenti ai punteggi compresi tra 0 e 6.
 
-Uninhabited and non-localizable census sections are represented separately.
+Le sezioni censuarie disabitate e quelle non localizzabili vengono rappresentate separatamente.
 
-The priority areas map combines thematic polygon colors with population-proportional point symbols.
+La mappa delle aree prioritarie combina la colorazione tematica dei poligoni con simboli puntuali di dimensione proporzionale alla popolazione.
 
-The maps indicate a general concentration of higher accessibility along the urban coastal area and lower accessibility in several inland areas.
+Le mappe evidenziano una generale concentrazione dei livelli di accessibilità più elevati lungo l'area urbana costiera e livelli di accessibilità inferiori in diverse zone interne.
 
-The final location of potential interventions must be evaluated using additional spatial and network-based criteria.
+La localizzazione definitiva dei potenziali interventi deve essere valutata attraverso ulteriori criteri spaziali e analisi sulla rete pedonale.
 
-## 17. Exported Results
+## 17. Risultati esportati
 
-### 17.1 Spatial Datasets
+### 17.1 Dataset spaziali
 
-Stored in data/processed/.
+I dataset spaziali sono conservati nella cartella:
 
-| File | Features |
+`data/processed/`
+
+| File | Numero di elementi geografici |
 |---|---:|
 | euclidean_destination_buffers.gpkg | 397 |
 | euclidean_category_buffers.gpkg | 6 |
 | euclidean_municipal_coverage.gpkg | 6 |
-| euclidean_origins_accessibility.gpkg | 1,067 |
-| euclidean_census_accessibility.gpkg | 1,378 |
+| euclidean_origins_accessibility.gpkg | 1.067 |
+| euclidean_census_accessibility.gpkg | 1.378 |
 | euclidean_priority_origins.gpkg | 82 |
 
-All spatial datasets use EPSG:32633.
+Tutti i dataset spaziali utilizzano il sistema di riferimento EPSG:32633.
 
-### 17.2 Tabular Results
+### 17.2 Risultati tabellari
 
-Stored in outputs/tables/.
+I risultati tabellari sono conservati nella cartella:
+
+`outputs/tables/`
 
 - accessibility_euclidean.csv
 - euclidean_territorial_summary.csv
@@ -409,11 +422,13 @@ Stored in outputs/tables/.
 - euclidean_class_summary.csv
 - euclidean_priority_areas.csv
 
-All CSV files are exported using UTF-8 encoding.
+Tutti i file CSV vengono esportati utilizzando la codifica UTF-8.
 
-### 17.3 Maps
+### 17.3 Mappe
 
-Stored in outputs/maps/.
+I prodotti cartografici sono conservati nella cartella:
+
+`outputs/maps/`
 
 - euclidean_territorial_coverage.png
 - euclidean_territorial_coverage.pdf
@@ -422,129 +437,135 @@ Stored in outputs/maps/.
 - euclidean_priority_areas.png
 - euclidean_priority_areas.pdf
 
-## 18. Quality Assurance
+## 18. Controllo della qualità
 
-Quality controls were performed throughout the analysis.
+Durante tutte le fasi dell'analisi sono stati effettuati controlli di qualità.
 
-The main validation stages included:
+Le principali fasi di validazione comprendono:
 
-- 21 input dataset checks.
-- Geometry validation after spatial operations.
-- Coordinate and distance matrix validation.
-- 20 accessibility dataset checks.
-- Population consistency checks.
-- Composite accessibility index validation.
-- Census polygon integration validation.
-- 67 final exported output checks.
+- 21 controlli sui dataset di input.
+- Validazione geometrica successiva alle operazioni spaziali.
+- Validazione delle coordinate e della matrice delle distanze.
+- 20 controlli sul dataset di accessibilità.
+- Controlli di coerenza demografica.
+- Validazione dell'indice composito di accessibilità.
+- Validazione dell'integrazione con i poligoni censuari.
+- 67 controlli finali sui risultati esportati.
 
-All 67 final output checks were successfully passed.
+Tutti e 67 i controlli finali sono stati superati con successo.
 
-The exported datasets were reloaded directly from disk to verify their readability, structure, geometry validity and selected attribute consistency.
+I dataset esportati sono stati ricaricati direttamente dal disco per verificarne la leggibilità, la struttura, la validità geometrica e la coerenza di determinati attributi.
 
-The validation confirms technical consistency of the outputs but does not independently verify the completeness or real-world accuracy of the source data.
+La validazione conferma la coerenza tecnica dei risultati, ma non verifica in maniera indipendente la completezza o l'accuratezza dei dati rispetto al mondo reale.
 
-Cartographic file existence was verified; final visual layout inspection remains a separate task.
+È stata verificata l'esistenza dei file cartografici; il controllo visivo finale dell'impaginazione costituisce un'attività separata.
 
-## 19. Methodological Limitations
+## 19. Limiti metodologici
 
-The Euclidean accessibility model has several limitations.
+Il modello di accessibilità euclidea presenta diversi limiti metodologici.
 
-### 19.1 Straight-Line Distance
+### 19.1 Distanza in linea retta
 
-Euclidean distances do not account for the actual pedestrian network, physical barriers, street connectivity or available crossings.
+Le distanze euclidee non tengono conto della rete pedonale effettiva, delle barriere fisiche, della connettività stradale o degli attraversamenti disponibili.
 
-The model represents theoretical proximity rather than actual walking accessibility.
+Il modello rappresenta una prossimità teorica e non l'effettiva accessibilità pedonale.
 
-### 19.2 Constant Walking Speed
+### 19.2 Velocità di cammino costante
 
-A constant walking speed of 4 km/h is assumed for all residents.
+Per tutti i residenti viene ipotizzata una velocità di cammino costante pari a 4 km/h.
 
-Individual mobility differences, age, physical conditions and pedestrian preferences are not considered.
+Non vengono considerate le differenze individuali relative alla mobilità, all'età, alle condizioni fisiche e alle preferenze dei pedoni.
 
-### 19.3 Terrain and Elevation
+### 19.3 Morfologia del terreno e altitudine
 
-Slope and elevation are not included in the Euclidean model.
+La pendenza e l'altitudine non vengono considerate nel modello euclideo.
 
-This limitation is particularly relevant for the inland and hilly areas of Salerno.
+Questa limitazione risulta particolarmente rilevante per le zone interne e collinari di Salerno.
 
-### 19.4 Population Representation
+### 19.4 Rappresentazione della popolazione
 
-Each inhabited census section is represented by a single internal point.
+Ogni sezione censuaria abitata viene rappresentata mediante un unico punto interno alla relativa geometria.
 
-The actual spatial distribution of households within the section is unknown.
+La distribuzione spaziale effettiva dei nuclei familiari all'interno della sezione non è conosciuta.
 
-### 19.5 OpenStreetMap Data Quality
+### 19.5 Qualità dei dati OpenStreetMap
 
-Service availability depends on OpenStreetMap completeness, tagging accuracy and the service selection criteria.
+La rappresentazione della disponibilità dei servizi dipende dalla completezza dei dati OpenStreetMap, dall'accuratezza delle etichette descrittive (tag) e dai criteri di selezione dei servizi.
 
-Missing access attributes do not guarantee public accessibility.
+L'assenza di attributi relativi all'accesso non garantisce che un servizio sia accessibile al pubblico.
 
-Some service destinations use representative points instead of verified entrances.
+Alcune destinazioni dei servizi utilizzano punti rappresentativi anziché ingressi verificati.
 
-### 19.6 Service Capacity and Quality
+### 19.6 Capacità e qualità dei servizi
 
-The analysis does not consider opening hours, service capacity, quality, affordability or individual eligibility.
+L'analisi non considera gli orari di apertura, la capacità dei servizi, la qualità, l'accessibilità economica o i requisiti individuali di accesso.
 
-Public transport accessibility represents proximity to selected transport infrastructure rather than service frequency or connectivity.
+L'accessibilità al trasporto pubblico rappresenta la prossimità alle infrastrutture di trasporto selezionate e non la frequenza delle corse o la connettività del servizio.
 
-### 19.7 Temporal Consistency
+### 19.7 Coerenza temporale
 
-Demographic data refer to ISTAT 2021, while service data were acquired or processed in December 2026.
+I dati demografici fanno riferimento al censimento ISTAT 2021, mentre i dati relativi ai servizi sono stati acquisiti o elaborati nel mese di dicembre 2026.
 
-The exact snapshot date of OpenStreetMap data retrieved through the cache was not independently verified.
+La data esatta della versione dei dati OpenStreetMap recuperata attraverso la cache non è stata verificata in maniera indipendente.
 
-### 19.8 Extended Study Area
+### 19.8 Area di studio estesa
 
-The 1,000-meter municipal buffer reduces boundary effects for the accessibility threshold.
+Il buffer di 1.000 metri applicato al confine comunale riduce gli effetti di confine in relazione alla soglia di accessibilità.
 
-However, distances beyond the threshold refer only to destinations included in the acquired dataset and may not identify the nearest service outside the extended study area.
+Tuttavia, le distanze superiori alla soglia fanno riferimento esclusivamente alle destinazioni incluse nel dataset acquisito e potrebbero non individuare il servizio più vicino qualora questo si trovi al di fuori dell'area di studio estesa.
 
-### 19.9 Equal Category Weights
+### 19.9 Pesi uniformi delle categorie
 
-All service categories contribute equally to the composite accessibility index.
+Tutte le categorie di servizi contribuiscono con lo stesso peso al calcolo dell'indice composito di accessibilità.
 
-Alternative weights may produce different results and could be investigated through sensitivity analysis.
+L'utilizzo di pesi alternativi potrebbe produrre risultati differenti e potrebbe essere approfondito attraverso un'analisi di sensibilità.
 
-### 19.10 Priority Classification
+### 19.10 Classificazione delle aree prioritarie
 
-The priority threshold of 0–2 reachable categories is a methodological choice intended to identify particularly underserved origins.
+La soglia di priorità, corrispondente a un numero di categorie raggiungibili compreso tra 0 e 2, rappresenta una scelta metodologica finalizzata a individuare le origini particolarmente sottoservite.
 
-It does not constitute a universal standard or a definitive investment recommendation.
+Essa non costituisce uno standard universale né una raccomandazione definitiva di investimento.
 
-## 20. Conclusions and Next Steps
+## 20. Conclusioni e fasi successive
 
-The Euclidean accessibility analysis provides a theoretical baseline for evaluating the 15-minute city concept in Salerno.
+L'analisi dell'accessibilità euclidea fornisce una base teorica di riferimento per valutare il concetto della città dei 15 minuti nel Comune di Salerno.
 
-The results indicate that:
+I risultati evidenziano che:
 
-- 69.49% of the evaluable population can potentially reach all six selected service categories.
-- The population-weighted accessibility index is 88.14%.
-- Schools and pharmacies exhibit the lowest population coverage among the selected categories.
-- 82 census sections, representing 9,047 residents, have been identified as priority areas.
-- Territorial coverage alone is insufficient to evaluate population accessibility.
+- Il 69,49% della popolazione valutabile può potenzialmente raggiungere tutte e sei le categorie di servizi selezionate entro 15 minuti.
+- L'indice di accessibilità ponderato sulla popolazione è pari all'88,14%.
+- Le scuole e le farmacie presentano i livelli più bassi di copertura demografica tra le categorie selezionate.
+- Sono state individuate 82 sezioni censuarie prioritarie, rappresentative di 9.047 residenti.
+- La sola copertura territoriale non è sufficiente per valutare l'accessibilità della popolazione.
 
-The next project phase will compare these results with network-based accessibility analysis using the shared origins, destinations, parameters and output schema.
+La successiva fase del progetto prevede il confronto di questi risultati con quelli dell'analisi dell'accessibilità sulla rete pedonale, utilizzando le origini, le destinazioni, i parametri metodologici e lo schema dei risultati condivisi.
 
-The comparison will investigate differences between straight-line proximity and pedestrian network accessibility.
+Il confronto consentirà di analizzare le differenze tra la prossimità misurata in linea retta e l'accessibilità calcolata sulla rete pedonale.
 
-The integrated results will support the identification of underserved areas and the simulation of potential new service locations.
+I risultati integrati supporteranno l'individuazione delle aree sottoservite e la simulazione di potenziali localizzazioni di nuovi servizi urbani.
 
-## 21. Reproducibility
+## 21. Riproducibilità
 
-The complete Euclidean analysis is implemented in:
+L'intera analisi euclidea è implementata nel notebook:
 
-notebooks/04_euclidean_accessibility.ipynb
+`notebooks/04_euclidean_accessibility.ipynb`
 
-The analysis uses Python, GeoPandas, Pandas, NumPy, SciPy and Matplotlib.
+L'analisi utilizza Python e le seguenti librerie:
 
-All input datasets, shared parameters, intermediate calculations and exported outputs are organized within the Urban15-Salerno project repository.
+- GeoPandas.
+- Pandas.
+- NumPy.
+- SciPy.
+- Matplotlib.
 
-Original input datasets are preserved.
+Tutti i dataset di input, i parametri condivisi, i calcoli intermedi e i risultati esportati sono organizzati all'interno del repository del progetto Urban15-Salerno.
 
-## 22. Data Sources
+I dataset originali di input vengono preservati.
 
-- ISTAT — Census 2021 territorial and demographic datasets.
-- OpenStreetMap contributors — Urban service locations and mapped entrances.
-- Urban15-Salerno project — Derived population origins, selected destinations and accessibility indicators.
+## 22. Fonti dei dati
 
-OpenStreetMap data attribution: © OpenStreetMap contributors.
+- **ISTAT:** dataset territoriali e demografici del censimento 2021.
+- **OpenStreetMap:** localizzazione dei servizi urbani e degli ingressi mappati.
+- **Progetto Urban15-Salerno:** origini della popolazione derivate, destinazioni selezionate e indicatori di accessibilità.
+
+Attribuzione dei dati OpenStreetMap: © OpenStreetMap contributors.
