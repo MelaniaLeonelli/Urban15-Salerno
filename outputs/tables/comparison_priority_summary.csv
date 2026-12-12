@@ -1,0 +1,6 @@
+priority_comparison,origin_count,population,origin_pct,population_pct
+not_evaluable,0,0,0.0,0.0
+never_priority,892,106861,83.59887535145268,83.41542616718837
+always_priority,82,9047,7.6850984067478905,7.062065304784282
+new_network_priority,93,12199,8.716026241799439,9.522508528027354
+euclidean_only_priority,0,0,0.0,0.0

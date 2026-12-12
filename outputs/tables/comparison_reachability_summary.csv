@@ -1,0 +1,6 @@
+reachability_comparison,combinations,percentage
+both_reachable,5058,79.00656044985942
+euclidean_only,602,9.403311465167135
+network_only,0,0.0
+neither_reachable,742,11.590128084973445
+not_evaluable,0,0.0
