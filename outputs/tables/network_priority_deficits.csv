@@ -1,0 +1,7 @@
+category,priority_sections,underserved_priority_sections,served_priority_population,underserved_priority_population,underserved_priority_population_pct
+pharmacies,175,173,46,21200,99.78348865668832
+schools,175,171,422,20824,98.01374376353196
+supermarkets,175,160,2402,18844,88.6943424644639
+green_areas,175,157,3018,18228,85.79497317142051
+public_transport,175,142,3879,17367,81.74244563682575
+sports,175,117,9824,11422,53.76070789795726
