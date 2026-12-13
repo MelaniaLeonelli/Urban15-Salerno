@@ -783,6 +783,7 @@ L’identificativo dell’applicazione è APP-01 (Urban15-Salerno). Tutte le ela
 | MDF-10 | Perdita di accessibilità | `comparison_accessibility_loss.png` |
 | MDF-11 | Confronto delle aree prioritarie | `comparison_priority_areas_map.png` |
 | MDF-12 | Fattore di deviazione | `comparison_detour_factor_map.png` |
+| MDF-13 | Densità abitativa | `qgis/population_density.png` |
 
 ### 7.3 MDF-01 — Origini della popolazione
 
@@ -988,9 +989,26 @@ L’identificativo dell’applicazione è APP-01 (Urban15-Salerno). Tutte le ela
 
 ![MDF-12 — Fattore di deviazione](../outputs/maps/comparison_detour_factor_map.png)
 
-### 7.15 Completezza e sviluppi successivi
+### 7.15 MDF-13 — Densità abitativa
 
-Sono documentati dodici campioni distinti. Per le tre carte reticolari si adottano le impaginazioni QGIS; le corrispondenti versioni Python rimangono output analitici alternativi. I cinque grafici statistici presenti nella cartella delle mappe non sono inclusi nelle schede cartografiche. Le carte autonome della densità abitativa e della rete pedonale non sono presenti nell’insieme dei PNG esaminati: potranno essere documentate dopo la disponibilità dei rispettivi campioni. Gli output della localizzazione e allocazione saranno integrati dopo l’implementazione dell’analisi.
+| Campo | Descrizione |
+|---|---|
+| Applicazione | APP-01 — Urban15-Salerno |
+| Finalità | Rappresentare la distribuzione spaziale della densità della popolazione residente per sezione censuaria. |
+| Entità e viste rappresentate | Comune; sezione censuaria; attributi `POP21`, `area_km2`, `pop_density`, `COD_TIPO_S`. |
+| Sistema di riferimento | WGS 84 / UTM 33N — EPSG:32633 |
+| Scala e formato | A4 orizzontale, scala nominale 1:65.000 e risoluzione PNG 300 dpi secondo `demographic_analysis.md`; scala grafica 0–2 km visibile nel campione. |
+| Fonti | ISTAT — basi territoriali e dati censuari 2021; elaborazione QGIS. |
+| Simbologia e legenda | Coropleta a cinque classi per quantili, scala sequenziale YlOrRd. Intervalli arrotondati visibili in legenda (ab./km²): 3–3.641; 3.641–14.101; 14.101–24.432; 24.432–37.263; 37.263–139.309. Grigio: sezioni senza residenti; viola: sezione censuaria fittizia. Entrambe escluse dalla classificazione quantitativa. |
+| Nota interpretativa | Le densità maggiori si concentrano prevalentemente lungo la fascia urbana costiera. La densità è una media per sezione, non indica la posizione dei singoli residenti e non misura direttamente l'accessibilità. Gli estremi della legenda sono arrotondati; gli intervalli più precisi sono documentati in `demographic_analysis.md`. |
+
+**Campione dell’output cartografico**
+
+![MDF-13 — Densità abitativa](../qgis/population_density.png)
+
+### 7.16 Completezza e sviluppi successivi
+
+Sono documentati tredici campioni distinti. Per le tre carte reticolari si adottano le impaginazioni QGIS; le corrispondenti versioni Python rimangono output analitici alternativi. I cinque grafici statistici presenti nella cartella delle mappe non sono inclusi nelle schede cartografiche. La carta della densità abitativa è documentata nella MDF-13. Una carta autonoma della rete pedonale potrà essere documentata dopo la disponibilità del relativo campione. Gli output della localizzazione e allocazione saranno integrati dopo l’implementazione dell’analisi.
 
 Le differenze linguistiche e grafiche tra gli output originali sono conservate nei campioni; l’uniformazione della cartografia destinata alla presentazione costituisce un’attività di revisione finale. Le schede non attestano una verifica sul campo dei percorsi o delle condizioni di accesso ai servizi.
 

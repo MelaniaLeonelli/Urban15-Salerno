@@ -1,6 +1,6 @@
 # 02 – Analisi demografica
 
-**Stato: in corso**
+**Stato: completato**
 
 ## 1. Obiettivo
 
@@ -152,13 +152,13 @@ La deviazione standard evidenzia un'elevata variabilità demografica tra le diff
 
 La presenza di sezioni con popolazione nulla rende necessario distinguere le sezioni abitate da quelle prive di residenti durante la generazione delle origini dell'analisi di accessibilità.
 
-Le sezioni non abitate verranno mantenute nel dataset territoriale, ma non contribuiranno direttamente alla generazione dei punti rappresentativi della popolazione.
+Le sezioni non abitate sono mantenute nel dataset territoriale, ma non contribuiscono direttamente alla generazione dei punti rappresentativi della popolazione.
 
 ### Conclusioni
 
 Il campo relativo alla popolazione risulta completo e coerente con il totale comunale di riferimento.
 
-Restano da verificare l'univocità degli identificativi delle sezioni, la validità geometrica e la correttezza degli attributi derivati relativi alla superficie e alla densità abitativa.
+L'univocità degli identificativi, la validità geometrica e gli attributi derivati di superficie e densità sono stati verificati nei controlli descritti nelle sezioni 10–14.
 
 ## 10. Validazione della superficie e della densità abitativa
 
@@ -235,7 +235,7 @@ I risultati confermano:
 - Assenza di valori mancanti nella densità.
 - Presenza di una significativa eterogeneità territoriale e demografica.
 
-Restano da effettuare i controlli sulla validità geometrica, sull'univocità degli identificativi, sulla coerenza topologica e sui valori estremi.
+I controlli sulla validità geometrica, sull'univocità degli identificativi, sulla coerenza topologica e sui valori estremi sono documentati nelle sezioni 11–14.
 
 ### 10.5 Limitazioni
 
@@ -258,11 +258,11 @@ La validazione dell'attributo `SEZ21_ID` è stata effettuata mediante il pannell
 
 I risultati confermano l'univocità degli identificativi delle sezioni censuarie.
 
-L'attributo `SEZ21_ID` sarà utilizzato come chiave di collegamento tra i dataset territoriali, demografici e di accessibilità.
+L'attributo `SEZ21_ID` è utilizzato come chiave di collegamento tra i dataset territoriali, demografici e di accessibilità.
 
-Durante la generazione dei dataset condivisi, l'identificativo verrà conservato come stringa nell'attributo `section_id`, garantendo la corretta rappresentazione del codice.
+Durante la generazione dei dataset condivisi, l'identificativo è conservato come stringa nell'attributo `section_id`, garantendo la corretta rappresentazione del codice.
 
-Questa scelta permetterà di integrare i risultati dell'analisi euclidea con quelli della Network Analysis attraverso operazioni di join attributivo.
+Questa scelta permette di integrare i risultati dell'analisi euclidea con quelli della Network Analysis attraverso operazioni di join attributivo.
 
 ## 12. Validazione delle geometrie
 
@@ -298,7 +298,7 @@ Non è stato pertanto necessario applicare algoritmi di riparazione geometrica.
 
 Il controllo rappresenta un passaggio preliminare importante per garantire l'affidabilità delle successive operazioni di analisi spaziale, tra cui buffer, overlay e generazione dei punti rappresentativi.
 
-La validità delle singole geometrie non garantisce tuttavia l'assenza di sovrapposizioni o discontinuità tra poligoni adiacenti. Tali proprietà saranno oggetto di ulteriori controlli topologici.
+La validità delle singole geometrie non garantisce tuttavia l'assenza di sovrapposizioni o discontinuità tra poligoni adiacenti. Tali proprietà sono esaminate mediante i controlli topologici della sezione 13.
 
 ### Collegamenti con la teoria GIS
 
@@ -428,7 +428,7 @@ Il controllo ha individuato una sezione appartenente a questa tipologia nel comu
 
 La sezione fittizia viene mantenuta nel dataset territoriale e nelle statistiche demografiche comunali, al fine di preservare l'integrità dei dati originali.
 
-Si propone invece di:
+Il trattamento adottato prevede di:
 
 - Rappresentarla separatamente nella mappa della densità abitativa.
 - Escluderla dalla generazione dei punti rappresentativi della popolazione.
@@ -443,7 +443,7 @@ Si propone invece di:
 | Popolazione della sezione fittizia | 29 |
 | Popolazione delle restanti sezioni | 128107 |
 
-La popolazione delle restanti sezioni costituisce la base potenziale delle successive analisi di accessibilità, subordinatamente agli ulteriori controlli di qualità e localizzazione.
+La popolazione delle restanti sezioni (128107 residenti) costituisce il riferimento delle analisi di accessibilità; la generazione delle 1067 origini localizzabili è documentata in `04_population_origins.md`.
 
 ### 14.6 Considerazioni sulla qualità dei dati
 
@@ -552,7 +552,7 @@ Le concentrazioni demografiche più elevate si osservano prevalentemente lungo l
 
 La mappa costituisce una base conoscitiva per le successive analisi di accessibilità urbana.
 
-La sola distribuzione della densità non permette tuttavia di individuare le aree sottoservite, per le quali sarà necessario integrare la localizzazione dei servizi e la rete pedonale.
+La sola distribuzione della densità non permette tuttavia di individuare le aree sottoservite, per le quali sono state integrate la localizzazione dei servizi e la rete pedonale nelle analisi documentate in `06_euclidean_accessibility.md`, `07_network_analysis.md`, `09_accessibility_comparison.md` e `10_network_accessibility.md`.
 
 ### 15.7 Limitazioni
 
@@ -564,8 +564,8 @@ La sezione fittizia è rappresentata separatamente per evitare interpretazioni f
 
 ### 15.8 File di output
 
-- `outputs/maps/population_density.png`
-- `outputs/maps/population_density.pdf`
+- `qgis/population_density.png`
+- `qgis/population_density.pdf`
 - `qgis/urban15.qgz`
 
 ### 15.9 Collegamenti con la teoria GIS

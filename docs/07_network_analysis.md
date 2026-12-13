@@ -1,250 +1,252 @@
-# Urban15-Salerno — Pedestrian Network Analysis
+# Urban15-Salerno — Analisi della rete pedonale
 
-## 1. Overview
+## 1. Panoramica
 
-The network analysis estimates walking accessibility to six urban service categories within 15 minutes using the validated OpenStreetMap pedestrian network, ISTAT 2021 population origins and the shared service destinations. It implements the routing model, evaluates the influence of network snapping and provides reusable inputs for subsequent demographic, comparative and location-allocation analyses.
+L'analisi reticolare stima l'accessibilità pedonale a sei categorie di servizi urbani entro 15 minuti, utilizzando la rete pedonale OpenStreetMap validata, le origini della popolazione ISTAT 2021 e le destinazioni dei servizi condivise. Implementa il modello di instradamento, valuta l'influenza del metodo di aggancio alla rete e fornisce dati riutilizzabili per le analisi demografiche, comparative e di localizzazione e allocazione.
 
-The primary model uses nearest-edge access with virtual network nodes. Nearest-node access on the original weighted graph is retained as a sensitivity reference. The Euclidean accessibility model provides a common straight-line baseline.
+Il modello principale utilizza l'aggancio all'arco più vicino (nearest-edge) con nodi virtuali. L'aggancio al nodo più vicino (nearest-node) sul grafo ponderato originale è mantenuto come riferimento per l'analisi di sensibilità. Il modello di accessibilità euclidea costituisce il riferimento comune basato sulla distanza in linea retta.
 
-Implementation: `notebooks/05_network_analysis.ipynb`.
+Implementazione: `notebooks/05_network_analysis.ipynb`.
 
-## 2. Inputs and shared parameters
+## 2. Dati di ingresso e parametri condivisi
 
-| Input | Role |
+| Dato di ingresso | Funzione |
 |---|---|
-| `data/processed/network/salerno_walk_buffer1000_utm33n.graphml` | Validated extended pedestrian network |
-| `data/processed/origins.gpkg` | 1,067 population representative points |
-| `data/processed/destinations.gpkg` | 397 destination points associated with 370 services |
-| `outputs/tables/accessibility_euclidean.csv` | Preliminary cross-model consistency check |
+| `data/processed/network/salerno_walk_buffer1000_utm33n.graphml` | Rete pedonale estesa validata |
+| `data/processed/origins.gpkg` | 1.067 punti rappresentativi della popolazione |
+| `data/processed/destinations.gpkg` | 397 punti di destinazione associati a 370 servizi |
+| `outputs/tables/accessibility_euclidean.csv` | Verifica preliminare di coerenza tra i modelli |
 
-| Parameter | Value |
+| Parametro | Valore |
 |---|---|
-| Projected CRS | EPSG:32633 |
-| Walking speed | 4 km/h (4/3.6 m/s) |
-| Accessibility threshold | 900 seconds, inclusive |
-| Equivalent distance threshold | 1,000 m |
-| Extended study area | ISTAT municipal boundary buffered by 1,000 m |
-| Service categories | 6, equally weighted |
-| Represented residents | 128,107 |
-| Total ISTAT municipal population | 128,136 |
+| CRS proiettato | EPSG:32633 |
+| Velocità pedonale | 4 km/h (4/3,6 m/s) |
+| Soglia di accessibilità | 900 secondi, inclusiva |
+| Soglia di distanza equivalente | 1.000 m |
+| Area di studio estesa | Buffer di 1.000 m del confine comunale ISTAT |
+| Categorie di servizio | 6, con uguale peso |
+| Residenti rappresentati | 128.107 |
+| Popolazione comunale totale ISTAT | 128.136 |
 
-The 29 non-localizable residents remain in the municipal demographic reference but are not assigned to a spatial origin. All 1,067 inhabited, localizable origins and all 397 destinations are retained in both routing models. See `04_population_origins.md`, `05_osm_services.md` and `06_euclidean_accessibility.md` for the upstream datasets and shared methodology.
+I 29 residenti non localizzabili rimangono nel riferimento demografico comunale, ma non sono assegnati a un'origine spaziale. Tutte le 1.067 origini abitate e localizzabili e tutte le 397 destinazioni sono mantenute in entrambi i modelli reticolari. Per i dataset a monte e la metodologia condivisa si rimanda a `04_population_origins.md`, `05_osm_services.md` e `06_euclidean_accessibility.md`.
 
-## 3. Weighted pedestrian graph
+## 3. Grafo pedonale ponderato
 
-The original network is loaded from GraphML without a new OSM acquisition. It is a directed multigraph with 6,623 nodes and 17,894 directed edges. All connected components are retained.
+La rete originale è caricata da GraphML senza una nuova acquisizione OSM. Si tratta di un multigrafo orientato con 6.623 nodi e 17.894 archi orientati. Tutte le componenti connesse sono mantenute.
 
-For each edge, walking speed and travel time are stored as `walking_speed_kmh` and `travel_time`:
+Per ogni arco, la velocità pedonale e il tempo di percorrenza sono memorizzati negli attributi `walking_speed_kmh` e `travel_time`:
 
 `travel_time = length / walking_speed_ms`
 
-All original edge weights are finite and positive. The mean traversal time is 74.845 s and the median is 33.637 s. A total of 17,772 edges have traversal times at or below 900 s, and 122 exceed this threshold. Long edges are retained because accessibility is evaluated from cumulative path costs, not by removing individual edges.
+Tutti i pesi degli archi originali sono finiti e positivi. Il tempo medio di percorrenza è pari a 74,845 s e la mediana a 33,637 s. Complessivamente, 17.772 archi hanno tempi di percorrenza inferiori o uguali a 900 s, mentre 122 superano tale soglia. Gli archi lunghi sono mantenuti perché l'accessibilità è valutata a partire dai costi cumulativi dei percorsi, non eliminando singoli archi.
 
-Dijkstra is first tested on a synthetic directed multigraph with parallel edges. A subsequent illustrative experiment on the actual network produces a 25-node, 24-edge shortest path. Its Euclidean distance is 749.606 m (11.244 min), while its network distance is 1,269.709 m (19.046 min), with a detour factor of 1.6938. This experiment concerns two network nodes, not a population-to-service accessibility estimate.
+Dijkstra viene inizialmente verificato su un multigrafo orientato sintetico con archi paralleli. Un successivo esperimento illustrativo sulla rete effettiva produce un cammino minimo di 25 nodi e 24 archi. La distanza euclidea è pari a 749,606 m (11,244 min), mentre la distanza reticolare è pari a 1.269,709 m (19,046 min), con un fattore di deviazione di 1,6938. L'esperimento riguarda due nodi della rete, non una stima di accessibilità tra un'origine della popolazione e un servizio.
 
-## 4. Network access and snapping diagnostics
+## 4. Accesso alla rete e diagnostica dell'aggancio
 
-Population origins and service destinations are first associated with their nearest network nodes in the projected CRS. Their straight-line connector distances and corresponding walking times are retained; original point geometries are not moved.
+Le origini della popolazione e le destinazioni dei servizi vengono inizialmente associate ai nodi più vicini della rete nel CRS proiettato. Le distanze dei connettori in linea retta e i corrispondenti tempi di percorrenza pedonale sono conservati; le geometrie dei punti originali non vengono spostate.
 
-Input compatibility and snapping distance/time consistency are checked. Exploratory thresholds of 50, 100, 150, 200 and 300 m are used for diagnostics, not exclusion.
+Vengono verificate la compatibilità dei dati di ingresso e la coerenza tra distanze e tempi di aggancio. Le soglie esplorative di 50, 100, 150, 200 e 300 m sono utilizzate a fini diagnostici, non di esclusione.
 
-| Nearest-node diagnostic | Origins | Destinations |
+| Diagnostica nearest-node | Origini | Destinazioni |
 |---|---:|---:|
-| Points | 1,067 | 397 |
-| Mean distance (m) | 41.838 | 36.460 |
-| Median distance (m) | 30.765 | 30.303 |
-| 95th percentile (m) | 107.111 | 92.570 |
-| Maximum distance (m) | 507.473 | 276.848 |
-| Points beyond 100 m | 63 | 17 |
+| Punti | 1.067 | 397 |
+| Distanza media (m) | 41,838 | 36,460 |
+| Distanza mediana (m) | 30,765 | 30,303 |
+| 95° percentile (m) | 107,111 | 92,570 |
+| Distanza massima (m) | 507,473 | 276,848 |
+| Punti oltre 100 m | 63 | 17 |
 
-The 63 origins beyond 100 m represent 7,273 residents. Six origins (1,058 residents) and thirteen destinations are associated with secondary components. No origin or destination is associated with an isolated node.
+Le 63 origini oltre 100 m rappresentano 7.273 residenti. Sei origini (1.058 residenti) e tredici destinazioni sono associate a componenti secondarie. Nessuna origine o destinazione è associata a un nodo isolato.
 
-Nearest-edge diagnostics reveal that points can be close to a network line while being far from existing nodes, especially on long simplified edges.
+La diagnostica nearest-edge mostra che i punti possono essere vicini a una linea della rete pur essendo lontani dai nodi esistenti, soprattutto in presenza di archi lunghi e semplificati.
 
-| Connector distance | Origins: node | Origins: edge | Destinations: node | Destinations: edge |
+| Distanza del connettore | Origini: nodo | Origini: arco | Destinazioni: nodo | Destinazioni: arco |
 |---|---:|---:|---:|---:|
-| Mean (m) | 41.838 | 20.375 | 36.460 | 20.960 |
-| Median (m) | 30.765 | 16.666 | 30.303 | 16.651 |
-| 95th percentile (m) | 107.111 | 47.813 | 92.570 | 63.900 |
-| Maximum (m) | 507.473 | 206.269 | 276.848 | 132.826 |
+| Media (m) | 41,838 | 20,375 | 36,460 | 20,960 |
+| Mediana (m) | 30,765 | 16,666 | 30,303 | 16,651 |
+| 95° percentile (m) | 107,111 | 47,813 | 92,570 | 63,900 |
+| Massima (m) | 507,473 | 206,269 | 276,848 | 132,826 |
 
-Shorter geometric connectors are not equivalent to shorter complete routes. The edge-based model is chosen because it represents intermediate access positions rather than requiring access at existing endpoints.
+Connettori geometrici più brevi non equivalgono a percorsi complessivi più brevi. Il modello basato sugli archi è scelto perché rappresenta posizioni di accesso intermedie, anziché imporre l'accesso in corrispondenza dei nodi terminali esistenti.
 
-## 5. Augmented routing graph
+## 5. Grafo aumentato per l'instradamento
 
-### 5.1 Linear referencing and directed edge matching
+### 5.1 Riferimento lineare e corrispondenza degli archi orientati
 
-Each point is projected onto its nearest edge and assigned a normalized linear position between 0 and 1. The edge geometry is oriented consistently with its directed endpoints. Matching reverse edges are identified using reversed geometry and matching OSM way identifiers. For each of the 1,464 points, exactly two corresponding directed edges are identified (2,928 access records). Nine points are associated with self-loop edges. Three origins and three destinations change weak component relative to nearest-node snapping.
+Ogni punto è proiettato sull'arco più vicino e gli viene assegnata una posizione lineare normalizzata compresa tra 0 e 1. La geometria dell'arco è orientata coerentemente con i suoi nodi terminali. Gli archi corrispondenti nel verso opposto sono identificati mediante geometria invertita e identificativi OSM delle vie coincidenti. Per ciascuno dei 1.464 punti sono individuati esattamente due archi orientati corrispondenti (2.928 record di accesso). Nove punti sono associati ad archi ad anello (self-loop). Tre origini e tre destinazioni cambiano componente debolmente connessa rispetto all'aggancio nearest-node.
 
-A canonical edge direction is selected for each physical edge pair. Reverse positions use the complementary fraction `1 - fraction`. The implementation is tailored to the paired directed edges verified for this dataset; a different network with unmatched or one-way edges would require adapting the preparation procedure.
+Per ogni coppia di archi fisici viene selezionato un verso canonico. Le posizioni inverse utilizzano la frazione complementare `1 - fraction`. L'implementazione è specifica per le coppie di archi orientati verificate in questo dataset; una rete diversa con archi non accoppiati o a senso unico richiederebbe un adattamento della procedura di preparazione.
 
-### 5.2 Virtual nodes and edge subdivision
+### 5.2 Nodi virtuali e suddivisione degli archi
 
-Access positions at existing endpoints reuse the existing node. Coincident internal positions on the same physical edge share a virtual node. New virtual nodes receive negative integer identifiers.
+Le posizioni di accesso coincidenti con i nodi terminali esistenti riutilizzano tali nodi. Posizioni interne coincidenti sul medesimo arco fisico condividono un nodo virtuale. Ai nuovi nodi virtuali sono assegnati identificativi interi negativi.
 
-For each affected pair, both directed edges are split at the ordered access positions using Shapely linear substrings. The original edge length and travel time are apportioned by normalized geometry fractions, preserving their sums. Segment attributes include `parent_u`, `parent_v`, `parent_key` and `is_split_segment` for traceability. The original weighted graph is preserved separately.
+Per ogni coppia interessata, entrambi gli archi orientati sono suddivisi in corrispondenza delle posizioni di accesso ordinate, mediante l'estrazione di sottosegmenti lineari con Shapely. La lunghezza e il tempo di percorrenza dell'arco originale sono ripartiti in base alle frazioni geometriche normalizzate, conservandone le somme. Gli attributi dei segmenti includono `parent_u`, `parent_v`, `parent_key` e `is_split_segment` per garantire la tracciabilità. Il grafo ponderato originale è conservato separatamente.
 
-| Property | Weighted graph | Augmented graph |
+| Proprietà | Grafo ponderato | Grafo aumentato |
 |---|---:|---:|
-| Nodes | 6,623 | 7,995 |
-| Directed edges | 17,894 | 20,638 |
-| Weak components | 42 | 42 |
-| Strong components | 42 | 42 |
-| Isolated nodes | 5 | 5 |
+| Nodi | 6.623 | 7.995 |
+| Archi orientati | 17.894 | 20.638 |
+| Componenti debolmente connesse | 42 | 42 |
+| Componenti fortemente connesse | 42 | 42 |
+| Nodi isolati | 5 | 5 |
 
-A total of 1,372 virtual nodes are created. The 1,122 physical edge pairs requiring subdivision correspond to 2,244 original directed edges, replaced by 4,988 directed segments. There are 1,374 virtual access associations and 90 associations to original nodes; some points share virtual nodes.
+Sono creati complessivamente 1.372 nodi virtuali. Le 1.122 coppie di archi fisici da suddividere corrispondono a 2.244 archi orientati originali, sostituiti da 4.988 segmenti orientati. Si ottengono 1.374 associazioni a nodi virtuali e 90 associazioni a nodi originali; alcuni punti condividono nodi virtuali.
 
-### 5.3 Validation
+### 5.3 Validazione
 
-All 2,244 subdivided original edges pass individual length and cost conservation checks. Maximum absolute length and time errors are approximately 2.27e-13 m and 2.27e-13 s. Fourteen routing graph validation checks pass, including original node/component preservation, isolated node preservation, positive weights and segment endpoint consistency (maximum endpoint error 0 m).
+Tutti i 2.244 archi originali suddivisi superano i controlli individuali di conservazione della lunghezza e del costo. Gli errori assoluti massimi di lunghezza e tempo sono rispettivamente circa 2,27e-13 m e 2,27e-13 s. Sono superati quattordici controlli di validazione del grafo di instradamento, tra cui la conservazione dei nodi e delle componenti originali, la conservazione dei nodi isolati, la positività dei pesi e la coerenza dei nodi terminali dei segmenti (errore massimo di estremità pari a 0 m).
 
-The illustrative shortest path retains its original travel time of 1,142.738528 s after subdivision, with the path increasing from 25 to 27 nodes. Three additional single-source comparisons cover 19,368 costs to original nodes; the maximum error is approximately 5.46e-12 s. These are experimental checks, not an exhaustive comparison of all original node pairs.
+Il cammino minimo illustrativo conserva il tempo di percorrenza originale di 1.142,738528 s dopo la suddivisione, passando da 25 a 27 nodi. Tre ulteriori confronti a sorgente singola riguardano 19.368 costi verso nodi originali; l'errore massimo è pari a circa 5,46e-12 s. Si tratta di verifiche sperimentali, non di un confronto esaustivo di tutte le coppie di nodi originali.
 
-## 6. Network accessibility algorithm
+## 6. Algoritmo di accessibilità reticolare
 
-For origin i and destination j, total estimated walking time is:
+Per un'origine i e una destinazione j, il tempo pedonale complessivo stimato è:
 
 `T(i,j) = connector_time(i) + shortest_path_time(node_i,node_j) + connector_time(j)`
 
-For each origin-category pair, the minimum is taken over all destinations in the category, including alternative entrances to the same service. At constant speed, the minimum distance is recovered as `minimum_time * walking_speed_ms`.
+Per ciascuna coppia origine-categoria viene selezionato il minimo tra tutte le destinazioni della categoria, compresi gli ingressi alternativi dello stesso servizio. A velocità costante, la distanza minima si ricava come `minimum_time * walking_speed_ms`.
 
-### 6.1 Reverse graph and super-source
+### 6.1 Grafo inverso e super-sorgente
 
-For each category, a temporary reversed copy of the directed routing graph is created. A super-source is connected to a separate artificial node for each destination at zero cost. Each artificial destination node is then connected to its network access node with its own connector time. A single-source Dijkstra search from the super-source produces the minimum combined network and destination connector cost for every reachable node. The origin connector cost is subsequently added.
+Per ciascuna categoria viene creata una copia temporanea inversa del grafo orientato di instradamento. Una super-sorgente è collegata a un nodo artificiale distinto per ciascuna destinazione con costo nullo. Ogni nodo artificiale di destinazione è quindi collegato al proprio nodo di accesso alla rete con il corrispondente tempo del connettore. Una ricerca Dijkstra a sorgente singola dalla super-sorgente produce il costo minimo combinato della rete e del connettore di destinazione per ogni nodo raggiungibile. Il costo del connettore dell'origine viene aggiunto successivamente.
 
-The destination identity is recovered from the path through the artificial destination node. Separate artificial nodes distinguish destinations that share a network node. Where several destinations are equally optimal, one is retained; the validation accepts any equal-cost optimum.
+L'identità della destinazione è ricavata dal cammino attraverso il nodo artificiale di destinazione. Nodi artificiali distinti permettono di distinguere destinazioni che condividono un nodo della rete. Quando più destinazioni sono ugualmente ottimali, ne viene mantenuta una; la validazione accetta qualsiasi ottimo di uguale costo.
 
-This method is equivalent to multi-source Dijkstra with destination-specific initial costs and requires six searches for the six categories, rather than one per origin-destination pair. No time cutoff is used because finite costs beyond 900 s must be retained. The temporary super-source and destination nodes are not exported as part of the routing network.
+Il metodo è equivalente a Dijkstra multi-sorgente con costi iniziali specifici per destinazione e richiede sei ricerche per le sei categorie, anziché una ricerca per ogni coppia origine-destinazione. Non viene applicato un limite temporale alla ricerca, poiché è necessario mantenere i costi finiti oltre 900 s. La super-sorgente e i nodi artificiali temporanei delle destinazioni non sono esportati come parte della rete di instradamento.
 
-### 6.2 Shared output schema
+### 6.2 Schema condiviso dei risultati
 
-The main accessibility table is in long format, with 6,402 rows and the same nine columns as the Euclidean baseline:
+La tabella principale dell'accessibilità è in formato lungo, con 6.402 righe e le stesse nove colonne del riferimento euclideo:
 
-| Attribute | Meaning |
+| Attributo | Significato |
 |---|---|
-| `section_id` | Census section identifier |
-| `category` | Service category |
-| `population` | Residents represented by the origin |
-| `min_distance_m` | Minimum modelled route length including both connectors |
-| `min_time_s` | Minimum modelled walking time including both connectors |
-| `reachable_15min` | Inclusive threshold indicator |
-| `evaluation_status` | Evaluation state |
-| `service_id` | Selected service |
-| `destination_id` | Selected destination |
+| `section_id` | Identificativo della sezione censuaria |
+| `category` | Categoria di servizio |
+| `population` | Residenti rappresentati dall'origine |
+| `min_distance_m` | Lunghezza minima del percorso modellato, inclusi entrambi i connettori |
+| `min_time_s` | Tempo pedonale minimo modellato, inclusi entrambi i connettori |
+| `reachable_15min` | Indicatore della soglia inclusiva |
+| `evaluation_status` | Stato di valutazione |
+| `service_id` | Servizio selezionato |
+| `destination_id` | Destinazione selezionata |
 
-The unique comparison key is (`section_id`, `category`). Population is repeated across six categories and must not be summed directly to estimate the number of unique residents.
+La chiave univoca di confronto è (`section_id`, `category`). La popolazione è ripetuta per sei categorie e non deve essere sommata direttamente per stimare il numero di residenti distinti.
 
-Evaluation states are `reachable` (finite time <= 900 s), `beyond_threshold` (finite time > 900 s), `unreachable` (no path in the model), and `not_evaluable` (missing or unreliable evaluation). In the current implementation all numerically valid associations are retained: no `not_evaluable` rows occur. Unreachable rows have `False` in `reachable_15min` and missing distances, times and selected IDs. Missing or unreliable input cases would require explicit additional handling rather than being automatically labelled unreachable.
+Gli stati di valutazione sono `reachable` (tempo finito ≤ 900 s), `beyond_threshold` (tempo finito > 900 s), `unreachable` (assenza di un percorso nel modello) e `not_evaluable` (valutazione mancante o non affidabile). Nell'implementazione attuale tutte le associazioni numericamente valide sono mantenute: non si riscontrano righe `not_evaluable`. Le righe irraggiungibili presentano `False` in `reachable_15min` e valori mancanti per distanze, tempi e identificativi selezionati. Eventuali dati di ingresso mancanti o non affidabili richiederebbero una gestione esplicita aggiuntiva, senza essere automaticamente classificati come irraggiungibili.
 
-### 6.3 Independent routing validation
+### 6.3 Validazione indipendente dell'instradamento
 
-The optimized algorithm is compared with forward single-source Dijkstra on 35 origins, including a reproducible random sample, long connector cases, changed components, unreachable cases and initial examples. All destination costs are explicitly evaluated in the reference implementation.
+L'algoritmo ottimizzato è confrontato con Dijkstra a sorgente singola nel verso originale su 35 origini, comprendenti un campione casuale riproducibile, casi con connettori lunghi, cambiamenti di componente, casi irraggiungibili ed esempi iniziali. Tutti i costi delle destinazioni vengono valutati esplicitamente nell'implementazione di riferimento.
 
-All 210 tested origin-category combinations agree in evaluation status and minimum cost and have an optimal destination (or appropriate missing IDs for unreachable cases). Maximum absolute time error is approximately 1.82e-12 s. The sample is not an exhaustive validation of all 6,402 combinations.
+Tutte le 210 combinazioni origine-categoria esaminate concordano nello stato di valutazione e nel costo minimo e presentano una destinazione ottimale (oppure identificativi mancanti appropriati nei casi irraggiungibili). L'errore temporale assoluto massimo è di circa 1,82e-12 s. Il campione non costituisce una validazione esaustiva delle 6.402 combinazioni.
 
-## 7. Main accessibility results
+## 7. Risultati principali dell'accessibilità
 
-| Category | Reachable | Beyond threshold | Unreachable | Served population | Population coverage (%) |
+| Categoria | Raggiungibili | Oltre soglia | Irraggiungibili | Popolazione servita | Copertura demografica (%) |
 |---|---:|---:|---:|---:|---:|
-| supermarkets | 837 | 227 | 3 | 100,980 | 78.8247 |
-| pharmacies | 835 | 229 | 3 | 95,364 | 74.4409 |
-| schools | 677 | 387 | 3 | 81,222 | 63.4017 |
-| green_areas | 885 | 180 | 2 | 105,869 | 82.6411 |
-| public_transport | 899 | 165 | 3 | 104,832 | 81.8316 |
-| sports | 925 | 139 | 3 | 113,872 | 88.8882 |
-| Total combinations | 5,058 | 1,327 | 17 | — | — |
+| supermarkets | 837 | 227 | 3 | 100.980 | 78,8247 |
+| pharmacies | 835 | 229 | 3 | 95.364 | 74,4409 |
+| schools | 677 | 387 | 3 | 81.222 | 63,4017 |
+| green_areas | 885 | 180 | 2 | 105.869 | 82,6411 |
+| public_transport | 899 | 165 | 3 | 104.832 | 81,8316 |
+| sports | 925 | 139 | 3 | 113.872 | 88,8882 |
+| Totale combinazioni | 5.058 | 1.327 | 17 | — | — |
 
-Population coverage is calculated using the 128,107 represented residents. The primary model has 5,058 reachable combinations (79.0066% of the 6,402 combinations); this is not a percentage of the unique population. Three origins (199 residents) have at least one unreachable category; two of these origins (190 residents) have no route to any selected service category. These are connectivity outcomes of the model, not verified real-world isolation.
+La copertura demografica è calcolata sui 128.107 residenti rappresentati. Il modello principale presenta 5.058 combinazioni raggiungibili (79,0066% delle 6.402 combinazioni); questa percentuale non è riferita alla popolazione distinta. Tre origini (199 residenti) presentano almeno una categoria irraggiungibile; due di queste origini (190 residenti) non dispongono di alcun percorso verso le categorie di servizi selezionate. Si tratta di risultati di connettività del modello, non di situazioni di isolamento effettivo verificate sul campo.
 
-## 8. Snapping sensitivity analysis
+## 8. Analisi di sensibilità al metodo di aggancio
 
-Both routing models use identical origins, destinations, speed, threshold, categories and routing algorithm, with connector costs included. They differ in their method of network access and associated graph subdivision.
+Entrambi i modelli reticolari utilizzano le medesime origini, destinazioni, velocità, soglia, categorie e algoritmo di instradamento, includendo i costi dei connettori. Differiscono nel metodo di accesso alla rete e nella conseguente suddivisione degli archi.
 
-| State | Nearest-node | Nearest-edge |
+| Stato | Nearest-node | Nearest-edge |
 |---|---:|---:|
-| reachable | 4,989 | 5,058 |
-| beyond_threshold | 1,379 | 1,327 |
+| reachable | 4.989 | 5.058 |
+| beyond_threshold | 1.379 | 1.327 |
 | unreachable | 34 | 17 |
 | not_evaluable | 0 | 0 |
 
-The transition matrix shows 188 changes of evaluation status. Of these, 185 change threshold-based reachability: 127 combinations become reachable and 58 cease to be reachable, for a net increase of 69. Of the 34 initially unreachable combinations, 14 become reachable, three become beyond threshold and 17 remain unreachable.
+La matrice di transizione evidenzia 188 cambiamenti dello stato di valutazione. Di questi, 185 modificano la raggiungibilità rispetto alla soglia: 127 combinazioni diventano raggiungibili e 58 cessano di esserlo, con un incremento netto di 69. Delle 34 combinazioni inizialmente irraggiungibili, 14 diventano raggiungibili, tre risultano oltre soglia e 17 rimangono irraggiungibili.
 
-| Score change (edge vs node) | Origins | Residents |
+| Variazione del punteggio (arco rispetto al nodo) | Origini | Residenti |
 |---|---:|---:|
-| Increased | 83 | 11,214 |
-| Unchanged | 945 | 110,445 |
-| Decreased | 39 | 6,448 |
-| Total | 1,067 | 128,107 |
+| Aumento | 83 | 11.214 |
+| Invariato | 945 | 110.445 |
+| Diminuzione | 39 | 6.448 |
+| Totale | 1.067 | 128.107 |
 
-The population-weighted accessibility index is the population-weighted mean of the number of reachable categories divided by six, expressed as a percentage. It is 76.9482% for nearest-node and 78.3380% for nearest-edge (difference approximately +1.39 percentage points). These values do not express the percentage of residents reaching all six categories.
+L'indice di accessibilità ponderato per popolazione è la media, ponderata per popolazione, del numero di categorie raggiungibili diviso per sei, espressa in percentuale. È pari al 76,9482% per nearest-node e al 78,3380% per nearest-edge (differenza di circa +1,39 punti percentuali). Questi valori non esprimono la percentuale di residenti che raggiungono tutte le sei categorie.
 
-For example, origin `651160000001` (514 residents) changes from a secondary component without destinations to the main component. Its score increases from zero to four. This illustrates the sensitivity of the model to network access representation; it does not demonstrate a real-world infrastructure improvement.
+Ad esempio, l'origine `651160000001` (514 residenti) passa da una componente secondaria priva di destinazioni alla componente principale. Il suo punteggio aumenta da zero a quattro. Ciò illustra la sensibilità del modello alla rappresentazione dell'accesso alla rete; non dimostra un miglioramento infrastrutturale effettivo.
 
-## 9. Preliminary consistency with the Euclidean model
+## 9. Coerenza preliminare con il modello euclideo
 
-All 6,402 origin-category keys match the shared Euclidean table, with matching population values. No network-only reachable combination occurs. Among the 6,385 finite network results, no minimum network distance is shorter than its Euclidean counterpart; the minimum observed distance difference is 0.844227 m.
+Tutte le 6.402 chiavi origine-categoria coincidono con quelle della tabella euclidea condivisa, con valori di popolazione corrispondenti. Non si verifica alcuna combinazione raggiungibile esclusivamente nel modello reticolare. Tra i 6.385 risultati reticolari finiti, nessuna distanza minima reticolare è inferiore alla corrispondente distanza euclidea; la differenza minima osservata è pari a 0,844227 m.
 
-| Indicator | Euclidean | Primary network model |
+| Indicatore | Euclideo | Modello reticolare principale |
 |---|---:|---:|
-| Reachable combinations | 5,660 | 5,058 |
-| Population-weighted index | 88.1362% | 78.3380% |
+| Combinazioni raggiungibili | 5.660 | 5.058 |
+| Indice ponderato per popolazione | 88,1362% | 78,3380% |
 
-There are 602 combinations reachable only in the Euclidean model and the weighted index decreases by approximately 9.80 percentage points. Detailed demographic, spatial and comparative assessment is reserved for subsequent analyses.
+Si riscontrano 602 combinazioni raggiungibili esclusivamente nel modello euclideo e una diminuzione dell'indice ponderato di circa 9,80 punti percentuali. La valutazione demografica e spaziale di dettaglio è stata completata nel notebook `06_network_accessibility_assessment.ipynb` e documentata in `10_network_accessibility.md`; il confronto sistematico tra i modelli è stato completato nel notebook `07_accessibility_comparison.ipynb` e documentato in `09_accessibility_comparison.md`.
 
-## 10. Exported results
+## 10. Risultati esportati
 
-### 10.1 Network and spatial datasets
+### 10.1 Rete e dataset spaziali
 
-Directory: `data/processed/network/`.
+Cartella: `data/processed/network/`.
 
-| File | Contents |
+| File | Contenuto |
 |---|---|
-| `weighted_walking_network.graphml` | Original weighted directed multigraph |
-| `pedestrian_routing_network.graphml` | Augmented directed multigraph |
-| `pedestrian_routing_network.gpkg` | Routing nodes and directed edges (`nodes`, `edges`) |
-| `routing_access_points.gpkg` | Original points and routing associations (`origins_routing`, `destinations_routing`) |
+| `weighted_walking_network.graphml` | Multigrafo orientato ponderato originale |
+| `pedestrian_routing_network.graphml` | Multigrafo orientato aumentato |
+| `pedestrian_routing_network.gpkg` | Nodi e archi orientati di instradamento (`nodes`, `edges`) |
+| `routing_access_points.gpkg` | Punti originali e associazioni alla rete (`origins_routing`, `destinations_routing`) |
 
-The access point layers preserve the original geometries and include `routing_node_id`, `connector_distance_m`, `connector_time_s`, `routing_x`, `routing_y`, `is_virtual` and `routing_component_id`. Routing node coordinates represent the network access location, not the original point position. The GraphML files can be reloaded for subsequent analyses without reconstructing the network or virtual nodes. Custom numeric and Boolean attributes must be parsed appropriately when loading.
+I layer dei punti di accesso conservano le geometrie originali e includono `routing_node_id`, `connector_distance_m`, `connector_time_s`, `routing_x`, `routing_y`, `is_virtual` e `routing_component_id`. Le coordinate del nodo di instradamento rappresentano il punto di accesso alla rete, non la posizione del punto originale. I file GraphML possono essere ricaricati per le analisi successive senza ricostruire la rete o i nodi virtuali. Gli attributi numerici e booleani personalizzati devono essere interpretati appropriatamente durante il caricamento.
 
-### 10.2 Tabular datasets
+### 10.2 Dataset tabellari
 
-Directory: `outputs/tables/`. CSV files are written in UTF-8 without rounding numerical values for export.
+Cartella: `outputs/tables/`. I file CSV sono scritti in UTF-8 senza arrotondare i valori numerici in fase di esportazione.
 
-| File | Rows | Columns |
+| File | Righe | Colonne |
 |---|---:|---:|
-| `accessibility_network.csv` | 6,402 | 9 |
-| `accessibility_nearest_node.csv` | 6,402 | 9 |
-| `snapping_sensitivity_comparison.csv` | 6,402 | 19 |
+| `accessibility_network.csv` | 6.402 | 9 |
+| `accessibility_nearest_node.csv` | 6.402 | 9 |
+| `snapping_sensitivity_comparison.csv` | 6.402 | 19 |
 | `snapping_sensitivity_categories.csv` | 6 | 11 |
 | `snapping_sensitivity_transitions.csv` | 4 | 5 |
-| `snapping_sensitivity_scores.csv` | 1,067 | 5 |
+| `snapping_sensitivity_scores.csv` | 1.067 | 5 |
 
-### 10.3 Export validation
+### 10.3 Validazione delle esportazioni
 
-The notebook reloads both GraphML files (14 checks), the four GeoPackage layers (11 checks), and both nine-column accessibility CSV tables (two full table equality checks within numerical tolerance). These 27 final checks pass in the recorded execution. The remaining four sensitivity CSV files are exported and their dimensions and file sizes reported; they are not independently compared after reload in this notebook. The spatial export checks cover feature counts, identifiers, population, geometry validity, CRS and routing node references, rather than exhaustive attribute equality.
+Il notebook ricarica entrambi i file GraphML (14 controlli), i quattro layer GeoPackage (11 controlli) ed entrambe le tabelle CSV di accessibilità a nove colonne (due controlli di uguaglianza delle tabelle complete entro la tolleranza numerica). I 27 controlli finali sono superati nell'esecuzione registrata. Gli altri quattro CSV dell'analisi di sensibilità sono esportati e ne vengono riportate le dimensioni tabellari e quelle dei file; non sono confrontati indipendentemente dopo il ricaricamento in questo notebook. Le verifiche delle esportazioni spaziali riguardano il numero di elementi, gli identificativi, la popolazione, la validità geometrica, il CRS e i riferimenti ai nodi di instradamento, non l'uguaglianza esaustiva degli attributi.
 
-## 11. Limitations
+## 11. Limitazioni
 
-- Both snapping approaches use straight-line connectors. They do not prove that a person can legally or physically access the network at the selected location or cross any intervening barriers.
-- Representative census points do not capture household-level population distribution. Some service points are representative locations rather than verified entrances.
-- Constant walking speed excludes slope, crossing delays, surface conditions and mobility differences.
-- OpenStreetMap network completeness, pedestrian access tagging and service availability are not independently verified. Disconnected components may reflect actual restrictions or data omissions.
-- The 1,000 m study-area buffer mitigates boundary effects for the threshold; distances beyond it are conditional on the acquired graph and destinations. No global nearest-service guarantee is provided.
-- Original OSMnx edge costs are apportioned using projected geometric fractions. This preserves edge costs but assumes proportional travel cost along each simplified edge.
-- Edge matching is verified for the current network. Geometrically tied nearest edges or destinations may have multiple valid candidates; a different input ordering or software version may alter the chosen identity in a tie.
-- ISTAT demographic data refer to 2021. OSM service/network processing occurs later; the exact cached OSM snapshot date is not independently established.
-- Equal category weighting and the planned priority score range of 0–2 are project-specific methodological choices.
+- Entrambi i metodi di aggancio utilizzano connettori in linea retta. Non dimostrano che una persona possa accedere legalmente o fisicamente alla rete nella posizione selezionata o attraversare eventuali ostacoli interposti.
+- I punti rappresentativi delle sezioni censuarie non descrivono la distribuzione della popolazione a livello di singole famiglie. Alcuni punti dei servizi sono posizioni rappresentative anziché ingressi verificati.
+- La velocità pedonale costante non considera pendenze, ritardi agli attraversamenti, condizioni delle superfici e differenze di mobilità.
+- La completezza della rete OpenStreetMap, i tag relativi all'accesso pedonale e la disponibilità dei servizi non sono verificati indipendentemente. Le componenti disconnesse possono riflettere restrizioni effettive oppure omissioni nei dati.
+- Il buffer di 1.000 m dell'area di studio mitiga gli effetti di bordo per la soglia adottata; le distanze superiori sono condizionate dal grafo e dalle destinazioni acquisiti. Non è garantita l'identificazione del servizio più vicino su scala globale.
+- I costi degli archi originali OSMnx sono ripartiti utilizzando frazioni geometriche proiettate. Ciò conserva i costi degli archi, ma presuppone che il costo di percorrenza sia proporzionale lungo ciascun arco semplificato.
+- La corrispondenza tra archi è verificata per la rete attuale. Archi più vicini o destinazioni a pari costo possono avere più candidati validi; un diverso ordinamento dei dati di ingresso o una diversa versione del software possono modificare l'identità selezionata in caso di parità.
+- I dati demografici ISTAT si riferiscono al 2021. L'elaborazione dei servizi e della rete OSM avviene successivamente; la data esatta dello snapshot OSM presente nella cache non è determinata indipendentemente.
+- L'uguale ponderazione delle categorie e la soglia di priorità con punteggio da 0 a 2, adottata nella valutazione successiva, sono scelte metodologiche specifiche del progetto.
 
-## 12. Reproducibility and next steps
+## 12. Riproducibilità e sviluppi successivi
 
-The recorded notebook execution uses Python 3.12.10 and the project environment. Inputs must exist at the shared repository paths. Execute the notebook sequentially from a fresh kernel to rebuild and validate its outputs. Subsequent notebooks should load the exported routing graph and access layers rather than repeat the virtual-node construction.
+L'esecuzione registrata del notebook reticolare utilizza Python 3.12.10 nell'ambiente di sviluppo originario. Nelle altre attività di sviluppo del progetto è stato utilizzato anche Python 3.14.5, con verifica delle dipendenze installate mediante `pip check`. La presenza di ambienti differenti non implica di per sé un'incompatibilità, ma la compatibilità dell'intera pipeline tra le due versioni richiede una verifica di esecuzione specifica; `pip check` non costituisce tale verifica.
 
-The next phases will derive demographic summaries and accessibility classes, evaluate spatial coverage and isochrones, compare the network model with the Euclidean baseline and investigate candidate service locations through location-allocation analysis. These phases are outside the scope of notebook 05.
+I dati di ingresso devono essere disponibili nei percorsi condivisi della repository. Per ricostruire e validare gli output del notebook 05, è necessario eseguire le celle in sequenza a partire da un kernel pulito. I notebook successivi utilizzano il grafo di instradamento e i layer di accesso esportati, anziché ripetere la costruzione dei nodi virtuali.
 
-## 13. Data sources
+Le elaborazioni demografiche, le classi di accessibilità e le isocrone reticolari sono state completate nel notebook `06_network_accessibility_assessment.ipynb` (documentazione: `10_network_accessibility.md`). Il confronto con il riferimento euclideo è stato completato nel notebook `07_accessibility_comparison.ipynb` (documentazione: `09_accessibility_comparison.md`). L'analisi di localizzazione e allocazione dei servizi rimane in fase di progettazione. Tali elaborazioni sono esterne al perimetro del notebook 05.
 
-- ISTAT — 2021 census demographic and territorial data.
-- OpenStreetMap contributors — pedestrian network, service locations and mapped entrances.
-- Urban15-Salerno project — validated network, shared origins and destinations, and derived accessibility models.
+## 13. Fonti dei dati
 
-OpenStreetMap data attribution: © OpenStreetMap contributors.
+- ISTAT — dati demografici e territoriali del censimento 2021.
+- Contributori di OpenStreetMap — rete pedonale, localizzazione dei servizi e ingressi mappati.
+- Progetto Urban15-Salerno — rete validata, origini e destinazioni condivise e modelli di accessibilità derivati.
+
+Attribuzione dei dati OpenStreetMap: © OpenStreetMap contributors.
