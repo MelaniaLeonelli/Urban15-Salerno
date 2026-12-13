@@ -81,6 +81,8 @@ L'applicazione GIS comprende le seguenti funzionalità:
 - Analisi della rete pedonale.
 - Aggancio delle origini e delle destinazioni alla rete pedonale (Snapping).
 - Calcolo dei cammini minimi.
+- Costruzione della rete aumentata mediante nodi virtuali e suddivisione degli archi.
+- Generazione di isocrone lineari cumulative a 5, 10 e 15 minuti.
 - Valutazione dell'accessibilità ponderata sulla popolazione.
 - Calcolo dell'indice composito di accessibilità.
 - Produzione di cartografia tematica.
@@ -97,6 +99,7 @@ I principali risultati dell'applicazione comprendono:
 - Mappe della distribuzione dei servizi urbani.
 - Mappe della copertura territoriale dei servizi.
 - Mappe della rete pedonale.
+- Mappe delle isocrone reticolari e statistiche di copertura della rete orientata.
 - Indicatori di accessibilità euclidea.
 - Indicatori di accessibilità sulla rete pedonale.
 - Mappe dei punteggi complessivi di accessibilità.
@@ -122,9 +125,9 @@ I principali risultati dell'applicazione comprendono:
 
 L'analisi dell'accessibilità euclidea è stata implementata e validata.
 
-L'analisi della rete pedonale è in fase di sviluppo come modello analitico complementare.
+L’analisi reticolare, la valutazione demografica e le isocrone sono state implementate e validate nei notebook 05 e 06.
 
-L'analisi comparativa e le simulazioni di localizzazione e allocazione dei servizi costituiscono le fasi successive del progetto.
+L’analisi comparativa è stata completata e validata nel notebook 07. La localizzazione e allocazione dei servizi è in fase di progettazione.
 
 L'applicazione rappresenta un prototipo accademico di supporto alle decisioni e non un sistema operativo di pianificazione comunale.
 
@@ -150,21 +153,22 @@ Le seguenti tabelle descrivono la struttura concettuale proposta per il GIS. I n
 | Origine della popolazione | section_id, population, area_km2, pop_density, x_utm, y_utm | Punto (Point) |
 | Servizio urbano | service_id, osm_element, osm_id, category, name, access, selection_status, selection_reason | Punto / Linea / Poligono e corrispondenti geometrie multipartite |
 | Destinazione del servizio | destination_id, service_id, category, name, destination_method, original_geometry_type, entrance_id, x_utm, y_utm | Punto (Point) |
-| Nodo pedonale | node_id, x_utm, y_utm, component_id | Punto (Point) |
-| Arco pedonale | source_node_id, target_node_id, edge_key, length_m, travel_time_s, pedestrian_attributes | Linea (LineString) o geometria lineare equivalente |
+| Nodo pedonale | node_id, x_utm, y_utm, component_id, is_virtual | Punto (Point) |
+| Arco pedonale | source_node_id, target_node_id, edge_key, length_m, travel_time_s, pedestrian_attributes, walking_speed_kmh, parent_u, parent_v, parent_key, is_split_segment | Linea (LineString) o geometria lineare equivalente |
 | Buffer della destinazione | destination_id, analysis_id, radius_m, buffer_area_km2 | Poligono (Polygon) |
 | Copertura per categoria | category, analysis_id, coverage_scope, covered_area_km2, uncovered_area_km2, coverage_pct | Poligono / Multipoligono |
+| Segmento di isocrona reticolare | analysis_id, category_id, threshold_min, threshold_s, edge_u, edge_v, edge_key, segment_type, start_fraction, reachable_fraction, downstream_time_s, segment_start_time_s, modeled_length_m, geometry_length_m | Linea (LineString) |
 
 ### 2.3 Entità convenzionali
 
 | Entità | Attributi | Oggetto spaziale |
 |---|---|---|
 | Categoria di servizio | category_id, category_name, description | Nessuno |
-| Configurazione di analisi | analysis_id, analysis_method, walking_speed_kmh, time_threshold_s, category_weights, processing_date | Nessuno |
+| Configurazione di analisi | analysis_id, analysis_method, walking_speed_kmh, time_threshold_s, category_weights, processing_date, snapping_method | Nessuno |
 | Valutazione dell'accessibilità | analysis_id, section_id, category, population, min_distance_m, min_time_s, reachable_15min, evaluation_status, service_id, destination_id | Nessuno |
 | Accessibilità composita | analysis_id, section_id, accessibility_score, accessibility_index, accessibility_pct, missing_categories, accessibility_class, missing_service_categories, priority_area | Nessuno |
-| Aggancio dell'origine | analysis_id, section_id, node_id, snap_distance_m, snap_time_s, snapping_status | Nessuno |
-| Aggancio della destinazione | analysis_id, destination_id, node_id, snap_distance_m, snap_time_s, snapping_status | Nessuno |
+| Aggancio dell'origine | analysis_id, section_id, routing_node_id, connector_distance_m, connector_time_s, routing_x, routing_y, is_virtual, routing_component_id, snapping_status | Nessuno |
+| Aggancio della destinazione | analysis_id, destination_id, routing_node_id, connector_distance_m, connector_time_s, routing_x, routing_y, is_virtual, routing_component_id, snapping_status | Nessuno |
 
 ### 2.4 Dominio delle categorie di servizi
 
@@ -193,8 +197,9 @@ Le entità provengono da dataset geografici esterni oppure vengono generate attr
 | Origine della popolazione | Generazione di punti rappresentativi delle sezioni censuarie abitate |
 | Servizio urbano | Acquisizione dei dati OpenStreetMap e selezione dei servizi |
 | Destinazione del servizio | Punti originali, ingressi mappati, punti rappresentativi o punti medi delle geometrie lineari |
-| Nodo pedonale | Rete pedonale OpenStreetMap |
-| Arco pedonale | Rete pedonale OpenStreetMap ed elaborazione del grafo |
+| Nodo pedonale | Rete OpenStreetMap e nodi virtuali ottenuti per proiezione sugli archi |
+| Arco pedonale | Rete OpenStreetMap, ponderazione e suddivisione degli archi |
+| Segmento di isocrona reticolare | Estrazione di porzioni orientate degli archi del grafo aumentato entro una soglia temporale |
 | Buffer della destinazione | Operazione di Buffer applicata alle destinazioni dei servizi |
 | Copertura per categoria | Operazioni di Dissolve e Intersection con il confine comunale |
 | Categoria di servizio | Classificazione definita nel progetto |
@@ -240,9 +245,9 @@ I dataset territoriali, demografici, relativi ai servizi e all'accessibilità eu
 
 Anche il dataset della rete pedonale è stato costruito e validato.
 
-L'aggancio alla rete pedonale e la valutazione dell'accessibilità rappresentano componenti analitiche successive del modello concettuale condiviso.
+L’aggancio, la valutazione reticolare, le isocrone e il confronto tra modelli sono implementati e validati.
 
-I nomi degli attributi proposti per le entità relative all'analisi di rete e alle configurazioni dovranno essere armonizzati con l'implementazione definitiva dell'analisi della rete pedonale.
+I nomi concettuali sono armonizzati con i dati esportati: node_id corrisponde all’identificativo del nodo del grafo, source_node_id, target_node_id, edge_key a u, v, key; category_id a category. I costi length_m e travel_time_s corrispondono a length e travel_time del grafo. snapping_method e snapping_status sono attributi concettuali, non colonne esportate. Le chiavi degli archi valgono nel rispettivo grafo: il modello rappresenta il grafo aumentato come rete analitica principale, mentre il grafo originale è conservato separatamente come fonte e riferimento di sensibilità. I riferimenti parent_u, parent_v, parent_key riguardano il grafo originale, non necessariamente archi ancora presenti nel grafo aumentato.
 
 L'entità Configurazione di analisi introduce un identificativo concettuale dell'analisi per distinguere i differenti metodi analitici e le eventuali configurazioni future.
 
@@ -278,6 +283,7 @@ I seguenti identificativi rappresentano le chiavi logiche proposte per le entit�
 | Accessibilità composita | analysis_id, section_id |
 | Aggancio dell'origine | analysis_id, section_id |
 | Aggancio della destinazione | analysis_id, destination_id |
+| Segmento di isocrona reticolare | analysis_id, category_id, threshold_min, edge_u, edge_v, edge_key |
 
 Gli identificativi composti sono necessari quando un singolo attributo non è sufficiente a identificare univocamente un'istanza dell'entità.
 
@@ -319,6 +325,9 @@ Le seguenti relazioni descrivono la struttura concettuale proposta per Urban15-S
 | Configurazione di analisi | Genera coperture | (0,N) | (1,1) | Copertura per categoria |
 | Configurazione di analisi | Produce risultati di aggancio | (0,N) | (1,1) | Aggancio dell'origine |
 | Configurazione di analisi | Produce risultati di aggancio | (0,N) | (1,1) | Aggancio della destinazione |
+| Configurazione di analisi | Genera | (0,N) | (1,1) | Segmento di isocrona reticolare |
+| Categoria di servizio | Classifica | (0,N) | (1,1) | Segmento di isocrona reticolare |
+| Arco pedonale | È origine di | (0,N) | (1,1) | Segmento di isocrona reticolare |
 
 Le cardinalità descrivono il modello concettuale generale, che supporta molteplici configurazioni di analisi.
 
@@ -365,7 +374,7 @@ Un nodo può essere associato a molteplici archi entranti e uscenti.
 
 La presenza di nodi isolati è ammessa nel dataset della rete pedonale e tali nodi non devono essere automaticamente eliminati dalla rappresentazione concettuale.
 
-Il modello di rete supporta archi paralleli, componenti disconnesse e una connettività dipendente dalla direzione di percorrenza.
+Il modello di rete supporta archi paralleli, componenti disconnesse e una connettività dipendente dalla direzione di percorrenza. Il grafo originale contiene 6.623 nodi e 17.894 archi orientati; quello aumentato contiene 7.995 nodi e 20.638 archi, compresi 1.372 nodi virtuali. La suddivisione conserva lunghezze e costi dei singoli archi originali. I nodi virtuali non rappresentano nuove intersezioni fisiche.
 
 ### 3.6 Valutazione dell'accessibilità come entità associativa
 
@@ -387,7 +396,7 @@ Per il modello euclideo attuale:
 
 Il modello basato sulla rete pedonale adotta la stessa struttura origine-categoria.
 
-Per un confronto comprendente entrambi i modelli analitici completati sono previste complessivamente 12.804 valutazioni.
+Per i due modelli principali sono disponibili 12.804 valutazioni complessive, integrate in 6.402 coppie origine-categoria. Il modello nearest-node di sensibilità costituisce una configurazione separata.
 
 ### 3.7 Relazione dell'accessibilità composita
 
@@ -399,7 +408,7 @@ Il punteggio di accessibilità viene derivato dal numero di categorie di servizi
 
 Le valutazioni incomplete non devono essere automaticamente classificate come categorie non accessibili.
 
-Il trattamento delle valutazioni incomplete dell'analisi di rete deve essere definito esplicitamente prima di effettuare il confronto tra gli indicatori compositi.
+Se una categoria non è valutabile, il punteggio completo e l’indice rimangono mancanti. Nelle elaborazioni attuali tutte le 1.067 origini sono valutate per le sei categorie.
 
 ### 3.8 Relazioni di aggancio alla rete pedonale (Snapping)
 
@@ -415,7 +424,7 @@ Più origini o destinazioni possono essere associate allo stesso nodo della rete
 
 La distanza di aggancio e il tempo di collegamento stimato vengono conservati per supportare il calcolo dell'accessibilità sulla rete.
 
-Gli attributi esatti dell'aggancio e i domini dei relativi stati dovranno essere armonizzati con l'implementazione definitiva dell'analisi della rete pedonale.
+Il metodo principale proietta i punti sull’arco più vicino, riutilizza i nodi agli estremi e crea nodi virtuali per le posizioni interne distinte. I punti originali rimangono invariati. I connettori rettilinei sono inclusi nei costi di accesso; non costituiscono percorsi verificati sul campo. Il nearest-node resta il riferimento di sensibilità.
 
 ### 3.9 Relazioni delle coperture spaziali derivate
 
@@ -432,6 +441,10 @@ L'analisi euclidea attuale comprende:
 - 397 buffer individuali delle destinazioni.
 - 6 geometrie di copertura aggregate per categoria mediante Dissolve.
 - 6 geometrie di copertura limitate al territorio comunale.
+
+### 3.9.1 Segmenti di isocrona reticolare
+
+Ogni segmento appartiene a una configurazione reticolare, a una categoria e a un arco orientato del grafo aumentato. Per ciascuna combinazione arco-categoria-soglia è esportato al massimo un segmento di lunghezza positiva. Le soglie cumulative sono 300, 600 e 900 secondi. Il dataset contiene 182.833 record per 18 combinazioni categoria-soglia. Il tempo verso il servizio include il connettore della destinazione, ma non quello dell’origine demografica. I segmenti sono porzioni lineari e non poligoni di copertura né nuovi archi del grafo. Le direzioni opposte sono distinte.
 
 ### 3.10 Vincoli di integrità referenziale
 
@@ -450,6 +463,8 @@ Devono essere rispettati i seguenti vincoli di integrità:
 11. Ogni risultato di aggancio valido deve fare riferimento a un nodo esistente della rete pedonale.
 12. La popolazione rappresentata dalle origini deve rimanere coerente con la popolazione censuaria idonea all'analisi.
 
+13. Ogni segmento di isocrona deve riferirsi a un arco del grafo aumentato e a una categoria esistente; la frazione raggiungibile è maggiore di zero e non superiore a uno, e non diminuisce al crescere della soglia.
+
 ### 3.11 Considerazioni sull'implementazione
 
 Le relazioni concettuali proposte descrivono l'organizzazione logica delle informazioni all'interno del GIS.
@@ -460,7 +475,7 @@ Di conseguenza, diverse relazioni e diversi vincoli di integrità vengono garant
 
 Alcuni identificativi e alcune relazioni concettuali sono stati proposti per consentire future estensioni del sistema e non sono materializzati come tabelle indipendenti del database.
 
-Il modello concettuale dovrà essere aggiornato dopo il completamento dell'analisi dell'accessibilità sulla rete pedonale e degli scenari di localizzazione e allocazione dei servizi.
+Il modello integra l’analisi reticolare e comparativa; sarà ulteriormente esteso dopo la definizione degli scenari di localizzazione e allocazione.
 
 ## 4. Relazioni spaziali e topologiche
 
@@ -636,8 +651,9 @@ Le geometrie derivate vengono prodotte mediante operazioni spaziali eseguite sui
 | Buffer delle destinazioni | Dissolve per categoria | Copertura complessiva per categoria |
 | Copertura complessiva e Comune | Intersection | Copertura comunale per categoria |
 | Origini e destinazioni | Calcolo delle distanze euclidee | Valutazione dell'accessibilità euclidea |
-| Origini, destinazioni e nodi pedonali | Aggancio spaziale | Risultati di aggancio |
+| Origini, destinazioni e archi pedonali | Proiezione nearest-edge, nodi virtuali e aggancio | Risultati di aggancio e rete aumentata |
 | Rete pedonale e risultati di aggancio | Calcolo dei cammini minimi | Valutazione dell'accessibilità sulla rete |
+| Archi orientati della rete aumentata | Estrazione di porzioni raggiungibili per categoria e soglia | Segmenti di isocrona reticolare |
 
 Le operazioni spaziali descrivono il processo di generazione delle informazioni derivate e non costituiscono necessariamente relazioni autonome da memorizzare nel database.
 
@@ -685,8 +701,8 @@ Non tutte le relazioni concettuali sono materializzate come strutture indipenden
 | Sovrapposizione e aggregazione dei buffer | Implementata e validata |
 | Intersezione delle coperture con il Comune | Implementata e validata |
 | Connettività della rete pedonale | Implementata nella costruzione del grafo |
-| Aggancio delle origini e delle destinazioni alla rete | Da aggiornare secondo l'implementazione dell'analisi di rete |
-| Calcolo dei cammini minimi | Da aggiornare secondo l'implementazione dell'analisi di rete |
+| Aggancio delle origini e delle destinazioni alla rete | Implementata e validata |
+| Calcolo dei cammini minimi | Implementata e validata |
 | Contiguità tra sezioni censuarie | Possibile estensione futura |
 
 La distinzione tra relazioni implementate, componenti da completare e possibili estensioni consente di mantenere il modello concettuale coerente con lo stato effettivo del progetto.
@@ -703,7 +719,7 @@ La distinzione tra relazioni implementate, componenti da completare e possibili 
 
 Il diagramma E-R geografico esteso rappresenta la struttura concettuale del GIS Urban15-Salerno.
 
-Il modello comprende 16 entità e 24 relazioni, organizzate in quattro ambiti tematici:
+Il modello comprende 17 entità (11 spaziali e 6 convenzionali) e 27 relazioni, distribuite tra il diagramma principale (16 entità e 24 relazioni) e il modulo delle isocrone (una nuova entità e tre relazioni). Le entità di riferimento ripetute nel modulo non vengono conteggiate due volte. Gli ambiti tematici sono:
 
 - Territorio e popolazione.
 - Servizi urbani.
@@ -714,8 +730,31 @@ Il diagramma rappresenta le relazioni convenzionali, topologiche e spaziali basa
 
 ![Diagramma E-R geografico esteso](diagrams/modello_er_geografico.png)
 
+![Attributi e geometrie delle entità](diagrams/modello_er_attributi.png)
+
+![Estensione E-R delle isocrone reticolari](diagrams/modello_er_isocrone.png)
+
 Il modello modificabile, comprensivo delle schede degli attributi e delle geometrie, è disponibile nel seguente file:
 
 [Modello E-R geografico modificabile](diagrams/modello_er_geografico.drawio)
 
-Il modello verrà aggiornato in seguito all'integrazione definitiva dell'analisi di rete e della localizzazione e allocazione dei servizi.
+La pagina 03 del file modificabile rappresenta il modulo delle isocrone. Le pagine originali sono conservate a fini storici. Il modello sarà esteso dopo la definizione della localizzazione e allocazione dei servizi.
+
+## 6. Risultati comparativi come viste derivate
+
+Il confronto non introduce nuove entità indipendenti: le valutazioni e i risultati compositi sono associati per chiavi condivise tra le due configurazioni principali. La vista comparativa per categoria usa la chiave section_id, category; la vista per origine usa section_id. Il riferimento alle due configurazioni è implicito nei suffissi _euclidean e _network; in un database che conserva più confronti sarebbe necessario esplicitare la coppia di configurazioni.
+
+| Vista materializzata | Fonte | Record |
+|---|---|---:|
+| accessibility_comparison.csv | Valutazioni euclidee e reticolari | 6.402 |
+| comparison_scores_by_origin.csv | Risultati compositi dei due modelli | 1.067 |
+| comparison_origins.gpkg | Origini con indicatori comparativi | 1.067 |
+| comparison_census_areas.gpkg | Sezioni con indicatori comparativi | 1.378 |
+| comparison_network_priority_origins.gpkg | Sottoinsieme prioritario reticolare | 175 |
+| comparison_new_priority_origins.gpkg | Sottoinsieme di nuove priorità | 93 |
+
+Le differenze di distanza e tempo sono definite soltanto per costi finiti; il detour_factor richiede inoltre distanza euclidea positiva. Le classi di raggiungibilità, la perdita di categorie e la priorità comparativa sono attributi derivati. La popolazione non deve essere sommata sulle sei categorie per ottenere residenti distinti. I layer tematici conservano le geometrie di origine; le statistiche aggregate sono viste o riepiloghi, non nuove entità territoriali.
+
+La copertura territoriale euclidea (superficie), la copertura reticolare (lunghezza orientata) e la copertura demografica (residenti) sono indicatori distinti e non intercambiabili.
+
+L’analisi di localizzazione e allocazione dei servizi è attualmente in fase di progettazione. Le relative entità, gli attributi e le relazioni saranno integrati nel modello concettuale dopo la definizione della metodologia di ottimizzazione.

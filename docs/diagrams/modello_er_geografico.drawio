@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" pages="4">
   <diagram name="01 - Modello E-R revisionato" id="er-revisionato">
     <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3059" pageHeight="2849" math="0" shadow="0" background="#FFFFFF">
@@ -560,7 +560,7 @@
         <mxCell id="title" value="Urban15-Salerno | Modello E-R geografico esteso" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=31;fontColor=#223247;fontStyle=1;spacing=0;" vertex="1" parent="1" connectable="0">
           <mxGeometry x="55" y="25" width="2949" height="45" as="geometry" />
         </mxCell>
-        <mxCell id="subtitle" value="16 entità · 24 relazioni · cardinalità minime e massime · EPSG:32633" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=18;fontColor=#52677C;fontStyle=0;spacing=0;" vertex="1" parent="1" connectable="0">
+        <mxCell id="subtitle" value="16 entità · 24 relazioni · rete originale e aumentata · EPSG:32633" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=18;fontColor=#52677C;fontStyle=0;spacing=0;" vertex="1" parent="1" connectable="0">
           <mxGeometry x="55" y="76" width="2949" height="35" as="geometry" />
         </mxCell>
         <mxCell id="legendhead" value="LEGENDA" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=17;fontColor=#223247;fontStyle=1;spacing=0;" vertex="1" parent="1" connectable="0">
@@ -596,14 +596,14 @@
         <mxCell id="note1" value="G+ = coordinate disponibili; T+ = topologia esplicita nodo-arco; T− = nessuna topologia esplicita nel modello. ID = identificativo concettuale." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#52677C;fontStyle=0;spacing=0;" vertex="1" parent="1" connectable="0">
           <mxGeometry x="55" y="2796" width="2949" height="22" as="geometry" />
         </mxCell>
-        <mxCell id="note2" value="Il contenimento dell’origine nella sezione e la prossimità origine–destinazione sono vincoli/operazioni documentati nella sezione 4 del modello." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#52677C;fontStyle=0;spacing=0;" vertex="1" parent="1" connectable="0">
+        <mxCell id="note2" value="Gli agganci riferiscono nodi originali o virtuali. Gli archi suddivisi conservano la provenienza e i costi della rete originale (vedi scheda attributi)." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#52677C;fontStyle=0;spacing=0;" vertex="1" parent="1" connectable="0">
           <mxGeometry x="55" y="2818" width="2949" height="22" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
   <diagram name="02 - Attributi e geometrie" id="er-attributi">
-    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1500" math="0" shadow="0" background="#FFFFFF">
+    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="2290" math="0" shadow="0" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -614,156 +614,201 @@
           <mxGeometry x="45" y="78" width="1700" height="38" as="geometry" />
         </mxCell>
         <mxCell id="attr-mun" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#3F6CA0;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="45" y="145" width="410" height="290" as="geometry" />
+          <mxGeometry x="45" y="145" width="410" height="360" as="geometry" />
         </mxCell>
         <mxCell id="attr-head-mun" value="Comune" style="rounded=0;html=1;fillColor=#E3EEFB;strokeColor=#3F6CA0;fontSize=18;fontStyle=1;fontColor=#223247;" vertex="1" parent="attr-mun" connectable="0">
           <mxGeometry x="0" y="0" width="410" height="48" as="geometry" />
         </mxCell>
         <mxCell id="attr-body-mun" value="&lt;b&gt;Geometria:&lt;/b&gt; MultiPolygon&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; municipality_id&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;name&lt;br&gt;area_km2&lt;br&gt;total_population&lt;br&gt;census_year" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-mun" connectable="0">
-          <mxGeometry x="12" y="52" width="386" height="233" as="geometry" />
+          <mxGeometry x="12" y="52" width="386" height="303" as="geometry" />
         </mxCell>
         <mxCell id="attr-area" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#3F6CA0;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="480" y="145" width="410" height="290" as="geometry" />
+          <mxGeometry x="480" y="145" width="410" height="360" as="geometry" />
         </mxCell>
         <mxCell id="attr-head-area" value="Area di studio" style="rounded=0;html=1;fillColor=#E3EEFB;strokeColor=#3F6CA0;fontSize=18;fontStyle=1;fontColor=#223247;" vertex="1" parent="attr-area" connectable="0">
           <mxGeometry x="0" y="0" width="410" height="48" as="geometry" />
         </mxCell>
         <mxCell id="attr-body-area" value="&lt;b&gt;Geometria:&lt;/b&gt; Polygon / MultiPolygon&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; study_area_id&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;municipality_id&lt;br&gt;buffer_distance_m&lt;br&gt;area_km2" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-area" connectable="0">
-          <mxGeometry x="12" y="52" width="386" height="233" as="geometry" />
+          <mxGeometry x="12" y="52" width="386" height="303" as="geometry" />
         </mxCell>
         <mxCell id="attr-census" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#3F6CA0;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="915" y="145" width="410" height="290" as="geometry" />
+          <mxGeometry x="915" y="145" width="410" height="360" as="geometry" />
         </mxCell>
         <mxCell id="attr-head-census" value="Sezione censuaria" style="rounded=0;html=1;fillColor=#E3EEFB;strokeColor=#3F6CA0;fontSize=18;fontStyle=1;fontColor=#223247;" vertex="1" parent="attr-census" connectable="0">
           <mxGeometry x="0" y="0" width="410" height="48" as="geometry" />
         </mxCell>
         <mxCell id="attr-body-census" value="&lt;b&gt;Geometria:&lt;/b&gt; MultiPolygon&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; section_id&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;section_type&lt;br&gt;population&lt;br&gt;area_km2&lt;br&gt;population_density&lt;br&gt;census_year" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-census" connectable="0">
-          <mxGeometry x="12" y="52" width="386" height="233" as="geometry" />
+          <mxGeometry x="12" y="52" width="386" height="303" as="geometry" />
         </mxCell>
         <mxCell id="attr-origin" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#3F6CA0;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="1350" y="145" width="410" height="290" as="geometry" />
+          <mxGeometry x="1350" y="145" width="410" height="360" as="geometry" />
         </mxCell>
         <mxCell id="attr-head-origin" value="Origine della popolazione" style="rounded=0;html=1;fillColor=#E3EEFB;strokeColor=#3F6CA0;fontSize=18;fontStyle=1;fontColor=#223247;" vertex="1" parent="attr-origin" connectable="0">
           <mxGeometry x="0" y="0" width="410" height="48" as="geometry" />
         </mxCell>
         <mxCell id="attr-body-origin" value="&lt;b&gt;Geometria:&lt;/b&gt; Point&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; section_id&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;population&lt;br&gt;area_km2&lt;br&gt;pop_density&lt;br&gt;x_utm&lt;br&gt;y_utm" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-origin" connectable="0">
-          <mxGeometry x="12" y="52" width="386" height="233" as="geometry" />
+          <mxGeometry x="12" y="52" width="386" height="303" as="geometry" />
         </mxCell>
         <mxCell id="attr-cat" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#40835C;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="45" y="463" width="410" height="290" as="geometry" />
+          <mxGeometry x="45" y="533" width="410" height="360" as="geometry" />
         </mxCell>
         <mxCell id="attr-head-cat" value="Categoria di servizio" style="rounded=0;html=1;fillColor=#E0F2E6;strokeColor=#40835C;fontSize=18;fontStyle=1;fontColor=#223247;" vertex="1" parent="attr-cat" connectable="0">
           <mxGeometry x="0" y="0" width="410" height="48" as="geometry" />
         </mxCell>
         <mxCell id="attr-body-cat" value="&lt;b&gt;Geometria:&lt;/b&gt; Nessuna geometria propria&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; category_id&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;category_name&lt;br&gt;description" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-cat" connectable="0">
-          <mxGeometry x="12" y="52" width="386" height="233" as="geometry" />
+          <mxGeometry x="12" y="52" width="386" height="303" as="geometry" />
         </mxCell>
         <mxCell id="attr-service" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#40835C;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="480" y="463" width="410" height="290" as="geometry" />
+          <mxGeometry x="480" y="533" width="410" height="360" as="geometry" />
         </mxCell>
         <mxCell id="attr-head-service" value="Servizio urbano" style="rounded=0;html=1;fillColor=#E0F2E6;strokeColor=#40835C;fontSize=18;fontStyle=1;fontColor=#223247;" vertex="1" parent="attr-service" connectable="0">
           <mxGeometry x="0" y="0" width="410" height="48" as="geometry" />
         </mxCell>
         <mxCell id="attr-body-service" value="&lt;b&gt;Geometria:&lt;/b&gt; Point / Line / Polygon (+ multipart)&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; service_id&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;osm_element&lt;br&gt;osm_id&lt;br&gt;category&lt;br&gt;name&lt;br&gt;access&lt;br&gt;selection_status&lt;br&gt;selection_reason" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-service" connectable="0">
-          <mxGeometry x="12" y="52" width="386" height="233" as="geometry" />
+          <mxGeometry x="12" y="52" width="386" height="303" as="geometry" />
         </mxCell>
         <mxCell id="attr-dest" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#40835C;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="915" y="463" width="410" height="290" as="geometry" />
+          <mxGeometry x="915" y="533" width="410" height="360" as="geometry" />
         </mxCell>
         <mxCell id="attr-head-dest" value="Destinazione del servizio" style="rounded=0;html=1;fillColor=#E0F2E6;strokeColor=#40835C;fontSize=18;fontStyle=1;fontColor=#223247;" vertex="1" parent="attr-dest" connectable="0">
           <mxGeometry x="0" y="0" width="410" height="48" as="geometry" />
         </mxCell>
         <mxCell id="attr-body-dest" value="&lt;b&gt;Geometria:&lt;/b&gt; Point&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; destination_id&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;service_id&lt;br&gt;category&lt;br&gt;name&lt;br&gt;destination_method&lt;br&gt;original_geometry_type&lt;br&gt;entrance_id&lt;br&gt;x_utm&lt;br&gt;y_utm" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-dest" connectable="0">
-          <mxGeometry x="12" y="52" width="386" height="233" as="geometry" />
+          <mxGeometry x="12" y="52" width="386" height="303" as="geometry" />
         </mxCell>
         <mxCell id="attr-node" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#AE691E;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="1350" y="463" width="410" height="290" as="geometry" />
+          <mxGeometry x="1350" y="533" width="410" height="360" as="geometry" />
         </mxCell>
         <mxCell id="attr-head-node" value="Nodo pedonale" style="rounded=0;html=1;fillColor=#FCE8D1;strokeColor=#AE691E;fontSize=18;fontStyle=1;fontColor=#223247;" vertex="1" parent="attr-node" connectable="0">
           <mxGeometry x="0" y="0" width="410" height="48" as="geometry" />
         </mxCell>
-        <mxCell id="attr-body-node" value="&lt;b&gt;Geometria:&lt;/b&gt; Point&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; node_id&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;x_utm&lt;br&gt;y_utm&lt;br&gt;component_id" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-node" connectable="0">
-          <mxGeometry x="12" y="52" width="386" height="233" as="geometry" />
+        <mxCell id="attr-body-node" value="&lt;b&gt;Geometria:&lt;/b&gt; Point&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; node_id&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;x_utm&lt;br&gt;y_utm&lt;br&gt;component_id&lt;br&gt;is_virtual" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-node" connectable="0">
+          <mxGeometry x="12" y="52" width="386" height="303" as="geometry" />
         </mxCell>
         <mxCell id="attr-arc" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#AE691E;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="45" y="781" width="410" height="290" as="geometry" />
+          <mxGeometry x="45" y="921" width="410" height="360" as="geometry" />
         </mxCell>
         <mxCell id="attr-head-arc" value="Arco pedonale" style="rounded=0;html=1;fillColor=#FCE8D1;strokeColor=#AE691E;fontSize=18;fontStyle=1;fontColor=#223247;" vertex="1" parent="attr-arc" connectable="0">
           <mxGeometry x="0" y="0" width="410" height="48" as="geometry" />
         </mxCell>
-        <mxCell id="attr-body-arc" value="&lt;b&gt;Geometria:&lt;/b&gt; LineString&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; source_node_id, target_node_id, edge_key&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;length_m&lt;br&gt;travel_time_s&lt;br&gt;pedestrian_attributes" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-arc" connectable="0">
-          <mxGeometry x="12" y="52" width="386" height="233" as="geometry" />
+        <mxCell id="attr-body-arc" value="&lt;b&gt;Geometria:&lt;/b&gt; LineString&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; source_node_id, target_node_id, edge_key&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;length_m&lt;br&gt;travel_time_s&lt;br&gt;pedestrian_attributes&lt;br&gt;walking_speed_kmh&lt;br&gt;parent_u, parent_v, parent_key&lt;br&gt;is_split_segment" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-arc" connectable="0">
+          <mxGeometry x="12" y="52" width="386" height="303" as="geometry" />
         </mxCell>
         <mxCell id="attr-snapo" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#AE691E;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="480" y="781" width="410" height="290" as="geometry" />
+          <mxGeometry x="480" y="921" width="410" height="360" as="geometry" />
         </mxCell>
         <mxCell id="attr-head-snapo" value="Aggancio dell'origine" style="rounded=0;html=1;fillColor=#FCE8D1;strokeColor=#AE691E;fontSize=18;fontStyle=1;fontColor=#223247;" vertex="1" parent="attr-snapo" connectable="0">
           <mxGeometry x="0" y="0" width="410" height="48" as="geometry" />
         </mxCell>
-        <mxCell id="attr-body-snapo" value="&lt;b&gt;Geometria:&lt;/b&gt; Nessuna geometria propria&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; analysis_id, section_id&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;node_id&lt;br&gt;snap_distance_m&lt;br&gt;snap_time_s&lt;br&gt;snapping_status" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-snapo" connectable="0">
-          <mxGeometry x="12" y="52" width="386" height="233" as="geometry" />
+        <mxCell id="attr-body-snapo" value="&lt;b&gt;Geometria:&lt;/b&gt; Nessuna geometria propria&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; analysis_id, section_id&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;routing_node_id&lt;br&gt;connector_distance_m&lt;br&gt;connector_time_s&lt;br&gt;routing_x, routing_y&lt;br&gt;is_virtual&lt;br&gt;routing_component_id&lt;br&gt;snapping_status (concettuale)" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-snapo" connectable="0">
+          <mxGeometry x="12" y="52" width="386" height="303" as="geometry" />
         </mxCell>
         <mxCell id="attr-snapd" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#AE691E;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="915" y="781" width="410" height="290" as="geometry" />
+          <mxGeometry x="915" y="921" width="410" height="360" as="geometry" />
         </mxCell>
         <mxCell id="attr-head-snapd" value="Aggancio della destinazione" style="rounded=0;html=1;fillColor=#FCE8D1;strokeColor=#AE691E;fontSize=18;fontStyle=1;fontColor=#223247;" vertex="1" parent="attr-snapd" connectable="0">
           <mxGeometry x="0" y="0" width="410" height="48" as="geometry" />
         </mxCell>
-        <mxCell id="attr-body-snapd" value="&lt;b&gt;Geometria:&lt;/b&gt; Nessuna geometria propria&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; analysis_id, destination_id&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;node_id&lt;br&gt;snap_distance_m&lt;br&gt;snap_time_s&lt;br&gt;snapping_status" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-snapd" connectable="0">
-          <mxGeometry x="12" y="52" width="386" height="233" as="geometry" />
+        <mxCell id="attr-body-snapd" value="&lt;b&gt;Geometria:&lt;/b&gt; Nessuna geometria propria&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; analysis_id, destination_id&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;routing_node_id&lt;br&gt;connector_distance_m&lt;br&gt;connector_time_s&lt;br&gt;routing_x, routing_y&lt;br&gt;is_virtual&lt;br&gt;routing_component_id&lt;br&gt;snapping_status (concettuale)" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-snapd" connectable="0">
+          <mxGeometry x="12" y="52" width="386" height="303" as="geometry" />
         </mxCell>
         <mxCell id="attr-config" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#8052A1;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="1350" y="781" width="410" height="290" as="geometry" />
+          <mxGeometry x="1350" y="921" width="410" height="360" as="geometry" />
         </mxCell>
         <mxCell id="attr-head-config" value="Configurazione di analisi" style="rounded=0;html=1;fillColor=#EEE4F7;strokeColor=#8052A1;fontSize=18;fontStyle=1;fontColor=#223247;" vertex="1" parent="attr-config" connectable="0">
           <mxGeometry x="0" y="0" width="410" height="48" as="geometry" />
         </mxCell>
-        <mxCell id="attr-body-config" value="&lt;b&gt;Geometria:&lt;/b&gt; Nessuna geometria propria&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; analysis_id&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;analysis_method&lt;br&gt;walking_speed_kmh&lt;br&gt;time_threshold_s&lt;br&gt;category_weights&lt;br&gt;processing_date" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-config" connectable="0">
-          <mxGeometry x="12" y="52" width="386" height="233" as="geometry" />
+        <mxCell id="attr-body-config" value="&lt;b&gt;Geometria:&lt;/b&gt; Nessuna geometria propria&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; analysis_id&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;analysis_method&lt;br&gt;walking_speed_kmh&lt;br&gt;time_threshold_s&lt;br&gt;category_weights&lt;br&gt;processing_date&lt;br&gt;snapping_method (concettuale)" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-config" connectable="0">
+          <mxGeometry x="12" y="52" width="386" height="303" as="geometry" />
         </mxCell>
         <mxCell id="attr-eval" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#8052A1;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="45" y="1099" width="410" height="290" as="geometry" />
+          <mxGeometry x="45" y="1309" width="410" height="360" as="geometry" />
         </mxCell>
         <mxCell id="attr-head-eval" value="Valutazione dell'accessibilità" style="rounded=0;html=1;fillColor=#EEE4F7;strokeColor=#8052A1;fontSize=18;fontStyle=1;fontColor=#223247;" vertex="1" parent="attr-eval" connectable="0">
           <mxGeometry x="0" y="0" width="410" height="48" as="geometry" />
         </mxCell>
         <mxCell id="attr-body-eval" value="&lt;b&gt;Geometria:&lt;/b&gt; Nessuna geometria propria&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; analysis_id, section_id, category_id&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;population&lt;br&gt;min_distance_m&lt;br&gt;min_time_s&lt;br&gt;reachable_15min&lt;br&gt;evaluation_status&lt;br&gt;service_id&lt;br&gt;destination_id" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-eval" connectable="0">
-          <mxGeometry x="12" y="52" width="386" height="233" as="geometry" />
+          <mxGeometry x="12" y="52" width="386" height="303" as="geometry" />
         </mxCell>
         <mxCell id="attr-composite" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#8052A1;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="480" y="1099" width="410" height="290" as="geometry" />
+          <mxGeometry x="480" y="1309" width="410" height="360" as="geometry" />
         </mxCell>
         <mxCell id="attr-head-composite" value="Accessibilità composita" style="rounded=0;html=1;fillColor=#EEE4F7;strokeColor=#8052A1;fontSize=18;fontStyle=1;fontColor=#223247;" vertex="1" parent="attr-composite" connectable="0">
           <mxGeometry x="0" y="0" width="410" height="48" as="geometry" />
         </mxCell>
         <mxCell id="attr-body-composite" value="&lt;b&gt;Geometria:&lt;/b&gt; Nessuna geometria propria&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; analysis_id, section_id&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;accessibility_score&lt;br&gt;accessibility_index&lt;br&gt;accessibility_pct&lt;br&gt;missing_categories&lt;br&gt;accessibility_class&lt;br&gt;missing_service_categories&lt;br&gt;priority_area" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-composite" connectable="0">
-          <mxGeometry x="12" y="52" width="386" height="233" as="geometry" />
+          <mxGeometry x="12" y="52" width="386" height="303" as="geometry" />
         </mxCell>
         <mxCell id="attr-buffer" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#8052A1;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="915" y="1099" width="410" height="290" as="geometry" />
+          <mxGeometry x="915" y="1309" width="410" height="360" as="geometry" />
         </mxCell>
         <mxCell id="attr-head-buffer" value="Buffer della destinazione" style="rounded=0;html=1;fillColor=#EEE4F7;strokeColor=#8052A1;fontSize=18;fontStyle=1;fontColor=#223247;" vertex="1" parent="attr-buffer" connectable="0">
           <mxGeometry x="0" y="0" width="410" height="48" as="geometry" />
         </mxCell>
         <mxCell id="attr-body-buffer" value="&lt;b&gt;Geometria:&lt;/b&gt; Polygon&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; analysis_id, destination_id&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;radius_m&lt;br&gt;buffer_area_km2" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-buffer" connectable="0">
-          <mxGeometry x="12" y="52" width="386" height="233" as="geometry" />
+          <mxGeometry x="12" y="52" width="386" height="303" as="geometry" />
         </mxCell>
         <mxCell id="attr-coverage" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#8052A1;strokeWidth=1.5;" vertex="1" parent="1">
-          <mxGeometry x="1350" y="1099" width="410" height="290" as="geometry" />
+          <mxGeometry x="1350" y="1309" width="410" height="360" as="geometry" />
         </mxCell>
         <mxCell id="attr-head-coverage" value="Copertura per categoria" style="rounded=0;html=1;fillColor=#EEE4F7;strokeColor=#8052A1;fontSize=18;fontStyle=1;fontColor=#223247;" vertex="1" parent="attr-coverage" connectable="0">
           <mxGeometry x="0" y="0" width="410" height="48" as="geometry" />
         </mxCell>
         <mxCell id="attr-body-coverage" value="&lt;b&gt;Geometria:&lt;/b&gt; Polygon / MultiPolygon&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; analysis_id, category_id, coverage_scope&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;covered_area_km2&lt;br&gt;uncovered_area_km2&lt;br&gt;coverage_pct" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-coverage" connectable="0">
-          <mxGeometry x="12" y="52" width="386" height="233" as="geometry" />
+          <mxGeometry x="12" y="52" width="386" height="303" as="geometry" />
         </mxCell>
-        <mxCell id="attr-note" value="Nota: category_id è la chiave concettuale; nei CSV condivisi il campo si chiama category. Attributi di rete da verificare con Chen." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontColor=#52677C;fontStyle=0;spacing=0;" vertex="1" parent="1" connectable="0">
-          <mxGeometry x="45" y="1425" width="1710" height="42" as="geometry" />
+        <mxCell id="attr-note" value="Chiavi concettuali: category_id = category; node_id = osmid; source_node_id, target_node_id, edge_key = u, v, key. Gli identificativi degli archi valgono nel rispettivo grafo.&lt;br&gt;Gli attributi parent_u, parent_v, parent_key riferiscono gli archi del grafo originale. I nodi virtuali non sono nuove intersezioni fisiche. snapping_method e snapping_status sono attributi concettuali, non colonne esportate." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontColor=#52677C;fontStyle=0;spacing=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry x="45" y="2140" width="1710" height="80" as="geometry" />
         </mxCell>
-      </root>
+      <mxCell id="attr-iso" value="" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#8052A1;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1700" width="845" height="410" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-head-iso" value="Segmento di isocrona reticolare" style="rounded=0;html=1;fillColor=#EEE4F7;strokeColor=#8052A1;fontSize=18;fontStyle=1;fontColor=#223247;" vertex="1" parent="attr-iso" connectable="0">
+          <mxGeometry x="0" y="0" width="845" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-body-iso" value="&lt;b&gt;Geometria:&lt;/b&gt; LineString&lt;br&gt;&lt;b&gt;Identificativo:&lt;/b&gt; analysis_id, category_id, threshold_min, edge_u, edge_v, edge_key&lt;br&gt;&lt;br&gt;&lt;b&gt;Attributi:&lt;/b&gt;&lt;br&gt;threshold_s, segment_type&lt;br&gt;start_fraction, reachable_fraction&lt;br&gt;downstream_time_s, segment_start_time_s&lt;br&gt;modeled_length_m, geometry_length_m&lt;br&gt;&lt;br&gt;analysis_id è concettuale; category_id corrisponde a category." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#223247;fontStyle=0;spacing=0;" vertex="1" parent="attr-iso" connectable="0">
+          <mxGeometry x="12" y="52" width="821" height="350" as="geometry" />
+        </mxCell>
+        </root>
     </mxGraphModel>
   </diagram>
-  <diagram name="Originale 1 - conservato" id="q2Kl5JhbRb4KGkywi_Uk">
+  <diagram id="er-isocrone" name="03 - Isocrone reticolari"><mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="950" math="0" shadow="0" background="#FFFFFF"><root><mxCell id="0" /><mxCell id="1" parent="0" /><mxCell id="title" value="Urban15-Salerno | Estensione E-R: isocrone reticolari" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#223247;fontSize=18;fontSize=30;fontStyle=1;" vertex="1" parent="1"><mxGeometry as="geometry" x="45" y="25" width="1410" height="50" /></mxCell><mxCell id="subtitle" value="Modulo del modello generale: le tre entità già presenti nella pagina 01 sono riferimenti alle medesime entità, non nuove entità." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#223247;fontSize=18;" vertex="1" parent="1"><mxGeometry as="geometry" x="45" y="85" width="1410" height="55" /></mxCell><mxCell id="cat" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0F2E6;strokeColor=#40835C;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="70" y="205" width="300" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="cat-name" value="Categoria di servizio" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=18;fontColor=#223247;fontStyle=1;spacing=0;" vertex="1" parent="cat" connectable="0">
+          <mxGeometry x="5" y="4" width="290" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="cat-key" value="ID: category_id" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontColor=#52677C;fontStyle=0;spacing=0;" vertex="1" parent="cat" connectable="0">
+          <mxGeometry x="4" y="35" width="292" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="config" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEE4F7;strokeColor=#8052A1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="600" y="205" width="300" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="config-name" value="Configurazione di analisi" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=18;fontColor=#223247;fontStyle=1;spacing=0;" vertex="1" parent="config" connectable="0">
+          <mxGeometry x="5" y="4" width="290" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="config-key" value="ID: analysis_id" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontColor=#52677C;fontStyle=0;spacing=0;" vertex="1" parent="config" connectable="0">
+          <mxGeometry x="4" y="35" width="292" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="arc" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCE8D1;strokeColor=#AE691E;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="205" width="300" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="arc-name" value="Arco pedonale" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=18;fontColor=#223247;fontStyle=1;spacing=0;" vertex="1" parent="arc" connectable="0">
+          <mxGeometry x="5" y="4" width="290" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="arc-key" value="ID: source_node_id, target_node_id, edge_key" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontColor=#52677C;fontStyle=0;spacing=0;" vertex="1" parent="arc" connectable="0">
+          <mxGeometry x="4" y="35" width="292" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="arc-geom0" value="Linea" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FCE8D1;strokeColor=#AE691E;strokeWidth=1;align=center;verticalAlign=middle;fontColor=#223247;fontSize=13;" vertex="1" parent="arc" connectable="0">
+          <mxGeometry x="0" y="78" width="224" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="arc-geom1" value="G+" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FCE8D1;strokeColor=#AE691E;strokeWidth=1;align=center;verticalAlign=middle;fontColor=#223247;fontSize=13;" vertex="1" parent="arc" connectable="0">
+          <mxGeometry x="224" y="78" width="38" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="arc-geom2" value="T+" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#FCE8D1;strokeColor=#AE691E;strokeWidth=1;align=center;verticalAlign=middle;fontColor=#223247;fontSize=13;" vertex="1" parent="arc" connectable="0">
+          <mxGeometry x="262" y="78" width="38" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iso" value="" style="rounded=0;html=1;fillColor=#EEE4F7;strokeColor=#8052A1;strokeWidth=2;" vertex="1" parent="1"><mxGeometry as="geometry" x="550" y="555" width="400" height="150" /></mxCell><mxCell id="iso-name" value="Segmento di isocrona reticolare" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#223247;fontSize=18;align=center;fontStyle=1;" vertex="1" parent="iso"><mxGeometry as="geometry" x="5" y="4" width="390" height="35" /></mxCell><mxCell id="iso-key" value="ID: analysis_id, category_id, threshold_min,&lt;br&gt;edge_u, edge_v, edge_key" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#223247;fontSize=18;align=center;fontSize=15;" vertex="1" parent="iso"><mxGeometry as="geometry" x="5" y="40" width="390" height="72" /></mxCell><mxCell id="iso-geom0" value="Linea (LineString)" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#EEE4F7;strokeColor=#8052A1;align=center;fontSize=15;" vertex="1" parent="iso"><mxGeometry as="geometry" x="0" y="115" width="300" height="35" /></mxCell><mxCell id="iso-geom1" value="G+" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#EEE4F7;strokeColor=#8052A1;align=center;fontSize=15;" vertex="1" parent="iso"><mxGeometry as="geometry" x="300" y="115" width="50" height="35" /></mxCell><mxCell id="iso-geom2" value="T−" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#EEE4F7;strokeColor=#8052A1;align=center;fontSize=15;" vertex="1" parent="iso"><mxGeometry as="geometry" x="350" y="115" width="50" height="35" /></mxCell><mxCell id="rel0" value="Classifica" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#223247;strokeWidth=1.7;fontColor=#223247;fontSize=16;" vertex="1" parent="1"><mxGeometry as="geometry" x="260" y="390" width="170" height="76" /></mxCell><mxCell id="link0-0" source="cat" target="rel0" value="(0,N)" edge="1" parent="1" style="edgeStyle=none;html=1;startArrow=none;endArrow=none;strokeColor=#586779;strokeWidth=2;fontSize=16;labelBackgroundColor=#FFFFFF;"><mxGeometry as="geometry" relative="1" /></mxCell><mxCell id="link0-1" source="rel0" target="iso" value="(1,1)" edge="1" parent="1" style="edgeStyle=none;html=1;startArrow=none;endArrow=none;strokeColor=#586779;strokeWidth=2;fontSize=16;labelBackgroundColor=#FFFFFF;"><mxGeometry as="geometry" relative="1" /></mxCell><mxCell id="rel1" value="Genera" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#223247;strokeWidth=1.7;fontColor=#223247;fontSize=16;" vertex="1" parent="1"><mxGeometry as="geometry" x="665" y="390" width="170" height="76" /></mxCell><mxCell id="link1-0" source="config" target="rel1" value="(0,N)" edge="1" parent="1" style="edgeStyle=none;html=1;startArrow=none;endArrow=none;strokeColor=#586779;strokeWidth=2;fontSize=16;labelBackgroundColor=#FFFFFF;"><mxGeometry as="geometry" relative="1" /></mxCell><mxCell id="link1-1" source="rel1" target="iso" value="(1,1)" edge="1" parent="1" style="edgeStyle=none;html=1;startArrow=none;endArrow=none;strokeColor=#586779;strokeWidth=2;fontSize=16;labelBackgroundColor=#FFFFFF;"><mxGeometry as="geometry" relative="1" /></mxCell><mxCell id="rel2" value="È origine di" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#223247;strokeWidth=1.7;fontColor=#223247;fontSize=16;" vertex="1" parent="1"><mxGeometry as="geometry" x="1070" y="390" width="170" height="76" /></mxCell><mxCell id="link2-0" source="arc" target="rel2" value="(0,N)" edge="1" parent="1" style="edgeStyle=none;html=1;startArrow=none;endArrow=none;strokeColor=#586779;strokeWidth=2;fontSize=16;labelBackgroundColor=#FFFFFF;"><mxGeometry as="geometry" relative="1" /></mxCell><mxCell id="link2-1" source="rel2" target="iso" value="(1,1)" edge="1" parent="1" style="edgeStyle=none;html=1;startArrow=none;endArrow=none;strokeColor=#586779;strokeWidth=2;fontSize=16;labelBackgroundColor=#FFFFFF;"><mxGeometry as="geometry" relative="1" /></mxCell><mxCell id="note" value="Rombo: relazione convenzionale per identificativi. Il segmento è una porzione derivata di un arco orientato, non un nuovo arco topologico.&lt;br&gt;6 categorie × 3 soglie cumulative (5, 10, 15 minuti). Le 182.833 geometrie lineari non misurano una superficie accessibile." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#223247;fontSize=18;" vertex="1" parent="1"><mxGeometry as="geometry" x="45" y="755" width="1410" height="105" /></mxCell></root></mxGraphModel></diagram><diagram name="Originale 1 - conservato" id="q2Kl5JhbRb4KGkywi_Uk">
     <mxGraphModel dx="4904" dy="2161" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
