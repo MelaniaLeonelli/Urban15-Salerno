@@ -1,0 +1,3 @@
+category,demand_origins,total_candidates,useful_candidates,zero_benefit_candidates,positive_coverage_pairs,coverable_origins,non_coverable_origins,coverable_population,non_coverable_population,coverable_priority_population,best_single_candidate_population,best_single_candidate_priority_population
+schools,390,5561,4901,660,97994,388,2,46782,103,20721,13324,4084
+pharmacies,232,5561,3589,1972,21335,230,2,32640,103,21097,6872,4084

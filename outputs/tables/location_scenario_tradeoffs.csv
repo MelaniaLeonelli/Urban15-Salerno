@@ -1,0 +1,7 @@
+category,facility_count,efficiency_total_gain,equity_total_gain,efficiency_priority_gain,equity_priority_gain,total_population_sacrifice,additional_priority_population,efficiency_remaining_priority_origins,equity_remaining_priority_origins
+schools,1,13324,4412,3367,4084,8912,717,170,170
+schools,2,17420,6731,3971,6403,10689,2432,170,170
+schools,3,21363,9127,3971,7911,12236,3940,170,168
+pharmacies,1,6872,4412,3917,4084,2460,167,170,170
+pharmacies,2,10801,6731,5844,6403,4070,559,165,170
+pharmacies,3,13757,10660,5844,8330,3097,2486,165,165

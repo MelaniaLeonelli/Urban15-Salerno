@@ -1,0 +1,3 @@
+section_id,population,routing_node_id,connector_time_s,nearest_candidate_id,nearest_candidate_time_s,nearest_candidate_time_min,nearest_external_node_id,nearest_external_time_s,nearest_external_time_min,internal_reachable_15min,external_reachable_15min
+651160001187,23,-808,165.8704706609471,2728604027,906.4614920301324,15.10769153383554,10576936793,2216.0243551468498,36.933739252447495,False,False
+651160001191,80,-1256,59.37923047115236,9253879516,1144.5329015763643,19.07554835960607,12087804565,3284.888338484724,54.7481389747454,False,False

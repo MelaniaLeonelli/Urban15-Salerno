@@ -1,0 +1,13 @@
+scenario_id,category,objective,facility_count,selected_candidate_ids,newly_covered_origins,newly_covered_population,newly_covered_priority_population,solver_status,mip_gap,execution_time_s
+pharmacies_efficiency_p1,pharmacies,efficiency,1,[12669554885],26,6872,3917,0,0.0,0.41488050000043586
+pharmacies_efficiency_p2,pharmacies,efficiency,2,"[2063363994, 12669554885]",46,10801,5844,0,0.0,0.2165899999672547
+pharmacies_efficiency_p3,pharmacies,efficiency,3,"[2063363994, 6276907009, 12669554885]",58,13757,5844,0,0.0,0.2244158000103198
+pharmacies_equity_p1,pharmacies,equity,1,[2062132778],16,4412,4084,0,0.0,0.3998507999931462
+pharmacies_equity_p2,pharmacies,equity,2,"[2062132778, 2063359894]",26,6731,6403,0,0.0,0.30830919998697937
+pharmacies_equity_p3,pharmacies,equity,3,"[2062132778, 2063359894, 2063363994]",46,10660,8330,0,0.0,0.4274367000325583
+schools_efficiency_p1,schools,efficiency,1,[830458974],78,13324,3367,0,0.0,1.1990524000138976
+schools_efficiency_p2,schools,efficiency,2,"[831252122, 6295866402]",107,17420,3971,0,0.0,3.117438699991908
+schools_efficiency_p3,schools,efficiency,3,"[645676132, 831252122, 6295866402]",155,21363,3971,0,0.0,2.6793820000020787
+schools_equity_p1,schools,equity,1,[2062132778],16,4412,4084,0,0.0,1.757256199955009
+schools_equity_p2,schools,equity,2,"[2062132778, 2063359894]",26,6731,6403,0,0.0,3.210702800017316
+schools_equity_p3,schools,equity,3,"[1245104707, 2062132778, 2063359894]",39,9127,7911,0,0.0,3.1906892000115477

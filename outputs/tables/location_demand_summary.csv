@@ -1,0 +1,3 @@
+category,baseline_served_population,unserved_origins,unserved_population,priority_unserved_origins,priority_unserved_population,beyond_threshold_origins,unreachable_origins
+schools,81222,390,46885,171,20824,387,3
+pharmacies,95364,232,32743,173,21200,229,3
