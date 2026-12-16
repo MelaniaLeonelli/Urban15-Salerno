@@ -1,0 +1,4 @@
+walking_speed_kmh,max_distance_m,potentially_exposed_origins,potentially_exposed_population,potentially_exposed_population_pct
+3.0,749.9999999999999,0,0,0.0
+4.0,1000.0,0,0,0.0
+5.0,1250.0,154,12883,10.056437197030608

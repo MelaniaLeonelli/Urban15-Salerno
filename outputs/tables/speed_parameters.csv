@@ -1,0 +1,4 @@
+walking_speed_kmh,walking_speed_ms,threshold_min,max_distance_m,time_scaling_factor,exceeds_study_buffer
+3.0,0.8333333333333333,15,749.9999999999999,1.3333333333333333,False
+4.0,1.1111111111111112,15,1000.0,1.0,False
+5.0,1.3888888888888888,15,1250.0,0.8,True
