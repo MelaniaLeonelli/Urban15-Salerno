@@ -247,7 +247,7 @@ Il MCLP individua alternative ottime rispetto alla domanda, alla matrice di cope
 
 Le sezioni rappresentano l'accessibilità delle origini demografiche, non la copertura uniforme delle superfici. La rete acquisita e i dati OSM/ISTAT delimitano la validità dei risultati. Le localizzazioni sono ottime per il modello, non necessariamente uniche. Gli scenari non sono cumulabili tra categorie senza un'apposita simulazione congiunta.
 
-L'analisi dimostra che efficienza ed equità possono portare a scelte territoriali differenti. La localizzazione e allocazione costituisce pertanto una fase di supporto alle decisioni: consente di confrontare interventi sulla base degli effetti stimati e di esplicitare il compromesso tra copertura complessiva e beneficio per le aree prioritarie. L'analisi di sensibilità della velocità pedonale è una fase successiva e non è inclusa nei risultati qui riportati.
+L'analisi dimostra che efficienza ed equità possono portare a scelte territoriali differenti. La localizzazione e allocazione costituisce pertanto una fase di supporto alle decisioni: consente di confrontare interventi sulla base degli effetti stimati e di esplicitare il compromesso tra copertura complessiva e beneficio per le aree prioritarie. L'analisi di sensibilità della velocità pedonale è stata completata nel notebook `09_walking_speed_sensitivity.ipynb` ed è documentata in [12_walking_speed_sensitivity.md](12_walking_speed_sensitivity.md). Tale analisi riguarda l'accessibilità ai servizi esistenti e non ricalcola le localizzazioni ottime del modello MCLP al variare della velocità.
 
 ## Riferimenti metodologici e fonti dei dati
 

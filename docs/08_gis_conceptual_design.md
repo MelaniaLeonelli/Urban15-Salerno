@@ -28,6 +28,8 @@ Vengono considerati due modelli complementari di accessibilità:
 
 Il confronto tra questi modelli ha l'obiettivo di individuare le disuguaglianze nell'accessibilità, le aree sottoservite e le potenziali opportunità di miglioramento della distribuzione dei servizi urbani.
 
+L'applicazione comprende inoltre la simulazione di nuove scuole e farmacie mediante il Maximum Covering Location Problem (MCLP) non capacitivo, con obiettivi di efficienza ed equità lessicografica, e l'analisi di sensibilità dell'accessibilità ai servizi esistenti alle velocità pedonali di 3, 4 e 5 km/h, a soglia temporale invariata.
+
 ### 1.3 Utenti potenziali
 
 I potenziali utenti dell'applicazione GIS comprendono:
@@ -50,6 +52,9 @@ L'applicazione GIS intende rispondere alle seguenti domande di ricerca:
 4. Quali sezioni censuarie presentano i livelli di accessibilità più bassi?
 5. Quali differenze emergono tra l'accessibilità euclidea e l'accessibilità calcolata sulla rete pedonale?
 6. Dove potrebbero essere collocati nuovi servizi urbani per migliorare l'accessibilità della popolazione?
+7. Quali differenze emergono tra le soluzioni che massimizzano la nuova popolazione servita e quelle che privilegiano la nuova copertura dei residenti nelle sezioni prioritarie?
+8. Quanto variano gli indicatori di accessibilità al variare della velocità pedonale e quali sezioni rimangono prioritarie?
+9. Le principali tendenze della sensibilità sono confermate considerando soltanto le origini non potenzialmente esposte al limite dell'area di studio a 5 km/h?
 
 ### 1.5 Categorie di servizi
 
@@ -88,7 +93,12 @@ L'applicazione GIS comprende le seguenti funzionalità:
 - Produzione di cartografia tematica.
 - Individuazione delle aree sottoservite.
 - Confronto tra i modelli di accessibilità.
-- Simulazione della localizzazione di nuovi servizi.
+- Generazione di posizioni candidate dai nodi originali della rete coperti dal confine comunale.
+- Costruzione della matrice di copertura reticolare origine-candidato e ottimizzazione MCLP non capacitiva.
+- Confronto tra efficienza e equità lessicografica e allocazione della sola nuova domanda coperta.
+- Ricalcolo degli indicatori di accessibilità per scenario di intervento.
+- Analisi di sensibilità della velocità pedonale con rete, servizi e soglia invariati.
+- Analisi della stabilità delle priorità e verifica di robustezza rispetto al limite dell'area di studio.
 
 ### 1.7 Risultati prodotti dall'applicazione
 
@@ -106,7 +116,10 @@ I principali risultati dell'applicazione comprendono:
 - Mappe delle aree prioritarie sottoservite.
 - Statistiche sulla copertura demografica.
 - Indicatori comparativi di accessibilità.
-- Scenari proposti per la localizzazione di nuovi servizi.
+- Dodici scenari indipendenti di localizzazione di nuovi servizi (scuole e farmacie, due obiettivi, uno, due o tre nuovi servizi).
+- Mappe delle localizzazioni selezionate e dei cambiamenti di copertura, indicatori dei benefici e dell'allocazione della domanda.
+- Indicatori e mappe dell'accessibilità ai servizi esistenti a 3, 4 e 5 km/h.
+- Mappe e statistiche di stabilità delle priorità, incremento del punteggio e potenziale esposizione al limite dell'area di studio.
 
 ### 1.8 Caratteristiche operative
 
@@ -115,7 +128,7 @@ I principali risultati dell'applicazione comprendono:
 | Esecuzione dell'applicazione | Elaborazione analitica su richiesta |
 | Scala geografica principale | Livello comunale e delle sezioni censuarie |
 | Chiave principale di interrogazione spaziale | Identificativo della sezione censuaria |
-| Chiavi secondarie di interrogazione | Categoria e identificativo del servizio |
+| Chiavi secondarie di interrogazione | Categoria, identificativo del servizio, identificativo del candidato, scenario di localizzazione e configurazione di analisi (inclusa la velocità) |
 | Elaborazione dei dati | Elaborazione in blocco (Batch Processing) |
 | Frequenza di aggiornamento dei dati | Dipendente dalla disponibilità delle fonti |
 | Requisiti relativi ai tempi di risposta | Nessun requisito di risposta in tempo reale definito |
@@ -127,7 +140,7 @@ L'analisi dell'accessibilità euclidea è stata implementata e validata.
 
 L’analisi reticolare, la valutazione demografica e le isocrone sono state implementate e validate nei notebook 05 e 06.
 
-L’analisi comparativa è stata completata e validata nel notebook 07. La localizzazione e allocazione dei servizi è in fase di progettazione.
+L’analisi comparativa è stata completata e validata nel notebook 07. La localizzazione e allocazione dei servizi e l'analisi di sensibilità sono state completate e validate rispettivamente nei notebook 08 e 09. La documentazione metodologica è disponibile in [11_location_allocation.md](11_location_allocation.md) e [12_walking_speed_sensitivity.md](12_walking_speed_sensitivity.md).
 
 L'applicazione rappresenta un prototipo accademico di supporto alle decisioni e non un sistema operativo di pianificazione comunale.
 
@@ -158,6 +171,8 @@ Le seguenti tabelle descrivono la struttura concettuale proposta per il GIS. I n
 | Buffer della destinazione | destination_id, analysis_id, radius_m, buffer_area_km2 | Poligono (Polygon) |
 | Copertura per categoria | category, analysis_id, coverage_scope, covered_area_km2, uncovered_area_km2, coverage_pct | Poligono / Multipoligono |
 | Segmento di isocrona reticolare | analysis_id, category_id, threshold_min, threshold_s, edge_u, edge_v, edge_key, segment_type, start_fraction, reachable_fraction, downstream_time_s, segment_start_time_s, modeled_length_m, geometry_length_m | Linea (LineString) |
+| Posizione candidata | candidate_id, x_utm, y_utm, node_degree, is_isolated, connector_time_s | Punto (Point) |
+| Nuovo servizio simulato | scenario_id, candidate_id, category, objective, facility_count, allocated_origins, allocated_population, allocated_priority_population, mean_travel_time_s, max_travel_time_s, x_utm, y_utm | Punto (Point) |
 
 ### 2.3 Entità convenzionali
 
@@ -169,6 +184,12 @@ Le seguenti tabelle descrivono la struttura concettuale proposta per il GIS. I n
 | Accessibilità composita | analysis_id, section_id, accessibility_score, accessibility_index, accessibility_pct, missing_categories, accessibility_class, missing_service_categories, priority_area | Nessuno |
 | Aggancio dell'origine | analysis_id, section_id, routing_node_id, connector_distance_m, connector_time_s, routing_x, routing_y, is_virtual, routing_component_id, snapping_status | Nessuno |
 | Aggancio della destinazione | analysis_id, destination_id, routing_node_id, connector_distance_m, connector_time_s, routing_x, routing_y, is_virtual, routing_component_id, snapping_status | Nessuno |
+| Scenario di localizzazione | scenario_id, category, objective, facility_count, baseline_analysis_id (concettuale), newly_covered_population, newly_covered_priority_population, scenario_coverage_pct, scenario_weighted_index_pct | Nessuno |
+| Risultato dello scenario per origine | scenario_id, section_id, population, baseline_reachable, scenario_reachable, newly_covered, baseline_priority, scenario_score, baseline_min_time_s, scenario_min_time_s, nearest_new_candidate_id, allocated_candidate_id, min_time_to_new_service_s, scenario_index_pct, scenario_accessibility_class, coverage_change | Nessuno |
+
+Il nuovo servizio simulato rappresenta una selezione del candidato in uno scenario, non un servizio OSM esistente. Il riferimento `baseline_analysis_id` identifica concettualmente la configurazione reticolare di base a 4 km/h; non è una colonna dei CSV di localizzazione.
+
+Per la sensibilità si riutilizzano Configurazione di analisi, Valutazione dell'accessibilità e Accessibilità composita. La velocità distingue le configurazioni; `walking_speed_kmh` è esplicito nelle tabelle long di sensibilità. Distanza dal limite dell'area di studio, gruppo di esposizione, stabilità delle priorità e incrementi dei punteggi sono attributi derivati, non nuove entità autonome.
 
 ### 2.4 Dominio delle categorie di servizi
 
@@ -208,6 +229,11 @@ Le entità provengono da dataset geografici esterni oppure vengono generate attr
 | Accessibilità composita | Aggregazione delle valutazioni di accessibilità per origine della popolazione |
 | Aggancio dell'origine | Associazione spaziale tra le origini della popolazione e i nodi della rete pedonale |
 | Aggancio della destinazione | Associazione spaziale tra le destinazioni dei servizi e i nodi della rete pedonale |
+| Posizione candidata | Selezione con `covered_by` dei nodi originali della rete rispetto al confine comunale ISTAT |
+| Scenario di localizzazione | Combinazione di categoria (scuole o farmacie), obiettivo e numero di nuovi servizi; soluzione MCLP sulla matrice di copertura |
+| Nuovo servizio simulato | Selezione di un candidato nello scenario e aggregazione dei risultati di allocazione |
+| Risultato dello scenario per origine | Ricalcolo dei tempi, della copertura e del punteggio per origine e scenario; allocazione della sola nuova domanda coperta |
+| Valutazioni e indicatori di sensibilità (derivati) | Ricalcolo dei tempi dai costi reticolari di base, aggregazione per origine e confronto delle velocità; distanza dal limite dell'area di studio |
 
 ### 2.6 Sistema di riferimento spaziale
 
@@ -239,6 +265,8 @@ Analogamente, le aree prioritarie vengono derivate dai punteggi di accessibilit�
 
 Le geometrie originali delle origini della popolazione, delle destinazioni dei servizi e delle sezioni censuarie vengono preservate.
 
+I risultati di localizzazione per origine e scenario sono materializzati come punti e come poligoni censuari tramite `section_id`. I poligoni conservano anche le sezioni escluse dall'analisi. I nuovi servizi simulati assumono la geometria dei candidati selezionati. Le rappresentazioni spaziali della sensibilità conservano una geometria per sezione, con gli attributi delle tre velocità in forma wide; non rappresentano nuove entità territoriali. Le matrici di copertura, i riepiloghi aggregati e le viste comparative sono strutture analitiche o materializzazioni derivate.
+
 ### 2.9 Stato dell'implementazione
 
 I dataset territoriali, demografici, relativi ai servizi e all'accessibilità euclidea sono stati implementati e validati.
@@ -253,7 +281,7 @@ L'entità Configurazione di analisi introduce un identificativo concettuale dell
 
 Tale identificativo non costituisce una colonna aggiuntiva nello schema a nove colonne attualmente concordato per i file CSV di accessibilità.
 
-La Master Data List verrà estesa nelle successive fasi del progetto per includere gli scenari di localizzazione e allocazione dei servizi e le potenziali posizioni di intervento.
+La Master Data List comprende anche le entità introdotte per la localizzazione e allocazione e le informazioni derivate dell'analisi di sensibilità. Le nuove entità rappresentano 5.561 candidati, 12 scenari, 24 selezioni scenario-candidato (10 localizzazioni distinte nell'esecuzione documentata) e 12.804 risultati scenario-origine. Le valutazioni di sensibilità sono 19.206 e i relativi punteggi 3.201; essi estendono le configurazioni analitiche esistenti, senza duplicare le entità territoriali.
 
 ## 3. Identificativi delle entità, relazioni e cardinalità
 
@@ -284,6 +312,12 @@ I seguenti identificativi rappresentano le chiavi logiche proposte per le entit�
 | Aggancio dell'origine | analysis_id, section_id |
 | Aggancio della destinazione | analysis_id, destination_id |
 | Segmento di isocrona reticolare | analysis_id, category_id, threshold_min, edge_u, edge_v, edge_key |
+| Posizione candidata | candidate_id |
+| Scenario di localizzazione | scenario_id |
+| Nuovo servizio simulato | scenario_id, candidate_id |
+| Risultato dello scenario per origine | scenario_id, section_id |
+
+Per la sensibilità, gli identificativi fisici delle valutazioni e dei punteggi sono rispettivamente (`section_id`, `category`, `walking_speed_kmh`) e (`section_id`, `walking_speed_kmh`), equivalenti alle chiavi concettuali che impiegano la configurazione di analisi nel perimetro di questa elaborazione.
 
 Gli identificativi composti sono necessari quando un singolo attributo non è sufficiente a identificare univocamente un'istanza dell'entità.
 
@@ -328,6 +362,16 @@ Le seguenti relazioni descrivono la struttura concettuale proposta per Urban15-S
 | Configurazione di analisi | Genera | (0,N) | (1,1) | Segmento di isocrona reticolare |
 | Categoria di servizio | Classifica | (0,N) | (1,1) | Segmento di isocrona reticolare |
 | Arco pedonale | È origine di | (0,N) | (1,1) | Segmento di isocrona reticolare |
+| Nodo pedonale | Costituisce la posizione di | (0,1) | (1,1) | Posizione candidata |
+| Comune | Copre geometricamente | (0,N) | (1,1) | Posizione candidata |
+| Categoria di servizio | Classifica | (0,N) | (1,1) | Scenario di localizzazione |
+| Configurazione di analisi | Costituisce la base di | (0,N) | (1,1) | Scenario di localizzazione |
+| Scenario di localizzazione | Seleziona | (1,N) | (1,1) | Nuovo servizio simulato |
+| Posizione candidata | È selezionata come | (0,N) | (1,1) | Nuovo servizio simulato |
+| Scenario di localizzazione | Produce | (1,N) | (1,1) | Risultato dello scenario per origine |
+| Origine della popolazione | Possiede | (0,N) | (1,1) | Risultato dello scenario per origine |
+| Nuovo servizio simulato | È il nuovo servizio più vicino raggiungibile nel grafo per | (0,N) | (0,1) | Risultato dello scenario per origine |
+| Nuovo servizio simulato | Riceve nuova domanda da | (0,N) | (0,1) | Risultato dello scenario per origine |
 
 Le cardinalità descrivono il modello concettuale generale, che supporta molteplici configurazioni di analisi.
 
@@ -446,6 +490,20 @@ L'analisi euclidea attuale comprende:
 
 Ogni segmento appartiene a una configurazione reticolare, a una categoria e a un arco orientato del grafo aumentato. Per ciascuna combinazione arco-categoria-soglia è esportato al massimo un segmento di lunghezza positiva. Le soglie cumulative sono 300, 600 e 900 secondi. Il dataset contiene 182.833 record per 18 combinazioni categoria-soglia. Il tempo verso il servizio include il connettore della destinazione, ma non quello dell’origine demografica. I segmenti sono porzioni lineari e non poligoni di copertura né nuovi archi del grafo. Le direzioni opposte sono distinte.
 
+### 3.9.2 Localizzazione e allocazione dei servizi
+
+Ogni candidato coincide con un nodo originale della rete coperto dal Comune; i nodi virtuali non sono ammessi come candidati. `candidate_id` corrisponde all'identificativo del nodo originale, preservato nella rete aumentata. Un candidato può essere selezionato in più scenari indipendenti oppure in nessuno. Ogni scenario riguarda una sola categoria, un solo obiettivo (`efficiency` o `equity`) e un numero di nuovi servizi pari a 1, 2 o 3. Il numero di selezioni è esattamente `facility_count`.
+
+Ogni scenario produce un risultato per ciascuna delle 1.067 origini. Il nuovo servizio più vicino, se raggiungibile attraverso il grafo (anche oltre 900 secondi), è individuato da `nearest_new_candidate_id`; l'allocazione della sola nuova domanda coperta è individuata da `allocated_candidate_id`, nullo negli altri casi. Entrambi i riferimenti, quando valorizzati, identificano una selezione dello stesso scenario mediante la coppia (`scenario_id`, `candidate_id`).
+
+Il criterio di priorità durante l'ottimizzazione è quello della situazione reticolare iniziale, con punteggio non superiore a due. Le soluzioni non costituiscono nuovi servizi realmente esistenti e non alterano il grafo o il dataset OSM. La matrice origine-candidato è una struttura analitica sparsa, non un nuovo archivio relazionale esportato.
+
+### 3.9.3 Analisi di sensibilità
+
+Le tre configurazioni reticolari differiscono per la velocità uniforme (3, 4 e 5 km/h), ma condividono la rete, gli agganci, le origini, le destinazioni, le categorie e la soglia inclusiva di 900 secondi. I costi temporali, incluso il contributo dei connettori, sono ricalcolati dai tempi di base a 4 km/h; non sono rigenerate le isocrone né riottimizzate le localizzazioni. L'analisi a 4 km/h coincide con il riferimento reticolare. Per ogni configurazione sono presenti 6.402 valutazioni origine-categoria e 1.067 risultati compositi.
+
+La distanza di ciascuna origine dal limite dell'area di studio permette di distinguere il sottoinsieme interno (almeno 1.250 m) dalle origini potenzialmente esposte nello scenario a 5 km/h. Il gruppo è mantenuto fisso nei tre scenari; non è una misura dell'errore effettivo. Gli attributi wide di sensibilità sono derivati mediante associazioni tra risultati della stessa origine a velocità diverse.
+
 ### 3.10 Vincoli di integrità referenziale
 
 Devono essere rispettati i seguenti vincoli di integrità:
@@ -465,6 +523,12 @@ Devono essere rispettati i seguenti vincoli di integrità:
 
 13. Ogni segmento di isocrona deve riferirsi a un arco del grafo aumentato e a una categoria esistente; la frazione raggiungibile è maggiore di zero e non superiore a uno, e non diminuisce al crescere della soglia.
 
+14. Ogni posizione candidata deve riferirsi a un nodo originale esistente, non virtuale, coperto dal confine comunale.
+15. Le coppie scenario-candidato e scenario-origine devono essere univoche; ogni scenario deve selezionare esattamente `facility_count` candidati e produrre 1.067 risultati per origine.
+16. Gli identificativi di candidato più vicino e allocato, quando valorizzati, devono riferirsi a un candidato selezionato nello stesso scenario; soltanto le origini nuove beneficiarie sono allocate e ciascuna a un solo nuovo servizio.
+17. La copertura dopo l'intervento non può diminuire rispetto alla situazione iniziale; le nuove coperture e i benefici prioritari sono calcolati senza duplicare la popolazione all'interno dello scenario.
+18. Le valutazioni e i punteggi della sensibilità devono essere univoci per le rispettive chiavi composte; l'accessibilità a 4 km/h coincide con il riferimento e lo score non diminuisce all'aumentare della velocità nel modello a dati fissi.
+
 ### 3.11 Considerazioni sull'implementazione
 
 Le relazioni concettuali proposte descrivono l'organizzazione logica delle informazioni all'interno del GIS.
@@ -475,7 +539,7 @@ Di conseguenza, diverse relazioni e diversi vincoli di integrità vengono garant
 
 Alcuni identificativi e alcune relazioni concettuali sono stati proposti per consentire future estensioni del sistema e non sono materializzati come tabelle indipendenti del database.
 
-Il modello integra l’analisi reticolare e comparativa; sarà ulteriormente esteso dopo la definizione degli scenari di localizzazione e allocazione.
+Il modello integra le analisi reticolari, comparative, di localizzazione e allocazione e di sensibilità. Le chiavi e i vincoli proposti descrivono l'organizzazione logica; non implicano l'esistenza di chiavi esterne SQL fisicamente dichiarate nei file esportati.
 
 ## 4. Relazioni spaziali e topologiche
 
@@ -519,6 +583,14 @@ Nel progetto Urban15-Salerno, tali relazioni vengono generalmente gestite attrav
 | Destinazione del servizio | È selezionata in | Valutazione dell'accessibilità |
 | Origine della popolazione | Possiede risultati compositi | Accessibilità composita |
 | Configurazione di analisi | Produce | Accessibilità composita |
+| Categoria di servizio | Classifica | Scenario di localizzazione |
+| Configurazione di analisi | Costituisce la base di | Scenario di localizzazione |
+| Nodo pedonale | Identifica | Posizione candidata |
+| Scenario di localizzazione | Seleziona | Nuovo servizio simulato |
+| Posizione candidata | È selezionata come | Nuovo servizio simulato |
+| Scenario di localizzazione | Produce | Risultato dello scenario per origine |
+| Origine della popolazione | Possiede | Risultato dello scenario per origine |
+| Nuovo servizio simulato | È il nuovo servizio più vicino o riceve nuova domanda da | Risultato dello scenario per origine |
 
 Una relazione convenzionale può essere accompagnata da un ulteriore vincolo spaziale.
 
@@ -590,6 +662,7 @@ Il contenimento consente di verificare la posizione di un oggetto geografico ris
 | Area di studio | Comprende | Comune |
 | Area di studio | Comprende | Origine della popolazione |
 | Area di studio | Comprende | Destinazione del servizio |
+| Comune | Copre (confine incluso) | Posizione candidata |
 
 Ogni origine della popolazione deve trovarsi all'interno della propria sezione censuaria e del territorio comunale.
 
@@ -597,7 +670,7 @@ Le destinazioni dei servizi devono essere comprese nell'area di studio estesa.
 
 L'estensione dell'area di studio consente di considerare anche servizi situati al di fuori del confine amministrativo comunale.
 
-Questi vincoli vengono verificati mediante operazioni spaziali di contenimento e copertura geometrica.
+Questi vincoli vengono verificati mediante operazioni spaziali di contenimento e copertura geometrica. Per i candidati si utilizza `covered_by`, che include anche l'eventuale coincidenza con il confine comunale. I cammini verso i candidati possono attraversare la rete esterna al Comune entro l'area acquisita.
 
 #### 4.5.2 Prossimità
 
@@ -654,6 +727,11 @@ Le geometrie derivate vengono prodotte mediante operazioni spaziali eseguite sui
 | Origini, destinazioni e archi pedonali | Proiezione nearest-edge, nodi virtuali e aggancio | Risultati di aggancio e rete aumentata |
 | Rete pedonale e risultati di aggancio | Calcolo dei cammini minimi | Valutazione dell'accessibilità sulla rete |
 | Archi orientati della rete aumentata | Estrazione di porzioni raggiungibili per categoria e soglia | Segmenti di isocrona reticolare |
+| Nodi originali della rete e confine comunale | Selezione mediante `covered_by` | Posizioni candidate |
+| Origini, agganci e candidati | Cammini minimi orientati e verifica della soglia | Matrice di copertura reticolare |
+| Matrice di copertura e domanda incrementale | Ottimizzazione MCLP e allocazione | Selezioni e risultati per scenario |
+| Origini e limite dell'area di studio | Distanza minima geometrica dal limite | Gruppo di potenziale esposizione |
+| Valutazioni reticolari di base | Ricalcolo proporzionale dei tempi a velocità diverse | Valutazioni di sensibilità |
 
 Le operazioni spaziali descrivono il processo di generazione delle informazioni derivate e non costituiscono necessariamente relazioni autonome da memorizzare nel database.
 
@@ -673,6 +751,9 @@ Il modello concettuale prevede i seguenti vincoli di integrità spaziale:
 10. Le distanze e i tempi di percorrenza validi devono essere finiti e non negativi.
 11. Le sezioni censuarie disabitate o non localizzabili non devono generare origini della popolazione.
 12. I risultati di accessibilità non valutabili devono essere distinti dai risultati di mancata accessibilità.
+13. I candidati devono coincidere con nodi originali coperti dal Comune; le geometrie dei servizi simulati coincidono con quelle dei candidati selezionati.
+14. I layer di scenario e di sensibilità devono preservare le geometrie delle origini e delle sezioni; le sezioni non valutate conservano gli indicatori numerici mancanti.
+15. Il sottoinsieme interno della sensibilità è definito dalla distanza minima dal limite dell'area di studio di almeno 1.250 m. La classificazione non garantisce la completezza dei dati OSM né quantifica l'errore di troncamento.
 
 La presenza di geometrie valide non garantisce automaticamente la correttezza semantica delle informazioni geografiche.
 
@@ -704,8 +785,13 @@ Non tutte le relazioni concettuali sono materializzate come strutture indipenden
 | Aggancio delle origini e delle destinazioni alla rete | Implementata e validata |
 | Calcolo dei cammini minimi | Implementata e validata |
 | Contiguità tra sezioni censuarie | Possibile estensione futura |
+| Selezione geometrica dei candidati | Implementata e validata |
+| Copertura reticolare origine-candidato, MCLP e allocazione | Implementata e validata |
+| Integrazione spaziale degli scenari | Implementata e validata |
+| Ricalcolo dei tempi e indicatori di sensibilità | Implementata e validata |
+| Distanza dal limite dell'area di studio e sottoinsieme interno | Implementata e validata |
 
-La distinzione tra relazioni implementate, componenti da completare e possibili estensioni consente di mantenere il modello concettuale coerente con lo stato effettivo del progetto.
+La distinzione tra relazioni implementate e possibili estensioni consente di mantenere il modello concettuale coerente con lo stato effettivo del progetto.
 
 ### 4.10 Riferimenti metodologici
 
@@ -719,26 +805,70 @@ La distinzione tra relazioni implementate, componenti da completare e possibili 
 
 Il diagramma E-R geografico esteso rappresenta la struttura concettuale del GIS Urban15-Salerno.
 
-Il modello comprende 17 entità (11 spaziali e 6 convenzionali) e 27 relazioni, distribuite tra il diagramma principale (16 entità e 24 relazioni) e il modulo delle isocrone (una nuova entità e tre relazioni). Le entità di riferimento ripetute nel modulo non vengono conteggiate due volte. Gli ambiti tematici sono:
+Il modello comprende 21 entità (13 spaziali e 8 convenzionali) e 37 relazioni, distribuite tra tre moduli:
+
+| Modulo | Nuove entità | Relazioni |
+| --- | ---: | ---: |
+| Diagramma principale | 16 | 24 |
+| Isocrone reticolari | 1 | 3 |
+| Localizzazione e allocazione | 4 | 10 |
+| Totale | 21 | 37 |
+
+Le entità di riferimento ripetute nei diversi moduli non vengono conteggiate più volte.
+
+Gli ambiti tematici sono:
 
 - Territorio e popolazione.
 - Servizi urbani.
 - Rete pedonale.
 - Analisi e risultati di accessibilità.
+- Localizzazione e allocazione dei servizi.
+- Analisi di sensibilità dell'accessibilità pedonale.
 
 Il diagramma rappresenta le relazioni convenzionali, topologiche e spaziali basate sulle coordinate, specificando le relative cardinalità, gli identificativi e le caratteristiche geometriche delle entità.
+
+### 5.1 Diagramma principale
 
 ![Diagramma E-R geografico esteso](diagrams/modello_er_geografico.png)
 
 ![Attributi e geometrie delle entità](diagrams/modello_er_attributi.png)
 
+### 5.2 Estensione delle isocrone reticolari
+
 ![Estensione E-R delle isocrone reticolari](diagrams/modello_er_isocrone.png)
 
-Il modello modificabile, comprensivo delle schede degli attributi e delle geometrie, è disponibile nel seguente file:
+### 5.3 Estensione della localizzazione e allocazione
+
+Il modulo rappresenta le posizioni candidate, gli scenari di localizzazione, i nuovi servizi simulati e i risultati degli scenari per origine della popolazione.
+
+Le relazioni distinguono il nuovo servizio più vicino raggiungibile nel grafo dal servizio al quale viene effettivamente allocata la nuova domanda.
+
+Le strutture selezionate rappresentano localizzazioni simulate mediante il modello MCLP e non servizi realmente esistenti.
+
+![Estensione E-R della localizzazione e allocazione](diagrams/modello_er_location_allocation.png)
+
+### 5.4 Rappresentazione dell'analisi di sensibilità
+
+L'analisi di sensibilità della velocità pedonale riutilizza le entità Configurazione di analisi, Valutazione dell'accessibilità e Accessibilità composita.
+
+Le configurazioni distinguono gli scenari a 3, 4 e 5 km/h. Gli indicatori di stabilità delle priorità, incremento dello score ed esposizione potenziale al limite territoriale sono rappresentati mediante informazioni derivate.
+
+Non vengono introdotte ulteriori entità indipendenti.
+
+### 5.5 Modello modificabile
+
+Il modello modificabile è disponibile nel seguente file:
 
 [Modello E-R geografico modificabile](diagrams/modello_er_geografico.drawio)
 
-La pagina 03 del file modificabile rappresenta il modulo delle isocrone. Le pagine originali sono conservate a fini storici. Il modello sarà esteso dopo la definizione della localizzazione e allocazione dei servizi.
+Il file comprende le seguenti pagine operative:
+
+- 01 - Modello E-R revisionato.
+- 02 - Attributi e geometrie.
+- 03 - Isocrone reticolari.
+- 04 - Localizzazione e allocazione.
+
+Le due pagine originali sono conservate a fini storici.
 
 ## 6. Risultati comparativi come viste derivate
 
@@ -757,7 +887,46 @@ Le differenze di distanza e tempo sono definite soltanto per costi finiti; il de
 
 La copertura territoriale euclidea (superficie), la copertura reticolare (lunghezza orientata) e la copertura demografica (residenti) sono indicatori distinti e non intercambiabili.
 
-L’analisi di localizzazione e allocazione dei servizi è attualmente in fase di progettazione. Le relative entità, gli attributi e le relazioni saranno integrati nel modello concettuale dopo la definizione della metodologia di ottimizzazione.
+### 6.1 Risultati derivati della localizzazione e allocazione
+
+La localizzazione e allocazione dei servizi è stata completata nel notebook `08_location_allocation.ipynb`.
+
+Le posizioni candidate, gli scenari, i nuovi servizi simulati e i risultati per origine sono rappresentati dalle nuove entità del modello concettuale. Le aggregazioni statistiche e le rappresentazioni cartografiche costituiscono materializzazioni derivate.
+
+| Dataset materializzato | Chiave logica | Record |
+| --- | --- | ---: |
+| `location_candidates.gpkg` | candidate_id | 5.561 |
+| `location_selected_facilities.gpkg` | scenario_id, candidate_id | 24 |
+| `location_scenario_origins.gpkg` | scenario_id, section_id | 12.804 |
+| `location_scenario_census.gpkg` | scenario_id, section_id | 16.536 |
+| `location_scenario_results.csv` | scenario_id | 12 |
+
+Il layer censuario associa i risultati alle geometrie delle sezioni e conserva anche le sezioni non valutate.
+
+Gli scenari sono indipendenti e i rispettivi benefici demografici non devono essere sommati. I nuovi servizi rappresentano localizzazioni simulate, non strutture realmente esistenti.
+
+### 6.2 Risultati derivati dell'analisi di sensibilità
+
+L'analisi di sensibilità, completata nel notebook `09_walking_speed_sensitivity.ipynb`, confronta tre configurazioni di velocità pedonale: 3, 4 e 5 km/h.
+
+La rete, le origini demografiche, i servizi esistenti e la soglia temporale rimangono invariati.
+
+| Dataset materializzato | Chiave logica | Record |
+| --- | --- | ---: |
+| `speed_accessibility.csv` | section_id, category, walking_speed_kmh | 19.206 |
+| `speed_section_scores.csv` | section_id, walking_speed_kmh | 3.201 |
+| `speed_origin_sensitivity.csv` | section_id | 1.067 |
+| `speed_sensitivity_origins.gpkg` | section_id | 1.067 |
+| `speed_sensitivity_census.gpkg` | section_id | 1.378 |
+| `speed_index_summary.csv` | walking_speed_kmh | 3 |
+
+Le variazioni del punteggio, la stabilità delle priorità e l'esposizione potenziale al limite dell'area di studio sono informazioni derivate, non nuove entità indipendenti.
+
+I GeoPackage di sensibilità conservano una sola geometria per origine o sezione, associando alla stessa geometria gli attributi delle tre configurazioni.
+
+La popolazione non deve essere sommata tra configurazioni differenti. L'analisi non ricalcola le localizzazioni ottime del modello MCLP.
+
+Per ulteriori dettagli si rimanda a [11_location_allocation.md](11_location_allocation.md) e [12_walking_speed_sensitivity.md](12_walking_speed_sensitivity.md).
 
 ## 7. Map Display Form
 
@@ -765,7 +934,7 @@ L’analisi di localizzazione e allocazione dei servizi è attualmente in fase d
 
 Le Map Display Form documentano campioni degli output cartografici dell’applicazione GIS, in conformità alla metodologia illustrata nella dispensa del corso *Il ciclo di vita di un GIS*. Ogni scheda identifica l’applicazione, la finalità della carta, le entità rappresentate, la simbologia, le fonti e il formato di visualizzazione. I campioni sono gli output effettivamente prodotti, non simulazioni grafiche.
 
-L’identificativo dell’applicazione è APP-01 (Urban15-Salerno). Tutte le elaborazioni metriche adottano EPSG:32633. Per le carte di accessibilità a 15 minuti la velocità convenzionale è 4 km/h. Le scale nominali vengono riportate soltanto se documentate; una scala grafica non determina da sola una scala nominale fissa per un’immagine ridimensionabile. I campioni sono destinati alla consultazione digitale e, per le impaginazioni QGIS, anche alla stampa nel formato indicato. L’approvazione finale delle schede è da effettuare in sede di revisione del progetto.
+L’identificativo dell’applicazione è APP-01 (Urban15-Salerno). Tutte le elaborazioni metriche adottano EPSG:32633. Per le carte di accessibilità a 15 minuti la velocità convenzionale di riferimento è 4 km/h, mentre le carte dell'analisi di sensibilità confrontano le configurazioni a 3, 4 e 5 km/h. Le scale nominali vengono riportate soltanto se documentate; una scala grafica non determina da sola una scala nominale fissa per un’immagine ridimensionabile. I campioni sono destinati alla consultazione digitale e, per le impaginazioni QGIS, anche alla stampa nel formato indicato. L’approvazione finale delle schede è da effettuare in sede di revisione del progetto.
 
 ### 7.2 Catalogo dei campioni cartografici
 
@@ -784,6 +953,9 @@ L’identificativo dell’applicazione è APP-01 (Urban15-Salerno). Tutte le ela
 | MDF-11 | Confronto delle aree prioritarie | `comparison_priority_areas_map.png` |
 | MDF-12 | Fattore di deviazione | `comparison_detour_factor_map.png` |
 | MDF-13 | Densità abitativa | `qgis/population_density.png` |
+| MDF-14 | Scenari di localizzazione e allocazione | `qgis_location_optimized_scenarios.png` |
+| MDF-15 | Accessibilità per velocità pedonale | `qgis_speed_accessibility_classes.png` |
+| MDF-16 | Sensibilità spaziale e criticità persistenti | `qgis_speed_spatial_sensitivity.png` |
 
 ### 7.3 MDF-01 — Origini della popolazione
 
@@ -1006,25 +1178,86 @@ L’identificativo dell’applicazione è APP-01 (Urban15-Salerno). Tutte le ela
 
 ![MDF-13 — Densità abitativa](../qgis/population_density.png)
 
-### 7.16 Completezza e sviluppi successivi
+### 7.16 MDF-14 — Scenari di localizzazione e allocazione
 
-Sono documentati tredici campioni distinti. Per le tre carte reticolari si adottano le impaginazioni QGIS; le corrispondenti versioni Python rimangono output analitici alternativi. I cinque grafici statistici presenti nella cartella delle mappe non sono inclusi nelle schede cartografiche. La carta della densità abitativa è documentata nella MDF-13. Una carta autonoma della rete pedonale potrà essere documentata dopo la disponibilità del relativo campione. Gli output della localizzazione e allocazione saranno integrati dopo l’implementazione dell’analisi.
+| Campo | Descrizione |
+|---|---|
+| Applicazione | APP-01 — Urban15-Salerno |
+| Finalità | Confrontare l'accessibilità iniziale e gli scenari di inserimento di tre nuovi servizi, distinguendo gli obiettivi di efficienza ed equità per scuole e farmacie. |
+| Entità e viste rappresentate | Comune; Sezione censuaria; Scenario di localizzazione; Nuovo servizio simulato; Risultato dello scenario per origine. |
+| Sistema di riferimento | WGS 84 / UTM 33N — EPSG:32633 |
+| Scala e formato | A3 orizzontale, sei pannelli cartografici; esportazioni PNG e PDF. |
+| Fonti | ISTAT 2021; OpenStreetMap; elaborazioni del notebook 08 mediante MCLP. |
+| Simbologia e legenda | Blu: già servita; verde: nuova copertura; tonalità arancio chiaro: ancora non servita; grigio: non valutata. Simboli a stella per le nuove strutture simulate. |
+| Nota interpretativa | Gli scenari sono indipendenti e le localizzazioni sono ottime rispetto alle ipotesi del modello. Non rappresentano interventi urbanistici approvati o servizi esistenti. |
 
-Le differenze linguistiche e grafiche tra gli output originali sono conservate nei campioni; l’uniformazione della cartografia destinata alla presentazione costituisce un’attività di revisione finale. Le schede non attestano una verifica sul campo dei percorsi o delle condizioni di accesso ai servizi.
+**Campione dell'output cartografico**
+
+![MDF-14 — Scenari di localizzazione e allocazione](../outputs/maps/qgis_location_optimized_scenarios.png)
+
+### 7.17 MDF-15 — Accessibilità per velocità pedonale
+
+| Campo | Descrizione |
+|---|---|
+| Applicazione | APP-01 — Urban15-Salerno |
+| Finalità | Confrontare l'accessibilità composita per velocità pedonali di 3, 4 e 5 km/h, con soglia temporale costante di 15 minuti. |
+| Entità e viste rappresentate | Comune; Sezione censuaria; Configurazione di analisi; Accessibilità composita; viste derivate di sensibilità. |
+| Sistema di riferimento | WGS 84 / UTM 33N — EPSG:32633 |
+| Scala e formato | A3 orizzontale, tre pannelli cartografici; esportazioni PNG a 300 dpi e PDF. |
+| Fonti | ISTAT 2021; OpenStreetMap; elaborazioni del notebook 09. |
+| Simbologia e legenda | Rosso: assente (0); arancio: molto bassa (1–2); giallo: parziale (3–4); verde chiaro: alta (5); verde scuro: completa (6); grigio: non valutata. |
+| Nota interpretativa | Gli indici ponderati sono rispettivamente 66,44%, 78,34% e 83,87%. La rete e i servizi rimangono invariati. A 5 km/h, 154 origini possono essere esposte agli effetti del limite territoriale. |
+
+**Campione dell'output cartografico**
+
+![MDF-15 — Accessibilità per velocità pedonale](../outputs/maps/qgis_speed_accessibility_classes.png)
+
+### 7.18 MDF-16 — Sensibilità spaziale e criticità persistenti
+
+| Campo | Descrizione |
+|---|---|
+| Applicazione | APP-01 — Urban15-Salerno |
+| Finalità | Identificare le criticità persistenti, le variazioni dello score tra 3 e 5 km/h e le origini potenzialmente esposte agli effetti del limite dell'area di studio. |
+| Entità e viste rappresentate | Comune; Sezione censuaria; Origine della popolazione; Configurazione di analisi; Accessibilità composita; viste derivate di sensibilità. |
+| Sistema di riferimento | WGS 84 / UTM 33N — EPSG:32633 |
+| Scala e formato | A3 orizzontale, tre pannelli cartografici; esportazioni PNG a 300 dpi e PDF. |
+| Fonti | ISTAT 2021; OpenStreetMap; elaborazioni del notebook 09. |
+| Simbologia e legenda | Primo pannello: rosso, arancio, giallo e verde per i profili di stabilità delle priorità. Secondo pannello: scala sequenziale blu per 1–6 categorie aggiuntive, con tonalità neutra per nessuna variazione. Terzo pannello: verde per le origini interne e arancio per quelle potenzialmente esposte. Legende specifiche per le sezioni non valutate. |
+| Nota interpretativa | Sono individuate 143 sezioni persistentemente prioritarie, 630 sezioni con variazione dello score e 154 origini potenzialmente esposte. L'esposizione potenziale non dimostra l'esistenza di un errore effettivo di troncamento. |
+
+**Campione dell'output cartografico**
+
+![MDF-16 — Sensibilità spaziale e criticità persistenti](../outputs/maps/qgis_speed_spatial_sensitivity.png)
+
+### 7.19 Completezza delle schede cartografiche
+
+Sono documentati sedici campioni cartografici distinti.
+
+Per le carte di accessibilità reticolare, localizzazione e allocazione e sensibilità della velocità pedonale si adottano le impaginazioni QGIS. Le corrispondenti versioni Python rimangono output analitici alternativi.
+
+I grafici statistici non sono inclusi nelle schede cartografiche. La carta della densità abitativa è documentata nella MDF-13.
+
+Le differenze linguistiche e grafiche tra gli output originali sono conservate nei campioni. Le schede non attestano una verifica sul campo dei percorsi o delle condizioni di accesso ai servizi.
+
+Le rappresentazioni censuarie dell'accessibilità descrivono i risultati associati alle origini rappresentative della popolazione e non una copertura uniforme delle superfici delle sezioni.
 
 ## 8. Table Display Form
 
 ### 8.1 Finalità e criteri di compilazione
 
-Le Table Display Form documentano campioni degli output tabellari dell’applicazione APP-01 — Urban15-Salerno, secondo la scheda Table Display della dispensa *Il ciclo di vita di un GIS*, p. 9. I calcoli complessi sono descritti nelle documentazioni metodologiche dei notebook e saranno sintetizzati nel Data Flow Diagram. Le schede adottano un formato digitale Markdown per consultazione a schermo; i dati integrali sono disponibili in CSV. Non è definito un formato di stampa fisso. L’approvazione è prevista nella revisione finale del progetto.
+Le Table Display Form documentano campioni degli output tabellari dell’applicazione APP-01 — Urban15-Salerno, secondo la scheda Table Display della dispensa *Il ciclo di vita di un GIS*, p. 9. I calcoli complessi sono descritti nelle documentazioni metodologiche dei notebook e sono sintetizzati nel Data Flow Diagram. Le schede adottano un formato digitale Markdown per consultazione a schermo; i dati integrali sono disponibili in CSV. Non è definito un formato di stampa fisso. L’approvazione è prevista nella revisione finale del progetto.
 
-Il catalogo comprende i 44 CSV presenti in `outputs/tables/` nell’archivio esaminato. Ogni scheda riporta finalità, dimensioni effettive, intestazioni originali, collegamento al file e un campione di righe reali. Per le tabelle ampie vengono selezionate colonne rappresentative; le intestazioni complete sono elencate separatamente. Le tabelle con al massimo sei righe sono riportate integralmente nelle colonne selezionate; per le altre sono mostrate le prime tre righe nell’ordine originale. I decimali dei campioni sono arrotondati a quattro cifre; il trattino indica un campo vuoto, non uno zero. I CSV non sono modificati.
+Il catalogo comprende 72 CSV in `outputs/tables/`: 44 delle analisi precedenti, 10 della localizzazione e allocazione e 18 della sensibilità alla velocità pedonale. Ogni scheda riporta finalità, dimensioni effettive, intestazioni originali, collegamento al file e un campione di righe reali. Per le tabelle ampie vengono selezionate colonne rappresentative; le intestazioni complete sono elencate separatamente. Le tabelle con al massimo sei righe sono riportate integralmente nelle colonne selezionate; per le altre sono mostrate le prime tre righe nell’ordine originale. I decimali dei campioni sono arrotondati a quattro cifre; il trattino indica un campo vuoto, non uno zero. I CSV non sono modificati.
 
 **Unità e convenzioni comuni.** Le distanze in metri (`_m`), lunghezze in chilometri (`_km`), superfici in km² (`_km2`), tempi in secondi (`_s`) o minuti (`_min` per i campi temporali), percentuali (`_pct`, `%`) e differenze in punti percentuali (`_pp`, `pp`) sono distinte. `pop_density` è espresso in residenti/km²; `x_utm` e `y_utm` in metri nel CRS EPSG:32633. I conteggi di origini, categorie, segmenti e residenti sono interi; il fattore di deviazione è adimensionale. Gli identificativi sono stringhe o chiavi tecniche e non misure. I campi booleani mantengono i valori originali. I campi `p90` e `p95` indicano percentili; `weighted` indica ponderazione demografica.
 
 La popolazione localizzabile è pari a 128.107 residenti (1.067 origini); 29 residenti non localizzabili sono esclusi dalle analisi di accessibilità. La soglia principale è 900 s, equivalente a 1.000 m a 4 km/h. Le somme per categoria non rappresentano residenti distinti. I totali non vengono applicati a percentuali, rapporti, punteggi medi o soglie cumulative. Gli stati `reachable`, `beyond_threshold`, `unreachable` e `not_evaluable` distinguono gli esiti delle valutazioni; un costo mancante non equivale a zero.
 
 **Nota sulle scale degli indici.** Nei CSV euclidei e comparativi `accessibility_index` (o `index_euclidean` e `index_network`) è espresso come frazione 0–1; nel file `network_section_scores.csv` il campo `accessibility_index` è invece espresso su scala 0–100. I campioni conservano tale differenza; un’eventuale integrazione deve normalizzare le unità. Nei riepiloghi `indicator`/`value` o `statistic`/`value`, l’unità dipende dalla voce riportata.
+
+
+
+Per le schede TDF-45–72 le dimensioni, le intestazioni e i campioni sono letti direttamente dai CSV esportati. Per i file con più di otto colonne si riportano le prime otto nell’ordine originale; tutte le intestazioni sono comunque elencate. La velocità di riferimento è 4 km/h; le configurazioni di sensibilità adottano 3, 4 e 5 km/h, equivalenti rispettivamente a 750, 1.000 e 1.250 m in 15 minuti. Gli scenari di localizzazione sono indipendenti; i benefici non sono additivi tra scenari o categorie. I campi di indice espressi in percentuale non devono essere confusi con le frazioni 0–1.
 
 ### 8.2 Catalogo delle schede
 
@@ -1075,6 +1308,34 @@ La popolazione localizzabile è pari a 128.107 residenti (1.067 origini); 29 res
 | TDF-42 | Confronto euclideo-reticolare | Distribuzione delle transizioni di priorità | [comparison_priority_summary.csv](../outputs/tables/comparison_priority_summary.csv) | 5 |
 | TDF-43 | Confronto euclideo-reticolare | Dimensione delle priorità per modello | [comparison_priority_by_model.csv](../outputs/tables/comparison_priority_by_model.csv) | 2 |
 | TDF-44 | Confronto euclideo-reticolare | Origini che diventano prioritarie nel modello reticolare | [comparison_new_priority_areas.csv](../outputs/tables/comparison_new_priority_areas.csv) | 93 |
+| TDF-45 | Localizzazione e allocazione | Domanda incrementale per categoria | [location_demand_summary.csv](../outputs/tables/location_demand_summary.csv) | 2 |
+| TDF-46 | Localizzazione e allocazione | Copertura potenziale dei candidati | [location_coverage_summary.csv](../outputs/tables/location_coverage_summary.csv) | 2 |
+| TDF-47 | Localizzazione e allocazione | Riduzione dei candidati equivalenti o inutili | [location_candidate_reduction.csv](../outputs/tables/location_candidate_reduction.csv) | 2 |
+| TDF-48 | Localizzazione e allocazione | Diagnostica delle origini non copribili | [location_non_coverable_diagnostics.csv](../outputs/tables/location_non_coverable_diagnostics.csv) | 2 |
+| TDF-49 | Localizzazione e allocazione | Soluzioni MCLP e stato del solutore | [location_optimization_results.csv](../outputs/tables/location_optimization_results.csv) | 12 |
+| TDF-50 | Localizzazione e allocazione | Indicatori demografici e benefici marginali degli scenari | [location_scenario_results.csv](../outputs/tables/location_scenario_results.csv) | 12 |
+| TDF-51 | Localizzazione e allocazione | Confronto tra efficienza ed equità | [location_scenario_tradeoffs.csv](../outputs/tables/location_scenario_tradeoffs.csv) | 6 |
+| TDF-52 | Localizzazione e allocazione | Risultati e allocazione per origine e scenario | [location_origin_allocation.csv](../outputs/tables/location_origin_allocation.csv) | 12804 |
+| TDF-53 | Localizzazione e allocazione | Domanda allocata a ciascun nuovo servizio simulato | [location_facility_allocation.csv](../outputs/tables/location_facility_allocation.csv) | 24 |
+| TDF-54 | Localizzazione e allocazione | Distribuzione delle classi di copertura per scenario | [location_coverage_changes.csv](../outputs/tables/location_coverage_changes.csv) | 48 |
+| TDF-55 | Sensibilità alla velocità pedonale | Parametri di velocità e distanza percorribile | [speed_parameters.csv](../outputs/tables/speed_parameters.csv) | 3 |
+| TDF-56 | Sensibilità alla velocità pedonale | Popolazione dei gruppi territoriali | [speed_buffer_group_summary.csv](../outputs/tables/speed_buffer_group_summary.csv) | 2 |
+| TDF-57 | Sensibilità alla velocità pedonale | Esposizione potenziale al limite per velocità | [speed_buffer_exposure_summary.csv](../outputs/tables/speed_buffer_exposure_summary.csv) | 3 |
+| TDF-58 | Sensibilità alla velocità pedonale | Conteggi degli stati di raggiungibilità | [speed_status_summary.csv](../outputs/tables/speed_status_summary.csv) | 3 |
+| TDF-59 | Sensibilità alla velocità pedonale | Valutazioni per origine, categoria e velocità | [speed_accessibility.csv](../outputs/tables/speed_accessibility.csv) | 19206 |
+| TDF-60 | Sensibilità alla velocità pedonale | Copertura demografica per categoria e velocità | [speed_category_coverage.csv](../outputs/tables/speed_category_coverage.csv) | 18 |
+| TDF-61 | Sensibilità alla velocità pedonale | Confronto delle coperture e differenze in punti percentuali | [speed_category_comparison.csv](../outputs/tables/speed_category_comparison.csv) | 6 |
+| TDF-62 | Sensibilità alla velocità pedonale | Residenti serviti e incrementi per categoria | [speed_population_comparison.csv](../outputs/tables/speed_population_comparison.csv) | 6 |
+| TDF-63 | Sensibilità alla velocità pedonale | Punteggio, indice, classe e priorità per origine e velocità | [speed_section_scores.csv](../outputs/tables/speed_section_scores.csv) | 3201 |
+| TDF-64 | Sensibilità alla velocità pedonale | Indici e indicatori complessivi per velocità | [speed_index_summary.csv](../outputs/tables/speed_index_summary.csv) | 3 |
+| TDF-65 | Sensibilità alla velocità pedonale | Distribuzione dei punteggi per velocità | [speed_score_distribution.csv](../outputs/tables/speed_score_distribution.csv) | 21 |
+| TDF-66 | Sensibilità alla velocità pedonale | Distribuzione delle classi per velocità | [speed_class_distribution.csv](../outputs/tables/speed_class_distribution.csv) | 15 |
+| TDF-67 | Sensibilità alla velocità pedonale | Profili di stabilità delle priorità | [speed_priority_stability.csv](../outputs/tables/speed_priority_stability.csv) | 4 |
+| TDF-68 | Sensibilità alla velocità pedonale | Distribuzione degli incrementi di punteggio | [speed_gain_distribution.csv](../outputs/tables/speed_gain_distribution.csv) | 7 |
+| TDF-69 | Sensibilità alla velocità pedonale | Indicatori di sensibilità in formato wide per origine | [speed_origin_sensitivity.csv](../outputs/tables/speed_origin_sensitivity.csv) | 1067 |
+| TDF-70 | Sensibilità alla velocità pedonale | Indicatori per gruppo territoriale e velocità | [speed_robustness_index.csv](../outputs/tables/speed_robustness_index.csv) | 9 |
+| TDF-71 | Sensibilità alla velocità pedonale | Copertura per gruppo territoriale, categoria e velocità | [speed_robustness_category.csv](../outputs/tables/speed_robustness_category.csv) | 54 |
+| TDF-72 | Sensibilità alla velocità pedonale | Confronto degli indici dei gruppi territoriali | [speed_robustness_comparison.csv](../outputs/tables/speed_robustness_comparison.csv) | 3 |
 
 
 ### 8.3 Campioni tabellari
@@ -1749,6 +2010,408 @@ La popolazione localizzabile è pari a 128.107 residenti (1.067 origini); 29 res
 | 651160001184 | 182 | 5 | 0 | 5 | new_network_priority |
 
 
+#### Localizzazione e allocazione
+
+##### TDF-45 — Domanda incrementale per categoria
+
+**File:** [location_demand_summary.csv](../outputs/tables/location_demand_summary.csv) · **Record:** 2 · **Campi:** 8.
+
+**Intestazioni originali:** `category`, `baseline_served_population`, `unserved_origins`, `unserved_population`, `priority_unserved_origins`, `priority_unserved_population`, `beyond_threshold_origins`, `unreachable_origins`.
+
+**Campione dell’output** (tutte le righe).
+
+| category | baseline_served_population | unserved_origins | unserved_population | priority_unserved_origins | priority_unserved_population | beyond_threshold_origins | unreachable_origins |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| schools | 81222 | 390 | 46885 | 171 | 20824 | 387 | 3 |
+| pharmacies | 95364 | 232 | 32743 | 173 | 21200 | 229 | 3 |
+
+##### TDF-46 — Copertura potenziale dei candidati
+
+**File:** [location_coverage_summary.csv](../outputs/tables/location_coverage_summary.csv) · **Record:** 2 · **Campi:** 13.
+
+**Intestazioni originali:** `category`, `demand_origins`, `total_candidates`, `useful_candidates`, `zero_benefit_candidates`, `positive_coverage_pairs`, `coverable_origins`, `non_coverable_origins`, `coverable_population`, `non_coverable_population`, `coverable_priority_population`, `best_single_candidate_population`, `best_single_candidate_priority_population`.
+
+**Campione dell’output** (tutte le righe, colonne selezionate).
+
+| category | demand_origins | total_candidates | useful_candidates | zero_benefit_candidates | positive_coverage_pairs | coverable_origins | non_coverable_origins |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| schools | 390 | 5561 | 4901 | 660 | 97994 | 388 | 2 |
+| pharmacies | 232 | 5561 | 3589 | 1972 | 21335 | 230 | 2 |
+
+##### TDF-47 — Riduzione dei candidati equivalenti o inutili
+
+**File:** [location_candidate_reduction.csv](../outputs/tables/location_candidate_reduction.csv) · **Record:** 2 · **Campi:** 8.
+
+**Intestazioni originali:** `category`, `initial_candidates`, `zero_benefit_removed`, `equivalent_removed`, `retained_candidates`, `reduction_pct`, `positive_pairs_before`, `positive_pairs_after`.
+
+**Campione dell’output** (tutte le righe).
+
+| category | initial_candidates | zero_benefit_removed | equivalent_removed | retained_candidates | reduction_pct | positive_pairs_before | positive_pairs_after |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| schools | 5561 | 660 | 3206 | 1695 | 69,5199 | 97994 | 41821 |
+| pharmacies | 5561 | 1972 | 2845 | 744 | 86,6211 | 21335 | 5785 |
+
+##### TDF-48 — Diagnostica delle origini non copribili
+
+**File:** [location_non_coverable_diagnostics.csv](../outputs/tables/location_non_coverable_diagnostics.csv) · **Record:** 2 · **Campi:** 12.
+
+**Intestazioni originali:** `section_id`, `population`, `routing_node_id`, `connector_time_s`, `nearest_candidate_id`, `nearest_candidate_time_s`, `nearest_candidate_time_min`, `nearest_external_node_id`, `nearest_external_time_s`, `nearest_external_time_min`, `internal_reachable_15min`, `external_reachable_15min`.
+
+**Campione dell’output** (tutte le righe, colonne selezionate).
+
+| section_id | population | routing_node_id | connector_time_s | nearest_candidate_id | nearest_candidate_time_s | nearest_candidate_time_min | nearest_external_node_id |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 651160001187 | 23 | -808 | 165,8705 | 2728604027 | 906,4615 | 15,1077 | 10576936793 |
+| 651160001191 | 80 | -1256 | 59,3792 | 9253879516 | 1144,5329 | 19,0755 | 12087804565 |
+
+##### TDF-49 — Soluzioni MCLP e stato del solutore
+
+**File:** [location_optimization_results.csv](../outputs/tables/location_optimization_results.csv) · **Record:** 12 · **Campi:** 11.
+
+**Intestazioni originali:** `scenario_id`, `category`, `objective`, `facility_count`, `selected_candidate_ids`, `newly_covered_origins`, `newly_covered_population`, `newly_covered_priority_population`, `solver_status`, `mip_gap`, `execution_time_s`.
+
+**Campione dell’output** (prime tre righe, colonne selezionate).
+
+| scenario_id | category | objective | facility_count | selected_candidate_ids | newly_covered_origins | newly_covered_population | newly_covered_priority_population |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| pharmacies_efficiency_p1 | pharmacies | efficiency | 1 | [12669554885] | 26 | 6872 | 3917 |
+| pharmacies_efficiency_p2 | pharmacies | efficiency | 2 | [2063363994, 12669554885] | 46 | 10801 | 5844 |
+| pharmacies_efficiency_p3 | pharmacies | efficiency | 3 | [2063363994, 6276907009, 12669554885] | 58 | 13757 | 5844 |
+
+##### TDF-50 — Indicatori demografici e benefici marginali degli scenari
+
+**File:** [location_scenario_results.csv](../outputs/tables/location_scenario_results.csv) · **Record:** 12 · **Campi:** 23.
+
+**Intestazioni originali:** `scenario_id`, `category`, `objective`, `facility_count`, `baseline_served_population`, `scenario_served_population`, `newly_covered_population`, `newly_covered_priority_population`, `remaining_unserved_population`, `baseline_coverage_pct`, `scenario_coverage_pct`, `coverage_gain_pp`, `baseline_weighted_index_pct`, `scenario_weighted_index_pct`, `weighted_index_gain_pp`, `scenario_unweighted_index_pct`, `remaining_priority_origins`, `remaining_priority_population`, `origins_exiting_priority`, `population_exiting_priority`, `fully_accessible_population`, `marginal_population_gain`, `marginal_priority_population_gain`.
+
+**Campione dell’output** (prime tre righe, colonne selezionate).
+
+| scenario_id | category | objective | facility_count | baseline_served_population | scenario_served_population | newly_covered_population | newly_covered_priority_population |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| pharmacies_efficiency_p1 | pharmacies | efficiency | 1 | 95364 | 102236 | 6872 | 3917 |
+| pharmacies_efficiency_p2 | pharmacies | efficiency | 2 | 95364 | 106165 | 10801 | 5844 |
+| pharmacies_efficiency_p3 | pharmacies | efficiency | 3 | 95364 | 109121 | 13757 | 5844 |
+
+##### TDF-51 — Confronto tra efficienza ed equità
+
+**File:** [location_scenario_tradeoffs.csv](../outputs/tables/location_scenario_tradeoffs.csv) · **Record:** 6 · **Campi:** 10.
+
+**Intestazioni originali:** `category`, `facility_count`, `efficiency_total_gain`, `equity_total_gain`, `efficiency_priority_gain`, `equity_priority_gain`, `total_population_sacrifice`, `additional_priority_population`, `efficiency_remaining_priority_origins`, `equity_remaining_priority_origins`.
+
+**Campione dell’output** (tutte le righe, colonne selezionate).
+
+| category | facility_count | efficiency_total_gain | equity_total_gain | efficiency_priority_gain | equity_priority_gain | total_population_sacrifice | additional_priority_population |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| schools | 1 | 13324 | 4412 | 3367 | 4084 | 8912 | 717 |
+| schools | 2 | 17420 | 6731 | 3971 | 6403 | 10689 | 2432 |
+| schools | 3 | 21363 | 9127 | 3971 | 7911 | 12236 | 3940 |
+| pharmacies | 1 | 6872 | 4412 | 3917 | 4084 | 2460 | 167 |
+| pharmacies | 2 | 10801 | 6731 | 5844 | 6403 | 4070 | 559 |
+| pharmacies | 3 | 13757 | 10660 | 5844 | 8330 | 3097 | 2486 |
+
+##### TDF-52 — Risultati e allocazione per origine e scenario
+
+**File:** [location_origin_allocation.csv](../outputs/tables/location_origin_allocation.csv) · **Record:** 12804 · **Campi:** 22.
+
+**Intestazioni originali:** `section_id`, `scenario_id`, `category`, `objective`, `facility_count`, `population`, `baseline_reachable`, `scenario_reachable`, `newly_covered`, `baseline_score`, `scenario_score`, `baseline_priority`, `scenario_priority`, `exits_priority`, `nearest_new_candidate_id`, `min_time_to_new_service_s`, `baseline_min_time_s`, `scenario_min_time_s`, `allocated_candidate_id`, `scenario_accessibility_class`, `scenario_index_pct`, `coverage_change`.
+
+**Campione dell’output** (prime tre righe, colonne selezionate).
+
+| section_id | scenario_id | category | objective | facility_count | population | baseline_reachable | scenario_reachable |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 651160000001 | pharmacies_efficiency_p1 | pharmacies | efficiency | 1 | 514 | True | True |
+| 651160000002 | pharmacies_efficiency_p1 | pharmacies | efficiency | 1 | 350 | True | True |
+| 651160000003 | pharmacies_efficiency_p1 | pharmacies | efficiency | 1 | 146 | True | True |
+
+##### TDF-53 — Domanda allocata a ciascun nuovo servizio simulato
+
+**File:** [location_facility_allocation.csv](../outputs/tables/location_facility_allocation.csv) · **Record:** 24 · **Campi:** 10.
+
+**Intestazioni originali:** `scenario_id`, `category`, `objective`, `facility_count`, `candidate_id`, `allocated_origins`, `allocated_population`, `allocated_priority_population`, `mean_travel_time_s`, `max_travel_time_s`.
+
+**Campione dell’output** (prime tre righe, colonne selezionate).
+
+| scenario_id | category | objective | facility_count | candidate_id | allocated_origins | allocated_population | allocated_priority_population |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| pharmacies_efficiency_p1 | pharmacies | efficiency | 1 | 12669554885 | 26 | 6872 | 3917 |
+| pharmacies_efficiency_p2 | pharmacies | efficiency | 2 | 2063363994 | 20 | 3929 | 1927 |
+| pharmacies_efficiency_p2 | pharmacies | efficiency | 2 | 12669554885 | 26 | 6872 | 3917 |
+
+##### TDF-54 — Distribuzione delle classi di copertura per scenario
+
+**File:** [location_coverage_changes.csv](../outputs/tables/location_coverage_changes.csv) · **Record:** 48 · **Campi:** 7.
+
+**Intestazioni originali:** `scenario_id`, `category`, `objective`, `facility_count`, `coverage_change`, `sections`, `population`.
+
+**Campione dell’output** (prime tre righe).
+
+| scenario_id | category | objective | facility_count | coverage_change | sections | population |
+| --- | --- | --- | --- | --- | --- | --- |
+| pharmacies_efficiency_p1 | pharmacies | efficiency | 1 | already_served | 835 | 95364 |
+| pharmacies_efficiency_p1 | pharmacies | efficiency | 1 | newly_covered | 26 | 6872 |
+| pharmacies_efficiency_p1 | pharmacies | efficiency | 1 | not_evaluated | 311 | 29 |
+
+#### Sensibilità alla velocità pedonale
+
+##### TDF-55 — Parametri di velocità e distanza percorribile
+
+**File:** [speed_parameters.csv](../outputs/tables/speed_parameters.csv) · **Record:** 3 · **Campi:** 6.
+
+**Intestazioni originali:** `walking_speed_kmh`, `walking_speed_ms`, `threshold_min`, `max_distance_m`, `time_scaling_factor`, `exceeds_study_buffer`.
+
+**Campione dell’output** (tutte le righe).
+
+| walking_speed_kmh | walking_speed_ms | threshold_min | max_distance_m | time_scaling_factor | exceeds_study_buffer |
+| --- | --- | --- | --- | --- | --- |
+| 3 | 0,8333 | 15 | 750 | 1,3333 | False |
+| 4 | 1,1111 | 15 | 1000 | 1 | False |
+| 5 | 1,3889 | 15 | 1250 | 0,8 | True |
+
+##### TDF-56 — Popolazione dei gruppi territoriali
+
+**File:** [speed_buffer_group_summary.csv](../outputs/tables/speed_buffer_group_summary.csv) · **Record:** 2 · **Campi:** 6.
+
+**Intestazioni originali:** `buffer_group`, `origins`, `population`, `min_boundary_distance_m`, `max_boundary_distance_m`, `population_pct`.
+
+**Campione dell’output** (tutte le righe).
+
+| buffer_group | origins | population | min_boundary_distance_m | max_boundary_distance_m | population_pct |
+| --- | --- | --- | --- | --- | --- |
+| interior | 913 | 115224 | 1250,4461 | 3543,4534 | 89,9436 |
+| potentially_exposed | 154 | 12883 | 1041,9442 | 1249,2404 | 10,0564 |
+
+##### TDF-57 — Esposizione potenziale al limite per velocità
+
+**File:** [speed_buffer_exposure_summary.csv](../outputs/tables/speed_buffer_exposure_summary.csv) · **Record:** 3 · **Campi:** 5.
+
+**Intestazioni originali:** `walking_speed_kmh`, `max_distance_m`, `potentially_exposed_origins`, `potentially_exposed_population`, `potentially_exposed_population_pct`.
+
+**Campione dell’output** (tutte le righe).
+
+| walking_speed_kmh | max_distance_m | potentially_exposed_origins | potentially_exposed_population | potentially_exposed_population_pct |
+| --- | --- | --- | --- | --- |
+| 3 | 750 | 0 | 0 | 0 |
+| 4 | 1000 | 0 | 0 | 0 |
+| 5 | 1250 | 154 | 12883 | 10,0564 |
+
+##### TDF-58 — Conteggi degli stati di raggiungibilità
+
+**File:** [speed_status_summary.csv](../outputs/tables/speed_status_summary.csv) · **Record:** 3 · **Campi:** 6.
+
+**Intestazioni originali:** `walking_speed_kmh`, `reachable`, `beyond_threshold`, `unreachable`, `not_evaluable`, `total`.
+
+**Campione dell’output** (tutte le righe).
+
+| walking_speed_kmh | reachable | beyond_threshold | unreachable | not_evaluable | total |
+| --- | --- | --- | --- | --- | --- |
+| 3 | 4349 | 2036 | 17 | 0 | 6402 |
+| 4 | 5058 | 1327 | 17 | 0 | 6402 |
+| 5 | 5380 | 1005 | 17 | 0 | 6402 |
+
+##### TDF-59 — Valutazioni per origine, categoria e velocità
+
+**File:** [speed_accessibility.csv](../outputs/tables/speed_accessibility.csv) · **Record:** 19206 · **Campi:** 20.
+
+**Intestazioni originali:** `section_id`, `category`, `population`, `min_distance_m`, `baseline_min_time_s`, `baseline_reachable_15min`, `baseline_evaluation_status`, `service_id`, `destination_id`, `boundary_distance_m`, `safe_at_5kmh`, `buffer_group`, `walking_speed_kmh`, `walking_speed_ms`, `max_distance_m`, `min_time_s`, `min_time_min`, `reachable_15min`, `evaluation_status`, `potential_buffer_exposure`.
+
+**Campione dell’output** (prime tre righe, colonne selezionate).
+
+| section_id | category | population | min_distance_m | baseline_min_time_s | baseline_reachable_15min | baseline_evaluation_status | service_id |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 651160000001 | green_areas | 514 | 70,1385 | 63,1247 | True | reachable | green_areas_way_342309824 |
+| 651160000001 | pharmacies | 514 | 354,7261 | 319,2534 | True | reachable | pharmacies_node_6425993732 |
+| 651160000001 | public_transport | 514 | 149,0416 | 134,1374 | True | reachable | public_transport_node_9753718118 |
+
+##### TDF-60 — Copertura demografica per categoria e velocità
+
+**File:** [speed_category_coverage.csv](../outputs/tables/speed_category_coverage.csv) · **Record:** 18 · **Campi:** 12.
+
+**Intestazioni originali:** `walking_speed_kmh`, `category`, `total_origins`, `total_population`, `reachable_origins`, `covered_population`, `beyond_threshold_population`, `unreachable_population`, `not_evaluable_population`, `underserved_population`, `coverage_pct`, `reachable_origins_pct`.
+
+**Campione dell’output** (prime tre righe, colonne selezionate).
+
+| walking_speed_kmh | category | total_origins | total_population | reachable_origins | covered_population | beyond_threshold_population | unreachable_population |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 3 | green_areas | 1067 | 128107 | 792 | 92218 | 35699 | 190 |
+| 3 | pharmacies | 1067 | 128107 | 737 | 80414 | 47494 | 199 |
+| 3 | public_transport | 1067 | 128107 | 763 | 88801 | 39107 | 199 |
+
+##### TDF-61 — Confronto delle coperture e differenze in punti percentuali
+
+**File:** [speed_category_comparison.csv](../outputs/tables/speed_category_comparison.csv) · **Record:** 6 · **Campi:** 7.
+
+**Intestazioni originali:** `category`, `coverage_3kmh_pct`, `coverage_4kmh_pct`, `coverage_5kmh_pct`, `gain_3_to_4_pp`, `gain_4_to_5_pp`, `gain_3_to_5_pp`.
+
+**Campione dell’output** (tutte le righe).
+
+| category | coverage_3kmh_pct | coverage_4kmh_pct | coverage_5kmh_pct | gain_3_to_4_pp | gain_4_to_5_pp | gain_3_to_5_pp |
+| --- | --- | --- | --- | --- | --- | --- |
+| schools | 50,9964 | 63,4017 | 72,7665 | 12,4053 | 9,3648 | 21,7701 |
+| pharmacies | 62,771 | 74,4409 | 80,8676 | 11,6699 | 6,4267 | 18,0966 |
+| public_transport | 69,3178 | 81,8316 | 86,0492 | 12,5138 | 4,2176 | 16,7313 |
+| sports | 75,362 | 88,8882 | 91,5297 | 13,5262 | 2,6415 | 16,1677 |
+| green_areas | 71,9851 | 82,6411 | 88,0826 | 10,6559 | 5,4415 | 16,0975 |
+| supermarkets | 68,2133 | 78,8247 | 83,9205 | 10,6114 | 5,0957 | 15,7072 |
+
+##### TDF-62 — Residenti serviti e incrementi per categoria
+
+**File:** [speed_population_comparison.csv](../outputs/tables/speed_population_comparison.csv) · **Record:** 6 · **Campi:** 7.
+
+**Intestazioni originali:** `category`, `population_3kmh`, `population_4kmh`, `population_5kmh`, `gain_3_to_4`, `gain_4_to_5`, `gain_3_to_5`.
+
+**Campione dell’output** (tutte le righe).
+
+| category | population_3kmh | population_4kmh | population_5kmh | gain_3_to_4 | gain_4_to_5 | gain_3_to_5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| supermarkets | 87386 | 100980 | 107508 | 13594 | 6528 | 20122 |
+| pharmacies | 80414 | 95364 | 103597 | 14950 | 8233 | 23183 |
+| schools | 65330 | 81222 | 93219 | 15892 | 11997 | 27889 |
+| green_areas | 92218 | 105869 | 112840 | 13651 | 6971 | 20622 |
+| public_transport | 88801 | 104832 | 110235 | 16031 | 5403 | 21434 |
+| sports | 96544 | 113872 | 117256 | 17328 | 3384 | 20712 |
+
+##### TDF-63 — Punteggio, indice, classe e priorità per origine e velocità
+
+**File:** [speed_section_scores.csv](../outputs/tables/speed_section_scores.csv) · **Record:** 3201 · **Campi:** 16.
+
+**Intestazioni originali:** `walking_speed_kmh`, `section_id`, `population`, `evaluated_categories`, `accessibility_score`, `boundary_distance_m`, `safe_at_5kmh`, `buffer_group`, `potential_buffer_exposure`, `accessibility_index_pct`, `population_weighted_score`, `population_weighted_index`, `accessibility_class`, `is_priority`, `priority_population`, `full_access_population`.
+
+**Campione dell’output** (prime tre righe, colonne selezionate).
+
+| walking_speed_kmh | section_id | population | evaluated_categories | accessibility_score | boundary_distance_m | safe_at_5kmh | buffer_group |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 3 | 651160000001 | 514 | 6 | 3 | 2061,1039 | True | interior |
+| 3 | 651160000002 | 350 | 6 | 3 | 1636,1451 | True | interior |
+| 3 | 651160000003 | 146 | 6 | 3 | 1962,6738 | True | interior |
+
+##### TDF-64 — Indici e indicatori complessivi per velocità
+
+**File:** [speed_index_summary.csv](../outputs/tables/speed_index_summary.csv) · **Record:** 3 · **Campi:** 13.
+
+**Intestazioni originali:** `walking_speed_kmh`, `origins`, `population`, `unweighted_mean_score`, `unweighted_index_pct`, `priority_origins`, `priority_population`, `full_access_population`, `weighted_mean_score`, `weighted_index_pct`, `priority_population_pct`, `full_access_population_pct`, `weighted_index_change_pp`.
+
+**Campione dell’output** (tutte le righe, colonne selezionate).
+
+| walking_speed_kmh | origins | population | unweighted_mean_score | unweighted_index_pct | priority_origins | priority_population | full_access_population |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 3 | 1067 | 128107 | 4,0759 | 67,9319 | 223 | 29122 | 34002 |
+| 4 | 1067 | 128107 | 4,7404 | 79,0066 | 175 | 21246 | 67147 |
+| 5 | 1067 | 128107 | 5,0422 | 84,0362 | 143 | 15884 | 84626 |
+
+##### TDF-65 — Distribuzione dei punteggi per velocità
+
+**File:** [speed_score_distribution.csv](../outputs/tables/speed_score_distribution.csv) · **Record:** 21 · **Campi:** 6.
+
+**Intestazioni originali:** `walking_speed_kmh`, `accessibility_score`, `origins`, `population`, `origins_pct`, `population_pct`.
+
+**Campione dell’output** (prime tre righe).
+
+| walking_speed_kmh | accessibility_score | origins | population | origins_pct | population_pct |
+| --- | --- | --- | --- | --- | --- |
+| 3 | 0 | 116 | 12481 | 10,8716 | 9,7426 |
+| 3 | 1 | 57 | 10118 | 5,3421 | 7,8981 |
+| 3 | 2 | 50 | 6523 | 4,686 | 5,0918 |
+
+##### TDF-66 — Distribuzione delle classi per velocità
+
+**File:** [speed_class_distribution.csv](../outputs/tables/speed_class_distribution.csv) · **Record:** 15 · **Campi:** 6.
+
+**Intestazioni originali:** `walking_speed_kmh`, `accessibility_class`, `origins`, `population`, `origins_pct`, `population_pct`.
+
+**Campione dell’output** (prime tre righe).
+
+| walking_speed_kmh | accessibility_class | origins | population | origins_pct | population_pct |
+| --- | --- | --- | --- | --- | --- |
+| 3 | absent | 116 | 12481 | 10,8716 | 9,7426 |
+| 3 | very_low | 107 | 16641 | 10,0281 | 12,9899 |
+| 3 | partial | 220 | 27815 | 20,6186 | 21,7123 |
+
+##### TDF-67 — Profili di stabilità delle priorità
+
+**File:** [speed_priority_stability.csv](../outputs/tables/speed_priority_stability.csv) · **Record:** 4 · **Campi:** 4.
+
+**Intestazioni originali:** `priority_stability`, `origins`, `population`, `population_pct`.
+
+**Campione dell’output** (tutte le righe).
+
+| priority_stability | origins | population | population_pct |
+| --- | --- | --- | --- |
+| always_priority | 143 | 15884 | 12,399 |
+| priority_at_3_and_4 | 32 | 5362 | 4,1856 |
+| priority_only_at_3 | 48 | 7876 | 6,148 |
+| never_priority | 844 | 98985 | 77,2674 |
+
+##### TDF-68 — Distribuzione degli incrementi di punteggio
+
+**File:** [speed_gain_distribution.csv](../outputs/tables/speed_gain_distribution.csv) · **Record:** 7 · **Campi:** 4.
+
+**Intestazioni originali:** `score_gain_3_to_5`, `origins`, `population`, `population_pct`.
+
+**Campione dell’output** (prime tre righe).
+
+| score_gain_3_to_5 | origins | population | population_pct |
+| --- | --- | --- | --- |
+| 0 | 437 | 50731 | 39,6005 |
+| 1 | 365 | 43005 | 33,5696 |
+| 2 | 161 | 20275 | 15,8266 |
+
+##### TDF-69 — Indicatori di sensibilità in formato wide per origine
+
+**File:** [speed_origin_sensitivity.csv](../outputs/tables/speed_origin_sensitivity.csv) · **Record:** 1067 · **Campi:** 19.
+
+**Intestazioni originali:** `section_id`, `population`, `boundary_distance_m`, `safe_at_5kmh`, `buffer_group`, `score_3kmh`, `score_4kmh`, `score_5kmh`, `score_gain_3_to_4`, `score_gain_4_to_5`, `score_gain_3_to_5`, `index_3kmh_pct`, `priority_3kmh`, `index_4kmh_pct`, `priority_4kmh`, `index_5kmh_pct`, `priority_5kmh`, `index_gain_3_to_5_pp`, `priority_stability`.
+
+**Campione dell’output** (prime tre righe, colonne selezionate).
+
+| section_id | population | boundary_distance_m | safe_at_5kmh | buffer_group | score_3kmh | score_4kmh | score_5kmh |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 651160000001 | 514 | 2061,1039 | True | interior | 3 | 4 | 5 |
+| 651160000002 | 350 | 1636,1451 | True | interior | 3 | 4 | 4 |
+| 651160000003 | 146 | 1962,6738 | True | interior | 3 | 3 | 4 |
+
+##### TDF-70 — Indicatori per gruppo territoriale e velocità
+
+**File:** [speed_robustness_index.csv](../outputs/tables/speed_robustness_index.csv) · **Record:** 9 · **Campi:** 11.
+
+**Intestazioni originali:** `walking_speed_kmh`, `origins`, `population`, `unweighted_index_pct`, `priority_origins`, `priority_population`, `full_access_population`, `analysis_group`, `weighted_index_pct`, `priority_population_pct`, `full_access_population_pct`.
+
+**Campione dell’output** (prime tre righe, colonne selezionate).
+
+| walking_speed_kmh | origins | population | unweighted_index_pct | priority_origins | priority_population | full_access_population | analysis_group |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 3 | 1067 | 128107 | 67,9319 | 223 | 29122 | 34002 | all_origins |
+| 4 | 1067 | 128107 | 79,0066 | 175 | 21246 | 67147 | all_origins |
+| 5 | 1067 | 128107 | 84,0362 | 143 | 15884 | 84626 | all_origins |
+
+##### TDF-71 — Copertura per gruppo territoriale, categoria e velocità
+
+**File:** [speed_robustness_category.csv](../outputs/tables/speed_robustness_category.csv) · **Record:** 54 · **Campi:** 8.
+
+**Intestazioni originali:** `walking_speed_kmh`, `category`, `origins`, `population`, `reachable_origins`, `covered_population`, `analysis_group`, `coverage_pct`.
+
+**Campione dell’output** (prime tre righe).
+
+| walking_speed_kmh | category | origins | population | reachable_origins | covered_population | analysis_group | coverage_pct |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 3 | green_areas | 1067 | 128107 | 792 | 92218 | all_origins | 71,9851 |
+| 3 | pharmacies | 1067 | 128107 | 737 | 80414 | all_origins | 62,771 |
+| 3 | public_transport | 1067 | 128107 | 763 | 88801 | all_origins | 69,3178 |
+
+##### TDF-72 — Confronto degli indici dei gruppi territoriali
+
+**File:** [speed_robustness_comparison.csv](../outputs/tables/speed_robustness_comparison.csv) · **Record:** 3 · **Campi:** 7.
+
+**Intestazioni originali:** `analysis_group`, `index_3kmh_pct`, `index_4kmh_pct`, `index_5kmh_pct`, `gain_3_to_4_pp`, `gain_4_to_5_pp`, `gain_3_to_5_pp`.
+
+**Campione dell’output** (tutte le righe).
+
+| analysis_group | index_3kmh_pct | index_4kmh_pct | index_5kmh_pct | gain_3_to_4_pp | gain_4_to_5_pp | gain_3_to_5_pp |
+| --- | --- | --- | --- | --- | --- | --- |
+| all_origins | 66,4409 | 78,338 | 83,8693 | 11,8971 | 5,5313 | 17,4284 |
+| interior | 65,6436 | 77,1144 | 82,6273 | 11,4708 | 5,5129 | 16,9837 |
+| potentially_exposed | 73,5724 | 89,2817 | 94,9779 | 15,7093 | 5,6961 | 21,4055 |
+
+
 ### 8.4 Totali di riferimento e controlli interpretativi
 
 | Indicatore | Valore |
@@ -1768,9 +2431,11 @@ La popolazione localizzabile è pari a 128.107 residenti (1.067 origini); 29 res
 
 Le 6.402 combinazioni origine-categoria non sono 6.402 residenti o sezioni distinte. I riepiloghi delle coperture territoriali, demografiche e reticolari utilizzano denominatori differenti. I segmenti delle isocrone sono orientati e le soglie cumulative non sono additive. Il fattore di deviazione confronta distanze minime che possono riferirsi a destinazioni diverse; è definito solo per costi finiti e distanza euclidea positiva. Le statistiche della sensibilità all’aggancio confrontano due configurazioni reticolari, non il modello euclideo con quello reticolare.
 
-### 8.5 Riferimenti ai processi e sviluppi successivi
+**Controlli aggiuntivi.** I 12 scenari MCLP producono 12.804 risultati per origine e 24 record di strutture selezionate. Una stessa posizione può essere selezionata in più scenari. Le 19.206 valutazioni di sensibilità corrispondono a 1.067 origini × 6 categorie × 3 velocità; i 3.201 score a 1.067 origini × 3 velocità. Non si somma la popolazione tra configurazioni. L’esposizione potenziale al limite territoriale non dimostra un errore effettivo di troncamento.
 
-Le procedure di generazione e validazione degli output sono descritte nei notebook 04, 05, 06 e 07 e nelle relative documentazioni tecniche. Il Data Flow Diagram rappresenterà i flussi di acquisizione, trasformazione, calcolo dei costi, aggregazione e confronto che producono le tabelle. Le tabelle di localizzazione e allocazione saranno documentate dopo l’implementazione. Il catalogo è circoscritto ai CSV esaminati e non include dataset intermedi conservati in altre cartelle.
+### 8.5 Riferimenti ai processi e documentazione metodologica
+
+Le procedure di generazione e validazione degli output sono descritte nei notebook 04–09 e nelle relative documentazioni tecniche. Il Data Flow Diagram sintetizza i flussi di acquisizione, trasformazione, calcolo dei costi, aggregazione, confronto, ottimizzazione e sensibilità. Per le ultime analisi si rimanda a [11_location_allocation.md](11_location_allocation.md) e [12_walking_speed_sensitivity.md](12_walking_speed_sensitivity.md). Il catalogo è circoscritto ai CSV in `outputs/tables/` e non include dataset intermedi conservati in altre cartelle.
 
 ## 9. Data Flow Diagram (DFD)
 
@@ -1778,11 +2443,15 @@ Le procedure di generazione e validazione degli output sono descritte nei notebo
 
 Il diagramma documenta i flussi informativi dell'applicazione APP-01 — Urban15-Salerno, dalle fonti ai risultati di supporto alle decisioni. In accordo con la dispensa *Il ciclo di vita di un GIS* (pagine 10–11), il diagramma rappresenta le attività supportate dal GIS e i calcoli complessi necessari per produrre gli output cartografici e tabellari. Si adotta una rappresentazione funzionale con soggetti esterni, processi numerati, archivi logici e frecce etichettate con le informazioni trasferite. La simbologia cromatica costituisce una scelta grafica del progetto, non una notazione obbligatoria della dispensa.
 
-![Data Flow Diagram di Urban15-Salerno](diagrams/data_flow_diagram.png)
+Il DFD è articolato in due tavole: il flusso principale (P1–P8) e il modulo di ottimizzazione e sensibilità (P9–P10, D8–D9). Gli archivi e il processo P8 ripetuti nella seconda tavola identificano gli stessi elementi logici della prima.
+
+![Data Flow Diagram di Urban15-Salerno — flusso principale](diagrams/data_flow_diagram.png)
+
+![Data Flow Diagram — ottimizzazione e sensibilità](diagrams/data_flow_diagram_optimization_sensitivity.png)
 
 [Diagramma modificabile](diagrams/data_flow_diagram.drawio)
 
-I rettangoli grigi rappresentano fonti e destinatari esterni; i rettangoli azzurri arrotondati rappresentano processi; i rettangoli verdi identificano archivi logici. Il processo giallo tratteggiato e i relativi flussi rappresentano uno sviluppo previsto. Le frecce indicano trasferimenti di dati, non relazioni E-R né necessariamente una sequenza temporale di esecuzione. L'utente del GIS è un attore concettuale: l'implementazione attuale utilizza notebook e QGIS, non un'interfaccia applicativa interattiva dedicata.
+I rettangoli grigi rappresentano fonti e destinatari esterni; i rettangoli azzurri arrotondati rappresentano processi; i rettangoli verdi identificano archivi logici. Tutti i dieci processi sono implementati; la seconda tavola esplicita i flussi delle due estensioni verso la produzione degli output (P8). Le frecce indicano trasferimenti di dati, non relazioni E-R né necessariamente una sequenza temporale di esecuzione. L'utente del GIS è un attore concettuale: l'implementazione attuale utilizza notebook e QGIS, non un'interfaccia applicativa interattiva dedicata.
 
 ### 9.2 Processi e trasformazioni
 
@@ -1796,7 +2465,8 @@ I rettangoli grigi rappresentano fonti e destinatari esterni; i rettangoli azzur
 | P6 | Valutazione reticolare e isocrone | Aggregazione demografica, punteggi, priorità e segmenti orientati entro 5, 10 e 15 minuti. |
 | P7 | Confronto | Associazione delle valutazioni per sezione e categoria; differenze di distanza, tempo, punteggio e priorità. |
 | P8 | Produzione degli output | Esportazione di mappe e tabelle mediante Python e QGIS; campioni documentati nelle sezioni 7 e 8. |
-| P9 | Localizzazione e allocazione | Processo previsto; utilizzo dei deficit e della rete per valutare scenari di nuovi servizi. Metodologia e output da definire. |
+| P9 | Localizzazione e allocazione | Modello MCLP incrementale non capacitato su candidati della rete originale all’interno del comune; 12 scenari per scuole e farmacie, con 1, 2 o 3 strutture e obiettivi di efficienza o equità. |
+| P10 | Analisi di sensibilità | Ricalcolo dei tempi a 3, 4 e 5 km/h dai costi reticolari di riferimento; indicatori demografici, stabilità delle priorità e robustezza rispetto al limite territoriale. |
 
 ### 9.3 Archivi logici
 
@@ -1811,6 +2481,8 @@ Gli archivi del DFD raggruppano dataset e tabelle in base alla funzione analitic
 | D5 | Rete analitica e costi | `pedestrian_routing_network.graphml`, `pedestrian_routing_network.gpkg`, `routing_access_points.gpkg`, `accessibility_network.csv` |
 | D6 | Indicatori e isocrone reticolari | `network_section_scores.csv`, `network_census_accessibility.gpkg`, `network_priority_sections.gpkg`, `network_isochrones.gpkg` |
 | D7 | Confronto | `accessibility_comparison.csv`, `comparison_scores_by_origin.csv`, `comparison_census_areas.gpkg`, `comparison_new_priority_origins.gpkg` |
+| D8 | Localizzazione e allocazione | `location_candidates.gpkg`, `location_selected_facilities.gpkg`, `location_scenario_origins.gpkg`, `location_scenario_census.gpkg`, `location_scenario_results.csv`, `location_origin_allocation.csv` |
+| D9 | Sensibilità e robustezza | `speed_accessibility.csv`, `speed_section_scores.csv`, `speed_index_summary.csv`, `speed_robustness_index.csv`, `speed_sensitivity_origins.gpkg`, `speed_sensitivity_census.gpkg` |
 
 ### 9.4 Regole di calcolo e flussi analitici
 
@@ -1822,17 +2494,23 @@ Gli archivi del DFD raggruppano dataset e tabelle in base alla funzione analitic
 
 **Confronto (P7).** Le valutazioni sono associate mediante section_id e category. Per costi finiti si calcolano la differenza reticolare meno euclidea e, quando la distanza euclidea è positiva, il rapporto tra le due distanze minime. La perdita di categorie è il punteggio euclideo meno quello reticolare. Una nuova priorità reticolare si verifica se il punteggio reticolare è al massimo due e quello euclideo è superiore a due. Le distanze minime possono riferirsi a servizi differenti.
 
+**Localizzazione e allocazione (P9).** Gli archivi D1, D2, D3, D5 e D7 forniscono rispettivamente territorio e popolazione, destinazioni esistenti, nodi originali, grafo aumentato e costi di accesso, punteggi e priorità. Si selezionano 5.561 nodi candidati non virtuali nel comune e si costruisce la matrice di copertura entro 900 secondi. Il MCLP massimizza la nuova domanda coperta, senza ricontare chi è già servito dalla categoria. L’obiettivo di equità massimizza prima la popolazione prioritaria appena servita e poi quella complessiva appena servita. I risultati dei 12 scenari e le allocazioni alimentano D8, quindi P8.
+
+**Sensibilità (P10).** D1 fornisce origini, sezioni e area estesa; D5 fornisce le distanze e i tempi minimi ai servizi esistenti. A rete e destinazioni invariate, il tempo a velocità v è t(v) = t(4) × 4/v per i costi finiti. La soglia rimane 900 secondi. Si confrontano punteggi, coperture e priorità a 3, 4 e 5 km/h; la verifica di robustezza usa anche il sottoinsieme comune di 913 origini distanti almeno 1.250 m dal limite dell’area di studio. Gli indicatori e i layer derivati alimentano D9, quindi P8. Non vi è dipendenza dai risultati MCLP di P9.
+
 ### 9.5 Validazione e limiti
 
-I controlli geometrici, attributivi, demografici e metodologici sono distribuiti nei notebook delle rispettive fasi. Il DFD sintetizza tali elaborazioni, senza sostituire i dettagli algoritmici e i controlli documentati nei notebook e nelle relative relazioni tecniche. Il processo P9 è rappresentato esclusivamente come estensione prevista: non attesta l'esistenza di candidati validati, risultati di ottimizzazione o interventi urbanisticamente realizzabili.
+I controlli geometrici, attributivi, demografici e metodologici sono distribuiti nei notebook delle rispettive fasi. Il DFD sintetizza tali elaborazioni, senza sostituire i dettagli algoritmici e i controlli documentati nei notebook e nelle relative relazioni tecniche. P9 e P10 sono stati completati e validati nei notebook 08 e 09. Le localizzazioni simulate non attestano la fattibilità urbanistica degli interventi. La verifica di robustezza non quantifica un eventuale errore di troncamento e l’analisi a velocità variabile non ricalcola gli scenari MCLP. Per metodologia, controlli e limiti specifici si rimanda a [11_location_allocation.md](11_location_allocation.md) e [12_walking_speed_sensitivity.md](12_walking_speed_sensitivity.md).
+
+
 
 ## 10. Modello logico del GIS
 
 ### 10.1 Criteri di traduzione e ambito
 
-Il modello logico traduce le 17 entità del modello E-R in relazioni con attributi tipizzati, chiavi primarie (PK), chiavi esterne (FK) e vincoli di dominio. Lo schema è una formalizzazione relazionale proposta, indipendente dal DBMS; non costituisce una migrazione dei dati esistenti. L’implementazione distribuita utilizza GeoPackage, CSV, GraphML e procedure Python. Le viste tematiche replicano attributi per facilitare la consultazione e non costituiscono nuove entità indipendenti.
+Il modello logico traduce le 21 entità del modello E-R in relazioni con attributi tipizzati, chiavi primarie (PK), chiavi esterne (FK) e vincoli di dominio. Lo schema è una formalizzazione relazionale proposta, indipendente dal DBMS; non costituisce una migrazione dei dati esistenti. L’implementazione distribuita utilizza GeoPackage, CSV, GraphML e procedure Python. Le viste tematiche replicano attributi per facilitare la consultazione e non costituiscono nuove entità indipendenti.
 
-I tipi logici adottati sono TEXT per identificativi testuali e descrizioni, BIGINT per identificativi dei nodi e degli archi, INTEGER per conteggi, REAL per misure, BOOLEAN per indicatori, DATE per date, GEOMETRY per geometrie. Le geometrie analitiche adottano EPSG:32633. Le chiavi logiche sono obbligatorie; le FK possono essere nulle soltanto nei casi indicati. I campi derivati possono essere calcolati anziché conservati. I nomi delle relazioni sono proposti, non nomi di tabelle necessariamente esistenti.
+I tipi logici adottati sono TEXT per identificativi testuali e descrizioni, BIGINT per identificativi dei nodi e degli archi, INTEGER per conteggi, REAL per misure, BOOLEAN per indicatori, DATE per date, GEOMETRY per geometrie. Le geometrie analitiche adottano EPSG:32633. Per le misure di accessibilità, il modello distingue la configurazione reticolare di riferimento (4 km/h) dalle configurazioni di sensibilità (3 e 5 km/h); tutte utilizzano la stessa rete e gli stessi servizi esistenti. Le chiavi logiche sono obbligatorie; le FK possono essere nulle soltanto nei casi indicati. I campi derivati possono essere calcolati anziché conservati. I nomi delle relazioni sono proposti, non nomi di tabelle necessariamente esistenti.
 
 ### 10.2 Schema relazionale proposto
 
@@ -1855,8 +2533,14 @@ I tipi logici adottati sono TEXT per identificativi testuali e descrizioni, BIGI
 | origin_snap | analysis_id TEXT, section_id TEXT | analysis_id → analysis_configuration; section_id → population_origin; routing_node_id → pedestrian_node (facoltativa) | connector_distance_m REAL; connector_time_s REAL; routing_x REAL; routing_y REAL; is_virtual BOOLEAN; routing_component_id INTEGER; snapping_status TEXT |
 | destination_snap | analysis_id TEXT, destination_id TEXT | analysis_id → analysis_configuration; destination_id → service_destination; routing_node_id → pedestrian_node (facoltativa) | connector_distance_m REAL; connector_time_s REAL; routing_x REAL; routing_y REAL; is_virtual BOOLEAN; routing_component_id INTEGER; snapping_status TEXT |
 | network_isochrone_segment | analysis_id TEXT, category_id TEXT, threshold_min INTEGER, edge_u BIGINT, edge_v BIGINT, edge_key BIGINT | analysis_id → analysis_configuration; category_id → service_category; (edge_u, edge_v, edge_key) → pedestrian_edge | threshold_s INTEGER; segment_type TEXT; start_fraction REAL; reachable_fraction REAL; downstream_time_s REAL; segment_start_time_s REAL; modeled_length_m REAL; geometry_length_m REAL; geometry LINESTRING |
+| candidate_location | candidate_id BIGINT | candidate_id → pedestrian_node; municipality_id → municipality | x_utm REAL; y_utm REAL; node_degree INTEGER; is_isolated BOOLEAN; connector_time_s REAL; geometry POINT |
+| location_scenario | scenario_id TEXT | category_id → service_category; baseline_analysis_id → analysis_configuration | objective TEXT; facility_count INTEGER; solver_status INTEGER; mip_gap REAL; execution_time_s REAL; indicatori aggregati derivabili |
+| simulated_facility | scenario_id TEXT, candidate_id BIGINT | scenario_id → location_scenario; candidate_id → candidate_location | allocated_origins INTEGER; allocated_population INTEGER; allocated_priority_population INTEGER; mean_travel_time_s REAL; max_travel_time_s REAL; geometry POINT |
+| scenario_origin_result | scenario_id TEXT, section_id TEXT | scenario_id → location_scenario; section_id → population_origin; (scenario_id, nearest_new_candidate_id) e (scenario_id, allocated_candidate_id) → simulated_facility (facoltative) | population INTEGER; baseline_reachable BOOLEAN; scenario_reachable BOOLEAN; newly_covered BOOLEAN; baseline_score INTEGER; scenario_score INTEGER; baseline_priority BOOLEAN; scenario_priority BOOLEAN; exits_priority BOOLEAN; baseline_min_time_s REAL; min_time_to_new_service_s REAL; scenario_min_time_s REAL; scenario_index_pct REAL; scenario_accessibility_class TEXT |
 
-Le FK municipality_id e study_area_id nelle relazioni dipendenti traducono le associazioni E-R anche quando non sono presenti come colonne nei file. La rete analitica di riferimento è quella aumentata; gli identificativi della rete originale appartengono a uno spazio di chiavi separato. I campi parent_u, parent_v e parent_key rinviano agli archi originali, non sono FK verso gli archi aumentati. Una futura gestione simultanea di più versioni del grafo richiederebbe un identificativo di rete nelle chiavi e nei riferimenti. La configurazione e le categorie sono attualmente definite attraverso parametri e domini condivisi, non attraverso tabelle autonome.
+Le FK municipality_id e study_area_id nelle relazioni dipendenti traducono le associazioni E-R anche quando non sono presenti come colonne nei file. La rete analitica di riferimento è quella aumentata; gli archi originali e quelli aumentati devono essere distinti. Per i nodi, il notebook 08 verifica che gli identificativi originali siano conservati nel grafo aumentato: candidate_id coincide con tale node_id, mai con un nodo virtuale. I campi parent_u, parent_v e parent_key rinviano agli archi originali, non sono FK verso gli archi aumentati. Una futura gestione simultanea di più versioni del grafo richiederebbe un identificativo di rete nelle chiavi e nei riferimenti. La configurazione e le categorie sono attualmente definite attraverso parametri e domini condivisi, non attraverso tabelle autonome. Le FK municipality_id e baseline_analysis_id delle nuove relazioni sono concettuali; la categoria fisica è denominata category. Per ogni scenario MCLP, la configurazione di riferimento è reticolare a 4 km/h, con soglia 900 s e sei categorie di pari peso.
+
+Le tre configurazioni di sensibilità riutilizzano analysis_configuration, accessibility_evaluation e composite_accessibility. La configurazione è identificabile dal metodo reticolare e dal campo walking_speed_kmh nei CSV di sensibilità; la configurazione a 4 km/h coincide con il riferimento reticolare. analysis_id rimane un identificativo logico, non un nuovo campo esportato. I risultati MCLP non sono configurazioni di sensibilità.
 
 ### 10.3 Corrispondenza tra relazioni logiche e archivi
 
@@ -1871,18 +2555,24 @@ Le FK municipality_id e study_area_id nelle relazioni dipendenti traducono le as
 | service_destination | destinations.gpkg | destination_id; service_id; area di studio implicita |
 | pedestrian_node | network/pedestrian_routing_network.gpkg, nodes | osmid → node_id; x, y → x_utm, y_utm; component_id non presente nel layer nodes |
 | pedestrian_edge | network/pedestrian_routing_network.gpkg, edges | u, v, key; length → length_m; travel_time → travel_time_s; attributi OSM separati |
-| analysis_configuration | parametri dei notebook | analysis_id concettuale, metodo implicito nel file |
+| analysis_configuration | parametri dei notebook; speed_parameters.csv | analysis_id concettuale, metodo implicito nel file; walking_speed_kmh distingue le tre velocità reticolari |
 | destination_buffer | euclidean_destination_buffers.gpkg | destination_id; raggio e configurazione impliciti |
 | category_coverage | euclidean_category_buffers.gpkg; euclidean_municipal_coverage.gpkg | category; ambito e configurazione impliciti nel file |
-| accessibility_evaluation | accessibility_euclidean.csv; accessibility_network.csv; accessibility_nearest_node.csv | section_id, category; configurazione implicita nel file |
-| composite_accessibility | euclidean_origins_accessibility.gpkg; network_section_scores.csv | section_id; configurazione implicita; indice reticolare in scala percentuale nel CSV |
+| accessibility_evaluation | accessibility_euclidean.csv; accessibility_network.csv; accessibility_nearest_node.csv; speed_accessibility.csv | section_id, category; configurazione implicita nei primi tre file; chiave fisica applicativa section_id, category, walking_speed_kmh nel CSV di sensibilità |
+| composite_accessibility | euclidean_origins_accessibility.gpkg; network_section_scores.csv; speed_section_scores.csv | section_id; configurazione implicita nei primi due file; section_id, walking_speed_kmh nel CSV di sensibilità; accessibility_index_pct è in scala percentuale nel notebook 09 |
 | origin_snap | network/routing_access_points.gpkg, origins_routing | section_id; routing_node_id; geometria originale dell’origine |
 | destination_snap | network/routing_access_points.gpkg, destinations_routing | destination_id; routing_node_id; geometria originale della destinazione |
 | network_isochrone_segment | network_isochrones.gpkg | category, threshold_min, edge_u, edge_v, edge_key; analysis_id implicito |
+| candidate_location | location_candidates.gpkg | candidate_id coincide con il nodo originale non virtuale; municipality_id implicito |
+| location_scenario | location_optimization_results.csv; location_scenario_results.csv | scenario_id; category → category_id; configurazione baseline implicita |
+| simulated_facility | location_selected_facilities.gpkg; location_facility_allocation.csv | scenario_id, candidate_id; geometria della posizione candidata |
+| scenario_origin_result | location_origin_allocation.csv; location_scenario_origins.gpkg | scenario_id, section_id; nearest_new_candidate_id e allocated_candidate_id facoltativi; location_scenario_census.gpkg è la vista censuaria |
 
 ### 10.4 Inventario fisico dei GeoPackage
 
-L’inventario è ottenuto dal file di schema JSON estratto mediante Pyogrio e PRAGMA SQLite in sola lettura. Sono presenti 23 GeoPackage, 26 layer e 506 occorrenze di colonne, incluse le ripetizioni tra layer. Tutti i layer dichiarano EPSG:32633 e una PK fisica fid di tipo INTEGER. Le tabelle esaminate non dichiarano FK mediante PRAGMA foreign_key_list; ciò non riguarda le tabelle interne di sistema GeoPackage. Il controllo riguarda i metadati dello schema e non dimostra da solo l’unicità o la non-nullità delle chiavi applicative nei record.
+L’inventario originario (23 GeoPackage, 26 layer e 506 occorrenze di colonne) è ottenuto dal file di schema JSON estratto mediante Pyogrio e PRAGMA SQLite in sola lettura. Nei layer allora esaminati, il CRS dichiarato è EPSG:32633, la PK fisica è fid di tipo INTEGER e non risultano FK mediante PRAGMA foreign_key_list, escludendo le tabelle interne di sistema GeoPackage.
+
+L’inventario del progetto completo comprende 29 GeoPackage e 32 layer. Le sei righe aggiuntive sono rilevate direttamente dai GeoPackage in sola lettura; i conteggi comprendono la geometria e la PK fisica fid. Le chiavi applicative dei sei nuovi layer sono state controllate per unicità e assenza di NULL. Il controllo dei metadati non dimostra da solo l’unicità o la non-nullità delle chiavi applicative nei record.
 
 | File (relativo a data/processed/) | Layer | Geometria dichiarata | Record | Colonne |
 |---|---|---|---:|---:|
@@ -1912,6 +2602,12 @@ L’inventario è ottenuto dal file di schema JSON estratto mediante Pyogrio e P
 | `salerno_boundary.gpkg` | `salerno_boundary` | MultiPolygon | 1 | 14 |
 | `services.gpkg` | `services` | Unknown | 370 | 10 |
 | `study_area_buffer1000.gpkg` | `study_area_buffer1000` | Polygon | 1 | 7 |
+| `location_candidates.gpkg` | `location_candidates` | POINT | 5.561 | 8 |
+| `location_selected_facilities.gpkg` | `location_selected_facilities` | POINT | 24 | 14 |
+| `location_scenario_origins.gpkg` | `location_scenario_origins` | POINT | 12.804 | 24 |
+| `location_scenario_census.gpkg` | `location_scenario_census` | MULTIPOLYGON | 16.536 | 27 |
+| `speed_sensitivity_origins.gpkg` | `speed_sensitivity_origins` | POINT | 1.067 | 29 |
+| `speed_sensitivity_census.gpkg` | `speed_sensitivity_census` | MULTIPOLYGON | 1.378 | 28 |
 
 Il valore Unknown per services corrisponde alla dichiarazione generica GEOMETRY, coerente con la conservazione di geometrie eterogenee; non significa che le geometrie siano mancanti. I layer nodes ed edges sono distinti dal percorso del GeoPackage che li contiene.
 
@@ -1927,19 +2623,25 @@ Il valore Unknown per services corrisponde alla dichiarazione generica GEOMETRY,
 - Gli stati reachable, beyond_threshold, unreachable e not_evaluable distinguono raggiungibilità, superamento della soglia, assenza di percorso e impossibilità di valutazione. I costi non disponibili non sono sostituiti con zero; la raggiungibilità è falsa per unreachable e non definita per not_evaluable.
 - La chiave composta dei segmenti di isocrona include categoria, soglia e arco orientato; soglie 5, 10, 15 minuti; frazione raggiungibile in (0,1]; tipo full o partial; riferimento al grafo aumentato.
 
+- MCLP: 12 scenari distinti, categoria schools o pharmacies, objective efficiency o equity, facility_count 1–3. Ogni scenario seleziona esattamente facility_count candidati distinti e produce 1.067 risultati per origine. I due riferimenti ai nuovi servizi, se valorizzati, appartengono allo stesso scenario; l’allocazione riguarda soltanto la nuova domanda coperta. I benefici non sono additivi tra scenari indipendenti.
+- Sensibilità: tre velocità 3, 4 e 5 km/h, rete e servizi invariati; chiavi applicative (section_id, category, walking_speed_kmh) e (section_id, walking_speed_kmh). La soglia è 900 s; lo score non diminuisce all’aumentare della velocità; gli indici percentuali sono 0–100. I layer wide conservano gli indicatori mancanti delle sezioni escluse.
+
 ### 10.6 Viste e materializzazioni derivate
 
 I layer euclidean_origins_accessibility ed euclidean_census_accessibility associano punteggi e indicatori rispettivamente alle origini e alle sezioni censuarie; euclidean_priority_origins ne materializza il sottoinsieme prioritario. I layer network_census_accessibility e network_priority_sections costituiscono le rappresentazioni reticolari per sezioni. I cinque layer comparison_* sono viste materializzate delle origini e delle sezioni e dei sottoinsiemi interessati o prioritari. Le associazioni per section_id conservano le geometrie di riferimento. Le tabelle CSV di riepilogo, catalogate nella sezione 8, non sono nuove entità E-R. La popolazione ripetuta nei record per categoria non deve essere sommata per stimare il numero di residenti distinti.
 
+Le materializzazioni location_* e speed_* sono descritte nella sezione 6 e nel dizionario. Le viste censuarie conservano anche le sezioni escluse; la popolazione non si somma tra scenari o velocità.
 ### 10.7 Limiti e sviluppi
 
-La traduzione delle associazioni E-R in PK e FK rappresenta uno schema logico proposto; i vincoli fisici rilevati sono riportati separatamente. La nullabilità dichiarata non equivale alla presenza di valori nulli. La validazione dei valori e delle relazioni richiede i controlli dei notebook o ulteriori interrogazioni dei dataset effettivi. I metadati estratti non includono indici UNIQUE, CHECK, trigger o definizioni SQL complete, pertanto non consentono conclusioni su tali vincoli. L’estensione alla localizzazione e allocazione dei servizi sarà definita sulla base dell’implementazione definitiva.
+La traduzione delle associazioni E-R in PK e FK rappresenta uno schema logico proposto; i vincoli fisici rilevati sono riportati separatamente. La nullabilità dichiarata non equivale alla presenza di valori nulli. La validazione dei valori e delle relazioni richiede i controlli dei notebook o ulteriori interrogazioni dei dataset effettivi. I metadati estratti non includono indici UNIQUE, CHECK, trigger o definizioni SQL complete, pertanto non consentono conclusioni su tali vincoli. L’estensione per localizzazione e allocazione e sensibilità è documentata sulla base delle implementazioni dei notebook 08 e 09. Non è prevista una migrazione fisica o la creazione di nuove tabelle normalizzate. Le relazioni logiche e le chiavi composte sono vincoli applicativi proposti, verificati nei notebook per gli aspetti coperti dai relativi controlli; non implicano dichiarazioni SQL di PK o FK negli archivi distribuiti.
+
+
 
 ## 11. Dizionario dei dati
 
 ### 11.1 Finalità, fonti e perimetro
 
-Il dizionario descrive gli attributi delle relazioni logiche e dei dataset implementati, con significato, unità di misura, dominio ove definito e rappresentazione fisica. È costruito a partire dallo schema estratto in sola lettura dai 23 GeoPackage (26 layer e 506 occorrenze di colonne, incluse chiavi tecniche e geometrie), dai 44 CSV di `outputs/tables/` (36.985 record complessivi, non residenti distinti) e dalla documentazione analitica delle sezioni precedenti.
+Il dizionario descrive gli attributi delle relazioni logiche e dei dataset implementati, con significato, unità di misura, dominio ove definito e rappresentazione fisica. È costruito a partire dallo schema estratto in sola lettura dai 29 GeoPackage (32 layer e 636 occorrenze di colonne, incluse chiavi tecniche e geometrie), dai 72 CSV di `outputs/tables/` (73.530 record complessivi, non residenti distinti) e dalla documentazione analitica delle sezioni precedenti.
 
 I tipi dei GeoPackage sono quelli dichiarati nello schema SQLite. Per i CSV, privi di uno schema tipizzato nativo, i tipi sono dedotti dalle rappresentazioni testuali di tutti i valori non vuoti dell’archivio esaminato, con gli identificativi analitici trattati come testo. Non costituiscono tipi imposti dal formato CSV. Le occorrenze di campi omonimi sono documentate una sola volta nel glossario e associate ai rispettivi archivi nelle sezioni 11.4 e 11.5. Le definizioni di alcuni attributi ISTAT non utilizzati direttamente nell’analisi restano subordinate ai metadati ufficiali della fonte; non sono attribuiti domini non verificati.
 
@@ -1962,7 +2664,7 @@ Le righe delle statistiche aggregate possono usare le stesse colonne per riporta
 
 ### 11.3 Glossario degli attributi
 
-Sono censiti 329 nomi distinti di attributi fisici, intestazioni CSV e attributi esclusivamente logici (inclusi alias e varianti di nome). La tabella usa i nomi originali senza modificarne l’ortografia. Il simbolo — indica assenza di unità applicabile o di una nota aggiuntiva. Per gli attributi sorgente non necessari al calcolo dell’accessibilità si rinvia, ove indicato, al dizionario della fonte.
+Il glossario originario censisce 329 nomi distinti di attributi fisici, intestazioni CSV e attributi esclusivamente logici (inclusi alias e varianti di nome). L’integrazione in fondo alla sottosezione documenta i nuovi nomi e le precisazioni contestuali. La tabella usa i nomi originali senza modificarne l’ortografia. Il simbolo — indica assenza di unità applicabile o di una nota aggiuntiva. Per gli attributi sorgente non necessari al calcolo dell’accessibilità si rinvia, ove indicato, al dizionario della fonte.
 
 #### A–F
 
@@ -2019,7 +2721,7 @@ Sono censiti 329 nomi distinti di attributi fisici, intestazioni CSV e attributi
 | `coverage_area_km2` | Superficie complessiva della copertura aggregata della categoria | km² | Conservata anche nel layer di intersezione comunale. |
 | `coverage_difference_pp` | Differenza tra percentuali di copertura demografica euclidea e reticolare | punti percentuali | Euclidea − reticolare. |
 | `coverage_gap_pp` | Differenza tra copertura demografica e copertura territoriale euclidea | punti percentuali | Demografica − territoriale; indicatori con denominatori diversi. |
-| `coverage_pct` | Percentuale della superficie comunale coperta | % | Denominatore: superficie del Comune. |
+| `coverage_pct` | Percentuale di copertura territoriale o demografica, secondo l'archivio | % | Nelle coperture euclidee territoriali: superficie comunale coperta / superficie comunale; nei CSV di sensibilità: residenti serviti / popolazione di riferimento del gruppo. |
 | `coverage_scope` | Ambito logico della copertura geometrica | — | Copertura complessiva o limitata al Comune; implicito nei due GeoPackage. |
 | `covered_area_km2` | Superficie comunale coperta dalla categoria | km² | — |
 | `description` | Descrizione della categoria nel modello logico | — | — |
@@ -2099,7 +2801,7 @@ Sono censiti 329 nomi distinti di attributi fisici, intestazioni CSV e attributi
 | `LOC21_ID` | Identificativo della località 2021 nella fonte ISTAT | — | — |
 | `lost_categories` | Numero di categorie raggiungibili nel modello euclideo ma non in quello reticolare | categorie | — |
 | `max_detour_factor` | Massimo dei fattori di deviazione validi | rapporto | — |
-| `max_distance_m` | Massimo delle distanze minime | m | — |
+| `max_distance_m` | Massimo delle distanze minime nelle statistiche euclidee; distanza teoricamente percorribile entro soglia nelle tabelle di sensibilità | m | Nella sensibilità: 750, 1.000 o 1.250 m a 3, 4 o 5 km/h. |
 | `maxspeed` | Tag OSM della velocità massima della strada | valore/tag OSM | Non coincide con la velocità pedonale adottata. |
 | `mean_detour_factor` | Media aritmetica dei fattori di deviazione validi | rapporto | — |
 | `mean_distance_m` | Media aritmetica delle distanze minime | m | — |
@@ -2114,7 +2816,7 @@ Sono censiti 329 nomi distinti di attributi fisici, intestazioni CSV e attributi
 | `min_distance_m_euclidean` | Distanza minima modellata dall’origine a una destinazione della categoria — modello euclideo | m | Nel modello reticolare include i connettori; nei riepiloghi statistici è il minimo delle distanze individuali. |
 | `min_distance_m_network` | Distanza minima modellata dall’origine a una destinazione della categoria — modello reticolare | m | Nel modello reticolare include i connettori; nei riepiloghi statistici è il minimo delle distanze individuali. |
 | `min_distance_m_node` | Distanza minima modellata dall’origine a una destinazione della categoria — modello nearest-node | m | Nel modello reticolare include i connettori; nei riepiloghi statistici è il minimo delle distanze individuali. |
-| `min_time_s` | Tempo minimo modellato dall’origine a una destinazione della categoria | s | Non disponibile nei casi senza costo valido. |
+| `min_time_s` | Tempo minimo modellato dall'origine a una destinazione della categoria, alla velocità della configurazione considerata | s | Non disponibile nei casi senza costo valido; un valore mancante non equivale a zero. |
 | `min_time_s_edge` | Tempo minimo modellato dall’origine a una destinazione della categoria — modello nearest-edge | s | Non disponibile nei casi senza costo valido. |
 | `min_time_s_euclidean` | Tempo minimo modellato dall’origine a una destinazione della categoria — modello euclideo | s | Non disponibile nei casi senza costo valido. |
 | `min_time_s_network` | Tempo minimo modellato dall’origine a una destinazione della categoria — modello reticolare | s | Non disponibile nei casi senza costo valido. |
@@ -2180,13 +2882,13 @@ Sono censiti 329 nomi distinti di attributi fisici, intestazioni CSV e attributi
 | `population_difference` | Differenza di popolazione tra i due modelli per classe di punteggio | residenti | Reticolare − euclidea nella distribuzione dei punteggi. |
 | `population_losing_access` | Popolazione che perde la raggiungibilità nel passaggio al modello reticolare | residenti | — |
 | `population_not_served_pct` | Percentuale di popolazione non servita dalla categoria | % | — |
-| `population_pct` | Quota della popolazione rappresentata dal gruppo | % | Denominatore: popolazione di riferimento del riepilogo. |
+| `population_pct` | Quota della popolazione rappresentata dal gruppo o dalla classe | % | Denominatore: popolazione di riferimento del relativo riepilogo. |
 | `priority_area` | Indicatore di priorità dell’unità territoriale | booleano | Punteggio completo ≤2; il tipo fisico può variare. |
 | `priority_comparison` | Esito del confronto della priorità | — | never_priority, always_priority, new_network_priority, euclidean_only_priority, not_evaluable. |
 | `priority_euclidean` | Indicatore di priorità — modello euclideo | booleano | Punteggio completo ≤2. |
 | `priority_network` | Indicatore di priorità — modello reticolare | booleano | Punteggio completo ≤2. |
 | `priority_origins` | Numero di origini/sezioni prioritarie | origini o sezioni | — |
-| `priority_population` | Popolazione rappresentata dalle origini prioritarie | residenti | — |
+| `priority_population` | Popolazione rappresentata dalle origini prioritarie | residenti | Nei riepiloghi di robustezza si riferisce al sottoinsieme considerato. |
 | `priority_population_pct` | Percentuale della popolazione localizzabile in aree prioritarie | % | — |
 | `priority_sections` | Numero di origini/sezioni prioritarie | origini o sezioni | — |
 | `PRO_COM` | Codice identificativo del comune ISTAT | — | PRO_COM_T e istat_code sono testuali; preservare eventuali zeri iniziali. |
@@ -2275,7 +2977,7 @@ Sono censiti 329 nomi distinti di attributi fisici, intestazioni CSV e attributi
 | `TIPO_LOC` | Codice del tipo di località abitata nella fonte ISTAT | — | Dominio della fonte. |
 | `total_localizable_population` | Popolazione comunale localizzabile e rappresentata dalle origini | residenti | 128.107. |
 | `total_origins` | Numero complessivo di origini di riferimento | origini | — |
-| `total_population` | Popolazione complessiva di riferimento del riepilogo | residenti | Nel riepilogo reticolare per categoria: popolazione localizzabile; nel modello municipality: totale comunale. |
+| `total_population` | Popolazione complessiva di riferimento del riepilogo | residenti | Nel modello municipality: totale comunale; nei riepiloghi per categoria: popolazione valutabile pertinente; non sommare tra scenari, velocità o categorie. |
 | `total_population_pct` | Percentuale di popolazione del gruppo rispetto al totale comunale | % | Denominatore: 128.136. |
 | `travel_time` | Tempo di percorrenza modellato dell’arco | s | — |
 | `travel_time_s` | Tempo di percorrenza modellato dell’arco | s | — |
@@ -2296,7 +2998,7 @@ Sono censiti 329 nomi distinti di attributi fisici, intestazioni CSV e attributi
 | `valid_numeric_comparison` | Indicatore di disponibilità dei costi numerici per entrambi i modelli | booleano | — |
 | `value` | Valore numerico della statistica o dell’indicatore della riga | variabile | Unità definita dalla colonna statistic o indicator e dal contesto della tabella. |
 | `walking_speed_kmh` | Velocità convenzionale di percorrenza pedonale | km/h | 4 nella configurazione principale. |
-| `weighted_index_pct` | Indice composito medio ponderato sulla popolazione espresso in percentuale | % | — |
+| `weighted_index_pct` | Media dell'indice composito ponderata per popolazione, espressa in percentuale | % | Si riferisce alla configurazione e alla popolazione di riferimento del riepilogo. |
 | `weighted_mean_detour_factor` | Media ponderata sulla popolazione dei fattori di deviazione validi | rapporto | — |
 | `weighted_mean_distance_m` | Media ponderata sulla popolazione delle distanze minime | m | — |
 | `weighted_mean_score` | Media ponderata sulla popolazione dei punteggi compositi | categorie | — |
@@ -2308,9 +3010,167 @@ Sono censiti 329 nomi distinti di attributi fisici, intestazioni CSV e attributi
 | `y` | Coordinata nord del punto nel sistema proiettato | m | y è il nome fisico del campo dei nodi del grafo. |
 | `y_utm` | Coordinata nord del punto nel sistema proiettato | m | y è il nome fisico del campo dei nodi del grafo. |
 
+#### Integrazione e precisazioni per i notebook 08 e 09
+
+| Attributo | Significato | Unità / dominio | Precisazioni |
+|---|---|---|---|
+| `accessibility_index_pct` | Indice composito espresso in percentuale | % | 100 × score / 6. |
+| `additional_priority_population` | Nuova popolazione prioritaria coperta in equità meno quella in efficienza | residenti | — |
+| `allocated_candidate_id` | Candidato selezionato cui è attribuita la nuova domanda | ID intero | Solo origini appena coperte; altrimenti mancante. |
+| `allocated_origins` | Numero di origini appena coperte attribuite alla struttura selezionata | origini | Nessun doppio conteggio tra strutture dello stesso scenario. |
+| `allocated_population` | Popolazione delle origini appena coperte attribuite alla struttura selezionata | residenti | Nessun doppio conteggio tra strutture dello stesso scenario. |
+| `allocated_priority_population` | Popolazione delle origini appena coperte, prioritarie nella configurazione di riferimento, attribuite alla struttura selezionata | residenti | Non coincide necessariamente con la popolazione che esce dalla priorità. |
+| `analysis_group` | Sottoinsieme utilizzato per l’analisi di robustezza | testo | all_origins, interior, potentially_exposed. |
+| `baseline_analysis_id` | Riferimento logico alla configurazione reticolare di base | ID logico | 4 km/h, 900 s; non necessariamente esportato. |
+| `baseline_coverage_pct` | Percentuale dell’indicatore indicato nel nome del campo | % | Denominatore e configurazione dipendono dal riepilogo. |
+| `baseline_evaluation_status` | Stato di valutazione reticolare a 4 km/h | testo | Conserva la distinzione tra raggiungibile, oltre soglia, irraggiungibile e non valutabile. |
+| `baseline_min_time_s` | Tempo minimo verso i servizi esistenti nello scenario di riferimento | s | — |
+| `baseline_priority` | Condizione di priorità nella configurazione indicata | booleano | Score ≤ 2. |
+| `baseline_reachable` | Raggiungibilità della categoria nella configurazione indicata dal prefisso | booleano | Baseline o scenario; soglia inclusiva 900 s. |
+| `baseline_reachable_15min` | Raggiungibilità della categoria nella configurazione indicata dal prefisso | booleano | Baseline o scenario; soglia inclusiva 900 s. |
+| `baseline_score` | Numero di categorie raggiungibili nel baseline o nello scenario | categorie | 0–6; aumento massimo di una categoria per scenario MCLP. |
+| `baseline_served_population` | Conteggio relativo alla condizione indicata nel nome del campo | residenti | Non sommare tra scenari, velocità o categorie. |
+| `baseline_weighted_index_pct` | Percentuale dell’indicatore indicato nel nome del campo | % | Denominatore e configurazione dipendono dal riepilogo. |
+| `best_single_candidate_population` | Conteggio relativo alla condizione indicata nel nome del campo | residenti | Non sommare tra scenari, velocità o categorie. |
+| `best_single_candidate_priority_population` | Conteggio relativo alla condizione indicata nel nome del campo | residenti | Non sommare tra scenari, velocità o categorie. |
+| `beyond_threshold_origins` | Conteggio relativo alla condizione indicata nel nome del campo | origini | Non sommare tra scenari, velocità o categorie. |
+| `boundary_distance_m` | Distanza minima dell’origine dal limite dell’area di studio, o estremo del gruppo | m | Non è una distanza dal confine comunale. |
+| `buffer_group` | Gruppo territoriale definito dalla distanza dal limite | testo | interior, potentially_exposed; not_evaluated nelle sezioni escluse. |
+| `candidate_id` | Identificativo del nodo originale candidato | ID intero | Coincide con il node_id non virtuale; non è il fid. |
+| `class_3kmh` | Classe di accessibilità alla velocità di 3 km/h | testo | absent, very_low, partial, high, full, not_evaluated. |
+| `class_4kmh` | Classe di accessibilità alla velocità di 4 km/h | testo | absent, very_low, partial, high, full, not_evaluated. |
+| `class_5kmh` | Classe di accessibilità alla velocità di 5 km/h | testo | absent, very_low, partial, high, full, not_evaluated. |
+| `coverable_origins` | Conteggio relativo alla condizione indicata nel nome del campo | origini | Non sommare tra scenari, velocità o categorie. |
+| `coverable_population` | Conteggio relativo alla condizione indicata nel nome del campo | residenti | Non sommare tra scenari, velocità o categorie. |
+| `coverable_priority_population` | Conteggio relativo alla condizione indicata nel nome del campo | residenti | Non sommare tra scenari, velocità o categorie. |
+| `coverage_3kmh_pct` | Copertura demografica a 3 km/h | % | — |
+| `coverage_4kmh_pct` | Copertura demografica a 4 km/h | % | — |
+| `coverage_5kmh_pct` | Copertura demografica a 5 km/h | % | — |
+| `coverage_change` | Classe di variazione della copertura per categoria | testo | already_served, newly_covered, still_unserved, not_evaluated. |
+| `coverage_gain_pp` | Differenza dell’indicatore indicato nel nome del campo | punti percentuali | Verificare il verso nella tabella e nel notebook. |
+| `covered_population` | Popolazione servita entro la soglia per la categoria | residenti | — |
+| `demand_origins` | Conteggio relativo alla condizione indicata nel nome del campo | origini | Non sommare tra scenari, velocità o categorie. |
+| `efficiency_priority_gain` | Nuovi residenti serviti totali o prioritari secondo l’obiettivo indicato | residenti | — |
+| `efficiency_remaining_priority_origins` | Conteggio relativo alla condizione indicata nel nome del campo | origini | Non sommare tra scenari, velocità o categorie. |
+| `efficiency_total_gain` | Nuovi residenti serviti totali o prioritari secondo l’obiettivo indicato | residenti | — |
+| `equity_priority_gain` | Nuovi residenti serviti totali o prioritari secondo l’obiettivo indicato | residenti | — |
+| `equity_remaining_priority_origins` | Conteggio relativo alla condizione indicata nel nome del campo | origini | Non sommare tra scenari, velocità o categorie. |
+| `equity_total_gain` | Nuovi residenti serviti totali o prioritari secondo l’obiettivo indicato | residenti | — |
+| `equivalent_removed` | Conteggio dei candidati nella fase indicata dal nome del campo | candidati | Riduzione: rimozione dei candidati senza beneficio o con copertura equivalente. |
+| `evaluation_group` | Gruppo di valutazione censuario | testo | evaluated, uninhabited; fictitious nel notebook 09, fictitious_section nel notebook 08. |
+| `exceeds_study_buffer` | Distanza teorica superiore all’ampiezza nominale del buffer | booleano | — |
+| `execution_time_s` | Tempo di esecuzione dell’ottimizzazione | s | Dipende dall’ambiente, non dal territorio. |
+| `exits_priority` | Origine prioritaria nel baseline che non è più prioritaria nello scenario | booleano | — |
+| `external_reachable_15min` | Raggiungibilità di un nodo interno o esterno nella diagnostica | booleano | — |
+| `facility_count` | Numero di nuovi servizi selezionati | strutture | 1, 2 o 3. |
+| `full_access_population` | Popolazione con tutte e sei le categorie raggiungibili | residenti | — |
+| `full_access_population_pct` | Percentuale dell’indicatore indicato nel nome del campo | % | Denominatore e configurazione dipendono dal riepilogo. |
+| `fully_accessible_population` | Popolazione con tutte e sei le categorie raggiungibili | residenti | — |
+| `gain_3_to_4` | Incremento di residenti serviti da 3 a 4 km/h | residenti | — |
+| `gain_3_to_4_pp` | Differenza di copertura o indice da 3 a 4 km/h | punti percentuali | Secondo l’indicatore della tabella. |
+| `gain_3_to_5` | Incremento di residenti serviti da 3 a 5 km/h | residenti | — |
+| `gain_3_to_5_pp` | Differenza di copertura o indice da 3 a 5 km/h | punti percentuali | Secondo l’indicatore della tabella. |
+| `gain_4_to_5` | Incremento di residenti serviti da 4 a 5 km/h | residenti | — |
+| `gain_4_to_5_pp` | Differenza di copertura o indice da 4 a 5 km/h | punti percentuali | Secondo l’indicatore della tabella. |
+| `gain_class` | Versione testuale dell’incremento di score tra 3 e 5 km/h | testo | 0–6 oppure not_evaluated. |
+| `index_3kmh_pct` | Indice di accessibilità alla velocità di 3 km/h | % | 0–100; individuale o aggregato secondo il dataset. |
+| `index_4kmh_pct` | Indice di accessibilità alla velocità di 4 km/h | % | 0–100; individuale o aggregato secondo il dataset. |
+| `index_5kmh_pct` | Indice di accessibilità alla velocità di 5 km/h | % | 0–100; individuale o aggregato secondo il dataset. |
+| `index_gain_3_to_5_pp` | Incremento dell’indice tra 3 e 5 km/h | punti percentuali | — |
+| `initial_candidates` | Conteggio dei candidati nella fase indicata dal nome del campo | candidati | Riduzione: rimozione dei candidati senza beneficio o con copertura equivalente. |
+| `internal_reachable_15min` | Raggiungibilità di un nodo interno o esterno nella diagnostica | booleano | — |
+| `is_isolated` | Indicatore di nodo isolato | booleano | — |
+| `is_priority` | Condizione di priorità nella configurazione indicata | booleano | Score ≤ 2. |
+| `marginal_population_gain` | Differenza del beneficio rispetto allo scenario con p precedente | residenti | Per p=1 coincide con il beneficio assoluto. Soluzioni non necessariamente annidate. |
+| `marginal_priority_population_gain` | Differenza del beneficio rispetto allo scenario con p precedente | residenti | Per p=1 coincide con il beneficio assoluto. Soluzioni non necessariamente annidate. |
+| `max_boundary_distance_m` | Distanza minima dell’origine dal limite dell’area di studio, o estremo del gruppo | m | Non è una distanza dal confine comunale. |
+| `max_travel_time_s` | Media o massimo dei tempi delle origini allocate al nuovo servizio | s | Solo nuova domanda assegnata. |
+| `mean_travel_time_s` | Media o massimo dei tempi delle origini allocate al nuovo servizio | s | Solo nuova domanda assegnata. |
+| `min_boundary_distance_m` | Distanza minima dell’origine dal limite dell’area di studio, o estremo del gruppo | m | Non è una distanza dal confine comunale. |
+| `min_time_min` | Misura temporale o spaziale indicata dal nome del campo | min | Valori mancanti distinti da zero. |
+| `min_time_to_new_service_s` | Tempo minimo verso una struttura simulata selezionata | s | Include il connettore dell’origine; può superare 900 s. |
+| `mip_gap` | Divario relativo di ottimalità riportato dal solutore | rapporto | 0 nei dodici scenari documentati. |
+| `nearest_candidate_id` | Nodo candidato più vicino o nodo esterno più vicino nella diagnostica | ID intero | Distinguere candidato interno da nodo esterno. |
+| `nearest_candidate_time_min` | Misura temporale o spaziale indicata dal nome del campo | min | Valori mancanti distinti da zero. |
+| `nearest_candidate_time_s` | Misura temporale o spaziale indicata dal nome del campo | s | Valori mancanti distinti da zero. |
+| `nearest_external_node_id` | Nodo candidato più vicino o nodo esterno più vicino nella diagnostica | ID intero | Distinguere candidato interno da nodo esterno. |
+| `nearest_external_time_min` | Misura temporale o spaziale indicata dal nome del campo | min | Valori mancanti distinti da zero. |
+| `nearest_external_time_s` | Misura temporale o spaziale indicata dal nome del campo | s | Valori mancanti distinti da zero. |
+| `nearest_new_candidate_id` | Candidato selezionato più vicino con percorso disponibile | ID intero | Può essere oltre soglia o mancante; non equivale al candidato allocato. |
+| `newly_covered` | Origine non servita nel baseline e servita nello scenario | booleano | — |
+| `newly_covered_origins` | Conteggio relativo alla condizione indicata nel nome del campo | origini | Non sommare tra scenari, velocità o categorie. |
+| `newly_covered_population` | Conteggio relativo alla condizione indicata nel nome del campo | residenti | Non sommare tra scenari, velocità o categorie. |
+| `newly_covered_priority_population` | Conteggio relativo alla condizione indicata nel nome del campo | residenti | Non sommare tra scenari, velocità o categorie. |
+| `node_degree` | Grado del nodo nel grafo originale | archi incidenti | — |
+| `non_coverable_origins` | Conteggio relativo alla condizione indicata nel nome del campo | origini | Non sommare tra scenari, velocità o categorie. |
+| `non_coverable_population` | Conteggio relativo alla condizione indicata nel nome del campo | residenti | Non sommare tra scenari, velocità o categorie. |
+| `objective` | Obiettivo dello scenario | efficiency / equity | Equity: massimizzazione lessicografica della nuova copertura prioritaria, poi totale. |
+| `origins_exiting_priority` | Numero di origini prioritarie nella configurazione di riferimento che cessano di essere prioritarie nello scenario MCLP | origini | Conteggio delle origini con exits_priority vero; distinto dal numero di origini appena servite. |
+| `population_3kmh` | Residenti serviti a 3 km/h | residenti | — |
+| `population_4kmh` | Residenti serviti a 4 km/h | residenti | — |
+| `population_5kmh` | Residenti serviti a 5 km/h | residenti | — |
+| `population_exiting_priority` | Popolazione delle origini che cessano di essere prioritarie nello scenario MCLP | residenti | Somma della popolazione delle origini con exits_priority vero; non coincide necessariamente con la nuova popolazione prioritaria coperta. |
+| `population_weighted_index` | Prodotto della popolazione per l’indice percentuale | residenti × % | — |
+| `population_weighted_score` | Prodotto della popolazione per lo score | residenti × categorie | — |
+| `positive_coverage_pairs` | Numero di coppie origine-candidato con copertura entro soglia | coppie | Prima/dopo la riduzione, quando indicato. |
+| `positive_pairs_after` | Numero di coppie origine-candidato con copertura entro soglia | coppie | Prima/dopo la riduzione, quando indicato. |
+| `positive_pairs_before` | Numero di coppie origine-candidato con copertura entro soglia | coppie | Prima/dopo la riduzione, quando indicato. |
+| `potential_buffer_exposure` | Possibile esposizione al limite alla velocità considerata | booleano | Non prova un errore effettivo di troncamento. |
+| `potentially_exposed_origins` | Conteggio relativo alla condizione indicata nel nome del campo | origini | Non sommare tra scenari, velocità o categorie. |
+| `potentially_exposed_population` | Conteggio relativo alla condizione indicata nel nome del campo | residenti | Non sommare tra scenari, velocità o categorie. |
+| `potentially_exposed_population_pct` | Percentuale dell’indicatore indicato nel nome del campo | % | Denominatore e configurazione dipendono dal riepilogo. |
+| `priority_3kmh` | Priorità alla velocità di 3 km/h | 0/1 | NULL se non valutata. |
+| `priority_4kmh` | Priorità alla velocità di 4 km/h | 0/1 | NULL se non valutata. |
+| `priority_5kmh` | Priorità alla velocità di 5 km/h | 0/1 | NULL se non valutata. |
+| `priority_stability` | Profilo di stabilità della priorità nelle tre velocità | testo | always_priority, priority_at_3_and_4, priority_only_at_3, never_priority; not_evaluated nelle escluse. |
+| `priority_unserved_origins` | Conteggio relativo alla condizione indicata nel nome del campo | origini | Non sommare tra scenari, velocità o categorie. |
+| `priority_unserved_population` | Conteggio relativo alla condizione indicata nel nome del campo | residenti | Non sommare tra scenari, velocità o categorie. |
+| `reachable_origins_pct` | Quota di origini della classe o raggiungibili nel gruppo | % | Denominatore: origini del gruppo pertinente. |
+| `reduction_pct` | Riduzione percentuale del numero di candidati | % | — |
+| `remaining_priority_origins` | Conteggio relativo alla condizione indicata nel nome del campo | origini | Non sommare tra scenari, velocità o categorie. |
+| `remaining_priority_population` | Conteggio relativo alla condizione indicata nel nome del campo | residenti | Non sommare tra scenari, velocità o categorie. |
+| `remaining_unserved_population` | Conteggio relativo alla condizione indicata nel nome del campo | residenti | Non sommare tra scenari, velocità o categorie. |
+| `retained_candidates` | Conteggio dei candidati nella fase indicata dal nome del campo | candidati | Riduzione: rimozione dei candidati senza beneficio o con copertura equivalente. |
+| `safe_at_5kmh` | Origine a distanza almeno 1250 m dal limite dell’area di studio | booleano/0–1 | Criterio geometrico di robustezza, non garanzia di completezza OSM. |
+| `scenario_accessibility_class` | Classe di accessibilità composita nello scenario MCLP | testo | no_accessibility, very_low, partial, high, full; not_evaluated nelle sezioni escluse. |
+| `scenario_coverage_pct` | Percentuale dell’indicatore indicato nel nome del campo | % | Denominatore e configurazione dipendono dal riepilogo. |
+| `scenario_id` | Identificativo dello scenario MCLP | testo | Categoria, obiettivo e numero di strutture; es. schools_efficiency_p3. |
+| `scenario_index_pct` | Indice composito espresso in percentuale | % | 100 × score / 6. |
+| `scenario_min_time_s` | Minimo tra tempo verso i servizi esistenti e verso le nuove strutture | s | — |
+| `scenario_priority` | Condizione di priorità nella configurazione indicata | booleano | Score ≤ 2. |
+| `scenario_reachable` | Raggiungibilità della categoria nella configurazione indicata dal prefisso | booleano | Baseline o scenario; soglia inclusiva 900 s. |
+| `scenario_score` | Numero di categorie raggiungibili nel baseline o nello scenario | categorie | 0–6; aumento massimo di una categoria per scenario MCLP. |
+| `scenario_served_population` | Conteggio relativo alla condizione indicata nel nome del campo | residenti | Non sommare tra scenari, velocità o categorie. |
+| `scenario_unweighted_index_pct` | Percentuale dell’indicatore indicato nel nome del campo | % | Denominatore e configurazione dipendono dal riepilogo. |
+| `scenario_weighted_index_pct` | Percentuale dell’indicatore indicato nel nome del campo | % | Denominatore e configurazione dipendono dal riepilogo. |
+| `score_3kmh` | Punteggio di accessibilità alla velocità di 3 km/h | categorie | 0–6; NULL se non valutata. |
+| `score_4kmh` | Punteggio di accessibilità alla velocità di 4 km/h | categorie | 0–6; NULL se non valutata. |
+| `score_5kmh` | Punteggio di accessibilità alla velocità di 5 km/h | categorie | 0–6; NULL se non valutata. |
+| `score_gain_3_to_4` | Incremento del punteggio da 3 a 4 km/h | categorie | — |
+| `score_gain_3_to_5` | Incremento del punteggio da 3 a 5 km/h | categorie | — |
+| `score_gain_4_to_5` | Incremento del punteggio da 4 a 5 km/h | categorie | — |
+| `sections` | Numero di sezioni censuarie appartenenti alla classe coverage_change nello scenario | sezioni | In location_coverage_changes.csv comprende anche le sezioni non valutate nella relativa classe. |
+| `selected_candidate_ids` | Lista dei nodi candidati selezionati | JSON | Lista serializzata nel CSV, non chiave atomica. |
+| `solver_status` | Codice di stato del solutore MILP | intero | 0 indica soluzione ottima nell’esecuzione documentata. |
+| `time_scaling_factor` | Fattore di riscalamento del tempo rispetto al baseline | rapporto | 4 diviso la velocità in km/h. |
+| `total` | Totale delle combinazioni origine-categoria per velocità | combinazioni | 6.402 per velocità. |
+| `total_candidates` | Conteggio dei candidati nella fase indicata dal nome del campo | candidati | Riduzione: rimozione dei candidati senza beneficio o con copertura equivalente. |
+| `total_population_sacrifice` | Nuova popolazione coperta in efficienza meno quella in equità | residenti | Confronto a parità di categoria e p. |
+| `unreachable_origins` | Conteggio relativo alla condizione indicata nel nome del campo | origini | Non sommare tra scenari, velocità o categorie. |
+| `unserved_origins` | Conteggio relativo alla condizione indicata nel nome del campo | origini | Non sommare tra scenari, velocità o categorie. |
+| `unserved_population` | Conteggio relativo alla condizione indicata nel nome del campo | residenti | Non sommare tra scenari, velocità o categorie. |
+| `unweighted_index_pct` | Percentuale dell’indicatore indicato nel nome del campo | % | Denominatore e configurazione dipendono dal riepilogo. |
+| `unweighted_mean_score` | Media del punteggio, ponderata per popolazione o semplice secondo il campo | categorie | — |
+| `useful_candidates` | Conteggio dei candidati nella fase indicata dal nome del campo | candidati | Riduzione: rimozione dei candidati senza beneficio o con copertura equivalente. |
+| `walking_speed_ms` | Velocità pedonale in metri al secondo | m/s | Velocità in km/h divisa per 3,6. |
+| `weighted_index_change_pp` | Differenza dell’indicatore indicato nel nome del campo | punti percentuali | Verificare il verso nella tabella e nel notebook. |
+| `weighted_index_gain_pp` | Differenza dell’indicatore indicato nel nome del campo | punti percentuali | Verificare il verso nella tabella e nel notebook. |
+| `zero_benefit_candidates` | Conteggio dei candidati nella fase indicata dal nome del campo | candidati | Riduzione: rimozione dei candidati senza beneficio o con copertura equivalente. |
+| `zero_benefit_removed` | Conteggio dei candidati nella fase indicata dal nome del campo | candidati | Riduzione: rimozione dei candidati senza beneficio o con copertura equivalente. |
+
 ### 11.4 Schema dichiarato dei layer GeoPackage
 
-Le colonne sono elencate per tipo dichiarato, mantenendo i nomi effettivi. Per tutti i 26 layer esaminati `fid` è INTEGER, PK e NOT NULL. Le altre colonne risultano senza dichiarazione NOT NULL nella risposta PRAGMA; ciò non implica che contengano effettivamente NULL. Non risultano FK dichiarate nelle tabelle dei layer interrogate. I nomi `nodes` ed `edges` sono disambiguati dal percorso del GeoPackage.
+Le colonne sono elencate per tipo dichiarato, mantenendo i nomi effettivi. Per tutti i 26 layer dell'inventario iniziale `fid` è INTEGER, PK e NOT NULL; le dichiarazioni dei sei nuovi layer sono riportate nelle rispettive schede. Le altre colonne risultano senza dichiarazione NOT NULL nella risposta PRAGMA; ciò non implica che contengano effettivamente NULL. Non risultano FK dichiarate nelle tabelle dei layer interrogate. I nomi `nodes` ed `edges` sono disambiguati dal percorso del GeoPackage.
 
 Per ogni file il percorso è relativo a `data/processed/`. Le geometrie di tipo misto sono dichiarate `GEOMETRY` (tipo rilevato da pyogrio: Unknown), non geometrie mancanti.
 
@@ -2607,6 +3467,91 @@ Layer `study_area_buffer1000` — 1 record; geometria: Polygon; CRS: EPSG:32633.
 | POLYGON | `geom` |
 | TEXT | `municipality`, `istat_code`, `boundary_source` |
 | REAL | `buffer_m` |
+
+#### Integrazione GeoPackage — notebook 08 e 09
+
+Schemi rilevati in SQLite in sola lettura. I 26 layer originali rimangono descritti sopra.
+
+#### `location_candidates.gpkg`
+
+Layer `location_candidates` — 5.561 record; geometria: POINT; CRS: EPSG:32633.
+
+| Tipo fisico dichiarato | Attributi |
+|---|---|
+| INTEGER | `fid`, `candidate_id`, `node_degree` |
+| POINT | `geom` |
+| REAL | `x_utm`, `y_utm`, `connector_time_s` |
+| BOOLEAN | `is_isolated` |
+
+PK fisica: `fid`; NOT NULL dichiarato: `fid`; riferimenti FK dichiarati: 0. Chiave applicativa `candidate_id` verificata non nulla e univoca.
+
+#### `location_selected_facilities.gpkg`
+
+Layer `location_selected_facilities` — 24 record; geometria: POINT; CRS: EPSG:32633.
+
+| Tipo fisico dichiarato | Attributi |
+|---|---|
+| INTEGER | `fid`, `facility_count`, `candidate_id`, `allocated_origins`, `allocated_population`, `allocated_priority_population` |
+| POINT | `geom` |
+| TEXT | `scenario_id`, `category`, `objective` |
+| REAL | `mean_travel_time_s`, `max_travel_time_s`, `x_utm`, `y_utm` |
+
+PK fisica: `fid`; NOT NULL dichiarato: `fid`; riferimenti FK dichiarati: 0. Chiave applicativa `scenario_id`, `candidate_id` verificata non nulla e univoca.
+
+#### `location_scenario_origins.gpkg`
+
+Layer `location_scenario_origins` — 12.804 record; geometria: POINT; CRS: EPSG:32633.
+
+| Tipo fisico dichiarato | Attributi |
+|---|---|
+| INTEGER | `fid`, `facility_count`, `population`, `baseline_score`, `scenario_score`, `nearest_new_candidate_id`, `allocated_candidate_id` |
+| POINT | `geom` |
+| TEXT | `section_id`, `scenario_id`, `category`, `objective`, `scenario_accessibility_class`, `coverage_change` |
+| BOOLEAN | `baseline_reachable`, `scenario_reachable`, `newly_covered`, `baseline_priority`, `scenario_priority`, `exits_priority` |
+| REAL | `min_time_to_new_service_s`, `baseline_min_time_s`, `scenario_min_time_s`, `scenario_index_pct` |
+
+PK fisica: `fid`; NOT NULL dichiarato: `fid`; riferimenti FK dichiarati: 0. Chiave applicativa `scenario_id`, `section_id` verificata non nulla e univoca.
+
+#### `location_scenario_census.gpkg`
+
+Layer `location_scenario_census` — 16.536 record; geometria: MULTIPOLYGON; CRS: EPSG:32633.
+
+| Tipo fisico dichiarato | Attributi |
+|---|---|
+| INTEGER | `fid`, `population`, `is_fictitious`, `baseline_score`, `scenario_score`, `nearest_new_candidate_id`, `allocated_candidate_id`, `facility_count` |
+| MULTIPOLYGON | `geom` |
+| TEXT | `section_id`, `scenario_accessibility_class`, `scenario_id`, `category`, `objective`, `evaluation_group`, `coverage_change` |
+| BOOLEAN | `baseline_reachable`, `scenario_reachable`, `newly_covered`, `baseline_priority`, `scenario_priority`, `exits_priority`, `is_evaluated` |
+| REAL | `min_time_to_new_service_s`, `baseline_min_time_s`, `scenario_min_time_s`, `scenario_index_pct` |
+
+PK fisica: `fid`; NOT NULL dichiarato: `fid`; riferimenti FK dichiarati: 0. Chiave applicativa `scenario_id`, `section_id` verificata non nulla e univoca.
+
+#### `speed_sensitivity_origins.gpkg`
+
+Layer `speed_sensitivity_origins` — 1.067 record; geometria: POINT; CRS: EPSG:32633.
+
+| Tipo fisico dichiarato | Attributi |
+|---|---|
+| INTEGER | `fid`, `population`, `safe_at_5kmh`, `score_3kmh`, `score_4kmh`, `score_5kmh`, `score_gain_3_to_4`, `score_gain_4_to_5`, `score_gain_3_to_5`, `priority_3kmh`, `priority_4kmh`, `priority_5kmh` |
+| POINT | `geom` |
+| TEXT | `section_id`, `buffer_group`, `priority_stability`, `class_3kmh`, `class_4kmh`, `class_5kmh`, `gain_class` |
+| REAL | `area_km2`, `pop_density`, `x_utm`, `y_utm`, `boundary_distance_m`, `index_3kmh_pct`, `index_4kmh_pct`, `index_5kmh_pct`, `index_gain_3_to_5_pp` |
+
+PK fisica: `fid`; NOT NULL dichiarato: `fid`; riferimenti FK dichiarati: 0. Chiave applicativa `section_id` verificata non nulla e univoca.
+
+#### `speed_sensitivity_census.gpkg`
+
+Layer `speed_sensitivity_census` — 1.378 record; geometria: MULTIPOLYGON; CRS: EPSG:32633.
+
+| Tipo fisico dichiarato | Attributi |
+|---|---|
+| INTEGER | `fid`, `population`, `safe_at_5kmh`, `score_3kmh`, `score_4kmh`, `score_5kmh`, `score_gain_3_to_4`, `score_gain_4_to_5`, `score_gain_3_to_5`, `priority_3kmh`, `priority_4kmh`, `priority_5kmh`, `is_fictitious`, `is_evaluated` |
+| MULTIPOLYGON | `geom` |
+| TEXT | `section_id`, `buffer_group`, `priority_stability`, `class_3kmh`, `class_4kmh`, `class_5kmh`, `evaluation_group`, `gain_class` |
+| REAL | `boundary_distance_m`, `index_3kmh_pct`, `index_4kmh_pct`, `index_5kmh_pct`, `index_gain_3_to_5_pp` |
+
+PK fisica: `fid`; NOT NULL dichiarato: `fid`; riferimenti FK dichiarati: 0. Chiave applicativa `section_id` verificata non nulla e univoca.
+
 
 ### 11.5 Schema osservato delle tabelle CSV
 
@@ -3149,6 +4094,348 @@ Record: 4; colonne: 5.
 
 Celle vuote osservate: nessuna.
 
+#### Integrazione CSV — notebook 08 e 09
+
+Tipi interpretati su tutti i valori non vuoti; gli identificativi testuali sono preservati.
+
+#### `location_demand_summary.csv`
+
+Record: 2; colonne: 8.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| TEXT | `category` |
+| INTEGER | `baseline_served_population`, `unserved_origins`, `unserved_population`, `priority_unserved_origins`, `priority_unserved_population`, `beyond_threshold_origins`, `unreachable_origins` |
+
+Celle vuote osservate: nessuna.
+
+#### `location_coverage_summary.csv`
+
+Record: 2; colonne: 13.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| TEXT | `category` |
+| INTEGER | `demand_origins`, `total_candidates`, `useful_candidates`, `zero_benefit_candidates`, `positive_coverage_pairs`, `coverable_origins`, `non_coverable_origins`, `coverable_population`, `non_coverable_population`, `coverable_priority_population`, `best_single_candidate_population`, `best_single_candidate_priority_population` |
+
+Celle vuote osservate: nessuna.
+
+#### `location_candidate_reduction.csv`
+
+Record: 2; colonne: 8.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| TEXT | `category` |
+| INTEGER | `initial_candidates`, `zero_benefit_removed`, `equivalent_removed`, `retained_candidates`, `positive_pairs_before`, `positive_pairs_after` |
+| REAL | `reduction_pct` |
+
+Celle vuote osservate: nessuna.
+
+#### `location_non_coverable_diagnostics.csv`
+
+Record: 2; colonne: 12.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| TEXT (identificativo) | `section_id` |
+| INTEGER | `population`, `routing_node_id`, `nearest_candidate_id`, `nearest_external_node_id` |
+| REAL | `connector_time_s`, `nearest_candidate_time_s`, `nearest_candidate_time_min`, `nearest_external_time_s`, `nearest_external_time_min` |
+| BOOLEAN | `internal_reachable_15min`, `external_reachable_15min` |
+
+Celle vuote osservate: nessuna.
+
+#### `location_optimization_results.csv`
+
+Record: 12; colonne: 11.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| TEXT (identificativo) | `scenario_id` |
+| TEXT | `category`, `objective`, `selected_candidate_ids` |
+| INTEGER | `facility_count`, `newly_covered_origins`, `newly_covered_population`, `newly_covered_priority_population`, `solver_status` |
+| REAL | `mip_gap`, `execution_time_s` |
+
+Celle vuote osservate: nessuna.
+
+#### `location_scenario_results.csv`
+
+Record: 12; colonne: 23.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| TEXT (identificativo) | `scenario_id` |
+| TEXT | `category`, `objective` |
+| INTEGER | `facility_count`, `baseline_served_population`, `scenario_served_population`, `newly_covered_population`, `newly_covered_priority_population`, `remaining_unserved_population`, `remaining_priority_origins`, `remaining_priority_population`, `origins_exiting_priority`, `population_exiting_priority`, `fully_accessible_population`, `marginal_population_gain`, `marginal_priority_population_gain` |
+| REAL | `baseline_coverage_pct`, `scenario_coverage_pct`, `coverage_gain_pp`, `baseline_weighted_index_pct`, `scenario_weighted_index_pct`, `weighted_index_gain_pp`, `scenario_unweighted_index_pct` |
+
+Celle vuote osservate: nessuna.
+
+#### `location_scenario_tradeoffs.csv`
+
+Record: 6; colonne: 10.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| TEXT | `category` |
+| INTEGER | `facility_count`, `efficiency_total_gain`, `equity_total_gain`, `efficiency_priority_gain`, `equity_priority_gain`, `total_population_sacrifice`, `additional_priority_population`, `efficiency_remaining_priority_origins`, `equity_remaining_priority_origins` |
+
+Celle vuote osservate: nessuna.
+
+#### `location_origin_allocation.csv`
+
+Record: 12.804; colonne: 22.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| TEXT (identificativo) | `section_id`, `scenario_id` |
+| TEXT | `category`, `objective`, `scenario_accessibility_class`, `coverage_change` |
+| INTEGER | `facility_count`, `population`, `baseline_score`, `scenario_score`, `nearest_new_candidate_id`, `allocated_candidate_id` |
+| BOOLEAN | `baseline_reachable`, `scenario_reachable`, `newly_covered`, `baseline_priority`, `scenario_priority`, `exits_priority` |
+| REAL | `min_time_to_new_service_s`, `baseline_min_time_s`, `scenario_min_time_s`, `scenario_index_pct` |
+
+Celle vuote osservate: `allocated_candidate_id`: 12.165; `nearest_new_candidate_id`: 36; `min_time_to_new_service_s`: 36; `baseline_min_time_s`: 36; `scenario_min_time_s`: 36.
+
+#### `location_facility_allocation.csv`
+
+Record: 24; colonne: 10.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| TEXT (identificativo) | `scenario_id` |
+| TEXT | `category`, `objective` |
+| INTEGER | `facility_count`, `candidate_id`, `allocated_origins`, `allocated_population`, `allocated_priority_population` |
+| REAL | `mean_travel_time_s`, `max_travel_time_s` |
+
+Celle vuote osservate: nessuna.
+
+#### `location_coverage_changes.csv`
+
+Record: 48; colonne: 7.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| TEXT (identificativo) | `scenario_id` |
+| TEXT | `category`, `objective`, `coverage_change` |
+| INTEGER | `facility_count`, `sections`, `population` |
+
+Celle vuote osservate: nessuna.
+
+#### `speed_parameters.csv`
+
+Record: 3; colonne: 6.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| REAL | `walking_speed_kmh`, `walking_speed_ms`, `max_distance_m`, `time_scaling_factor` |
+| INTEGER | `threshold_min` |
+| BOOLEAN | `exceeds_study_buffer` |
+
+Celle vuote osservate: nessuna.
+
+#### `speed_buffer_group_summary.csv`
+
+Record: 2; colonne: 6.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| TEXT | `buffer_group` |
+| INTEGER | `origins`, `population` |
+| REAL | `min_boundary_distance_m`, `max_boundary_distance_m`, `population_pct` |
+
+Celle vuote osservate: nessuna.
+
+#### `speed_buffer_exposure_summary.csv`
+
+Record: 3; colonne: 5.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| REAL | `walking_speed_kmh`, `max_distance_m`, `potentially_exposed_population_pct` |
+| INTEGER | `potentially_exposed_origins`, `potentially_exposed_population` |
+
+Celle vuote osservate: nessuna.
+
+#### `speed_status_summary.csv`
+
+Record: 3; colonne: 6.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| REAL | `walking_speed_kmh` |
+| INTEGER | `reachable`, `beyond_threshold`, `unreachable`, `not_evaluable`, `total` |
+
+Celle vuote osservate: nessuna.
+
+#### `speed_accessibility.csv`
+
+Record: 19.206; colonne: 20.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| TEXT (identificativo) | `section_id`, `service_id`, `destination_id` |
+| TEXT | `category`, `baseline_evaluation_status`, `buffer_group`, `evaluation_status` |
+| INTEGER | `population` |
+| REAL | `min_distance_m`, `baseline_min_time_s`, `boundary_distance_m`, `walking_speed_kmh`, `walking_speed_ms`, `max_distance_m`, `min_time_s`, `min_time_min` |
+| BOOLEAN | `baseline_reachable_15min`, `safe_at_5kmh`, `reachable_15min`, `potential_buffer_exposure` |
+
+Celle vuote osservate: `min_distance_m`: 51; `baseline_min_time_s`: 51; `service_id`: 51; `destination_id`: 51; `min_time_s`: 51; `min_time_min`: 51.
+
+#### `speed_category_coverage.csv`
+
+Record: 18; colonne: 12.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| REAL | `walking_speed_kmh`, `coverage_pct`, `reachable_origins_pct` |
+| TEXT | `category` |
+| INTEGER | `total_origins`, `total_population`, `reachable_origins`, `covered_population`, `beyond_threshold_population`, `unreachable_population`, `not_evaluable_population`, `underserved_population` |
+
+Celle vuote osservate: nessuna.
+
+#### `speed_category_comparison.csv`
+
+Record: 6; colonne: 7.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| TEXT | `category` |
+| REAL | `coverage_3kmh_pct`, `coverage_4kmh_pct`, `coverage_5kmh_pct`, `gain_3_to_4_pp`, `gain_4_to_5_pp`, `gain_3_to_5_pp` |
+
+Celle vuote osservate: nessuna.
+
+#### `speed_population_comparison.csv`
+
+Record: 6; colonne: 7.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| TEXT | `category` |
+| INTEGER | `population_3kmh`, `population_4kmh`, `population_5kmh`, `gain_3_to_4`, `gain_4_to_5`, `gain_3_to_5` |
+
+Celle vuote osservate: nessuna.
+
+#### `speed_section_scores.csv`
+
+Record: 3.201; colonne: 16.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| REAL | `walking_speed_kmh`, `boundary_distance_m`, `accessibility_index_pct`, `population_weighted_index` |
+| TEXT (identificativo) | `section_id` |
+| INTEGER | `population`, `evaluated_categories`, `accessibility_score`, `population_weighted_score`, `priority_population`, `full_access_population` |
+| BOOLEAN | `safe_at_5kmh`, `potential_buffer_exposure`, `is_priority` |
+| TEXT | `buffer_group`, `accessibility_class` |
+
+Celle vuote osservate: nessuna.
+
+#### `speed_index_summary.csv`
+
+Record: 3; colonne: 13.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| REAL | `walking_speed_kmh`, `unweighted_mean_score`, `unweighted_index_pct`, `weighted_mean_score`, `weighted_index_pct`, `priority_population_pct`, `full_access_population_pct`, `weighted_index_change_pp` |
+| INTEGER | `origins`, `population`, `priority_origins`, `priority_population`, `full_access_population` |
+
+Celle vuote osservate: nessuna.
+
+#### `speed_score_distribution.csv`
+
+Record: 21; colonne: 6.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| REAL | `walking_speed_kmh`, `origins_pct`, `population_pct` |
+| INTEGER | `accessibility_score`, `origins`, `population` |
+
+Celle vuote osservate: nessuna.
+
+#### `speed_class_distribution.csv`
+
+Record: 15; colonne: 6.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| REAL | `walking_speed_kmh`, `origins_pct`, `population_pct` |
+| TEXT | `accessibility_class` |
+| INTEGER | `origins`, `population` |
+
+Celle vuote osservate: nessuna.
+
+#### `speed_priority_stability.csv`
+
+Record: 4; colonne: 4.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| TEXT | `priority_stability` |
+| INTEGER | `origins`, `population` |
+| REAL | `population_pct` |
+
+Celle vuote osservate: nessuna.
+
+#### `speed_gain_distribution.csv`
+
+Record: 7; colonne: 4.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| INTEGER | `score_gain_3_to_5`, `origins`, `population` |
+| REAL | `population_pct` |
+
+Celle vuote osservate: nessuna.
+
+#### `speed_origin_sensitivity.csv`
+
+Record: 1.067; colonne: 19.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| TEXT (identificativo) | `section_id` |
+| INTEGER | `population`, `score_3kmh`, `score_4kmh`, `score_5kmh`, `score_gain_3_to_4`, `score_gain_4_to_5`, `score_gain_3_to_5` |
+| REAL | `boundary_distance_m`, `index_3kmh_pct`, `index_4kmh_pct`, `index_5kmh_pct`, `index_gain_3_to_5_pp` |
+| BOOLEAN | `safe_at_5kmh`, `priority_3kmh`, `priority_4kmh`, `priority_5kmh` |
+| TEXT | `buffer_group`, `priority_stability` |
+
+Celle vuote osservate: nessuna.
+
+#### `speed_robustness_index.csv`
+
+Record: 9; colonne: 11.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| REAL | `walking_speed_kmh`, `unweighted_index_pct`, `weighted_index_pct`, `priority_population_pct`, `full_access_population_pct` |
+| INTEGER | `origins`, `population`, `priority_origins`, `priority_population`, `full_access_population` |
+| TEXT | `analysis_group` |
+
+Celle vuote osservate: nessuna.
+
+#### `speed_robustness_category.csv`
+
+Record: 54; colonne: 8.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| REAL | `walking_speed_kmh`, `coverage_pct` |
+| TEXT | `category`, `analysis_group` |
+| INTEGER | `origins`, `population`, `reachable_origins`, `covered_population` |
+
+Celle vuote osservate: nessuna.
+
+#### `speed_robustness_comparison.csv`
+
+Record: 3; colonne: 7.
+
+| Tipo interpretato | Attributi |
+|---|---|
+| TEXT | `analysis_group` |
+| REAL | `index_3kmh_pct`, `index_4kmh_pct`, `index_5kmh_pct`, `gain_3_to_4_pp`, `gain_4_to_5_pp`, `gain_3_to_5_pp` |
+
+Celle vuote osservate: nessuna.
+
+
 ### 11.6 Armonizzazione e controlli di integrità
 
 Lo schema degli archivi risulta coerente con una gestione distribuita delle informazioni: non si assumono chiavi esterne o domini imposti dal database in assenza delle relative dichiarazioni. Le associazioni tra archivi devono utilizzare le chiavi logiche definite nella sezione 10; in particolare, prima di associare `SEZ21_ID` e `section_id` si adotta una rappresentazione testuale coerente. Gli attributi `parent_u`, `parent_v` e `parent_key` sono REAL nel GeoPackage aumentato ma rappresentano identificativi dell’arco originale: la conversione a intero richiede verifica della presenza e dell’integralità dei valori, senza perdita di precisione. Gli attributi booleani serializzati come testo non devono essere convertiti mediante il semplice controllo di non vuotezza della stringa.
@@ -3157,6 +4444,7 @@ L’indice `accessibility_index` nel CSV reticolare per sezione è espresso sull
 
 I domini funzionali e le regole di integrità sono quelli del modello logico: punteggi interi da 0 a 6, soglie inclusive, categorie ammesse, costi finiti e non negativi ove disponibili, priorità per punteggio completo non superiore a 2. La correttezza semantica e la validità dei contenuti geografici non derivano automaticamente dall’ispezione dello schema: sono oggetto delle procedure di validazione dell’analisi. I conteggi di celle vuote dei CSV descrivono esclusivamente la versione esaminata.
 
+Per le ultime analisi, gli identificativi dei nodi candidati devono essere preservati come interi esatti quando disponibili; eventuali rappresentazioni decimali nei CSV non vanno confuse con misure. Gli indici del notebook 09 sono percentuali; coverage_pct nelle sue tabelle è copertura demografica, non territoriale. I gruppi di robustezza hanno denominatori propri. Le localizzazioni sono simulate. Le chiavi applicative dei sei nuovi GeoPackage e dei sette CSV principali sono state verificate in sola lettura.
 ### 11.7 Manutenzione ed estensioni
 
-Il dizionario è riferito alla versione del progetto precedente alla localizzazione e allocazione dei servizi. Sarà aggiornato quando saranno definiti e materializzati gli attributi delle posizioni candidate, degli scenari, delle soluzioni e dei risultati di copertura. Gli eventuali nuovi output saranno integrati nel catalogo e nei controlli di integrità.
+Il dizionario comprende le analisi completate fino al notebook 09. I metadati dei nuovi archivi sono rilevati direttamente dai file esportati; le definizioni funzionali fanno riferimento ai notebook e ai documenti [11_location_allocation.md](11_location_allocation.md) e [12_walking_speed_sensitivity.md](12_walking_speed_sensitivity.md). I conteggi non costituiscono una nuova esecuzione dei notebook né una verifica urbanistica. Gli eventuali nuovi output dovranno essere integrati nel catalogo e nei controlli di integrità.

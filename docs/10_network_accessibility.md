@@ -423,7 +423,13 @@ I risultati descrivono l'accessibilità potenziale nel modello adottato. In part
 - le isocrone lineari non misurano la superficie accessibile; le statistiche di lunghezza riguardano archi orientati e non strade fisiche univoche;
 - i 29 residenti non localizzabili sono esclusi dagli indicatori spaziali e mantenuti nel riferimento demografico comunale.
 
-Il confronto sistematico tra accessibilità euclidea e reticolare è riservato a `notebooks/07_accessibility_comparison.ipynb`, utilizzando i due CSV origine-categoria e gli indicatori per sezione già esportati. La fase successiva di localizzazione-allocazione utilizzerà il quadro dei deficit e delle priorità per valutare scenari di intervento, definendo esplicitamente obiettivi, candidati e vincoli. L'identificazione delle aree prioritarie non costituisce ancora una soluzione ottimizzata.
+Il confronto sistematico tra accessibilità euclidea e reticolare è stato completato nel notebook `07_accessibility_comparison.ipynb`, utilizzando i due CSV origine-categoria e gli indicatori per sezione già esportati.
+
+La fase di localizzazione e allocazione, completata nel notebook `08_location_allocation.ipynb`, utilizza il quadro dei deficit e delle priorità per valutare scenari di intervento mediante il modello MCLP.
+
+L'analisi di sensibilità della velocità pedonale, completata nel notebook `09_walking_speed_sensitivity.ipynb`, approfondisce la stabilità delle criticità territoriali e la robustezza dei risultati rispetto al limite dell'area di studio.
+
+L'identificazione delle aree prioritarie, considerata isolatamente, non costituisce una soluzione ottimizzata.
 
 ## 13. Fonti e documentazione collegata
 
